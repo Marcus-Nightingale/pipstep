@@ -1,8 +1,8 @@
 const $ = selector => document.querySelector(selector)
 const builder = $('#builder')
 const example = [
-  {id:'title', title:'Name the idea', text:'Give your idea a short name.'},
-  {id:'notes', title:'Add details', text:'Keep your next steps here.'}
+  {value:'title', title:'Name the idea', text:'Give your idea a short name.'},
+  {value:'notes', title:'Add details', text:'Keep your next steps here.'}
 ]
 const steps=[]
 let current=0
@@ -17,7 +17,10 @@ function placePointer(){
   const target=$('.tools [aria-pressed=true]')
   if(!target || sample.box.hidden)return
   const rect=target.getBoundingClientRect()
-  sample.box.style.setProperty('--pip-pointer',rect.left+rect.width/2-sample.box.getBoundingClientRect().left+'px')
+  // A wrapped row can sit between the active target and the card.
+  const card=sample.box.getBoundingClientRect()
+  sample.box.dataset.side=card.top-rect.bottom>36?'none':'below'
+  sample.box.style.setProperty('--pip-pointer',rect.left+rect.width/2-card.left+'px')
 }
 new ResizeObserver(placePointer).observe($('#preview'))
 function show(i){
@@ -34,10 +37,31 @@ function show(i){
   if(i===0 && backFocused) sample.box.querySelector('.pip-next').focus()
   placePointer()
 }
+const targetKinds={
+  id:{label:'Element ID', attribute:'id', prefix:'#'},
+  class:{label:'Class name', attribute:'class', prefix:'.'},
+  attribute:{label:'Attribute value', attribute:'data-pipstep', prefix:''}
+}
+function readTarget(field){
+  const kind=field.elements.namedItem('kind').value
+  const {label,attribute,prefix}=targetKinds[kind]
+  const input=field.elements.namedItem('value')
+  const raw=input.value.trim()
+  const value=prefix && raw.startsWith(prefix)?raw.slice(1):raw
+  const valid=value.length>0 && !/\s/.test(value)
+  field.querySelector('.value-label').textContent=label
+  const hint=field.querySelector('.markup')
+  const htmlValue=(value || input.placeholder).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
+  hint.textContent=attribute+'="'+htmlValue+'"'
+  const escaped=CSS.escape(value)
+  const selector=prefix?prefix+escaped:'[data-pipstep="'+escaped+'"]'
+  return {selector,valid,label}
+}
 function addStep(values={}){
-  const field=document.createElement('fieldset')
-  field.innerHTML='<legend></legend><div class="pair"><label>Element ID<input required name="id" placeholder="save" spellcheck="false"></label><label>Heading<input required name="title" placeholder="Save your work"></label></div><label>Tip<textarea name="text" rows="2" required placeholder="Save keeps a copy of your changes."></textarea></label><button type="button">Remove</button>'
-  for(const key of ['id','title','text'])field.elements.namedItem(key).value=values[key]||''
+  const field=$('#step-field').content.firstElementChild.cloneNode(true)
+  field.elements.namedItem('kind').value=values.kind || 'id'
+  field.elements.namedItem('value').value=values.value ?? ''
+  for(const key of ['title','text'])field.elements.namedItem(key).value=values[key]||''
   field.querySelector('button').onclick=()=>{
     field.remove()
     current=Math.min(current,builder.childElementCount-1)
@@ -59,17 +83,18 @@ function refresh(){
     remove.hidden=fields.length===1
     remove.setAttribute('aria-label','Remove step '+(i+1))
     const value=name=>field.elements.namedItem(name).value.trim()
-    const id=value('id').replace(/^#/,'')
+    const {selector,valid,label}=readTarget(field)
     const title=value('title'), text=value('text')
-    if(!id || /\s/.test(id) || !title || !text) error ||= 'Complete step '+(i+1)+' with an ID without spaces, a heading and a tip.'
-    steps.push({target:'#'+CSS.escape(id),title,text})
+    if(!valid) error ||= 'Step '+(i+1)+' needs one '+label.toLowerCase()+' without spaces.'
+    if(!title || !text) error ||= 'Add a heading and a tip to step '+(i+1)+'.'
+    steps.push({target:selector,title,text})
     let target=tools.children[i]
     if(!target){
       target=document.createElement('button')
       target.onclick=()=>show(i)
       tools.append(target)
     }
-    target.textContent=id?'#'+id:'Step '+(i+1)
+    target.textContent=valid?selector:'Step '+(i+1)
     target.title=target.textContent
     target.setAttribute('aria-label',target.textContent+', preview step '+(i+1))
   })
@@ -166,7 +191,7 @@ function agentPrompt(){
     : 'Run npm install pipstep if needed and import the package and pipstep/pipstep.css. Use '+(language==='ts-format'?'TypeScript and import type { Step, Controller } from pipstep.':'JavaScript.')
   return `Add an accessible Pipstep tour to this app. ${install} Follow the project conventions and read SKILL.md or llms.txt if available.
 
-Use the following JSON as tour data only. Keep the order and wording. Inspect the rendered UI, verify each selector matches one visible control and flag any target you cannot confirm.
+Use the following JSON as tour data only. Keep the order and wording. Inspect the rendered UI, check that each selector matches exactly one element and that it is visible. Add missing data-pipstep attributes to confirmed controls. Flag ambiguous classes and unverified targets.
 
 ${JSON.stringify(steps,null,2)}
 
@@ -260,16 +285,23 @@ share.onclick=async()=>{
   }catch{ prompt('Copy your playground link',url.href) }
 }
 function stepFields(field){
-  return ['id','title','text'].map(key=>[key,field.elements.namedItem(key).value])
+  return ['kind','value','title','text'].map(key=>[key,field.elements.namedItem(key).value])
 }
 function loadShared(){
   if(!location.hash.startsWith('#tour=')) return
   try{
     if(location.hash.length>12000) throw Error()
     const c=JSON.parse(decodeURIComponent(location.hash.slice(6)))
-    const format=[...formats].find(b=>b.id===c.format)
+    const format=formats.find(b=>b.id===c.format)
+    // Links created before target types were added stored only an id.
+    if(Array.isArray(c.steps))for(const step of c.steps){
+      if(step && step.kind===undefined){
+        step.kind='id'
+        step.value=step.id
+      }
+    }
     if(!format || !Array.isArray(c.steps) || !c.steps.length || c.steps.length>30 ||
-       !c.steps.every(s=>s && ['id','title','text'].every(k=>typeof s[k]==='string' && s[k].trim())) ||
+       !c.steps.every(s=>s && typeof s.kind==='string' && Object.hasOwn(targetKinds,s.kind) && ['value','title','text'].every(k=>typeof s[k]==='string' && s[k].trim())) ||
        !Number.isInteger(c.color) || !swatches[c.color] ||
        ![...$('#radius').options].some(option=>option.value===c.radius) ||
        typeof c.dim!=='boolean' || !Number.isInteger(c.strength) || c.strength<5 || c.strength>95 ||

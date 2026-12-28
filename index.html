@@ -67,7 +67,7 @@
 <p>Run this in your project folder. Types are included for <a href="docs#typescript">TypeScript</a>.</p>
 <div class="snippet install-command"><pre tabindex="0"><code>npm install pipstep</code></pre><button class="copy-example" aria-live="polite">Copy code</button></div></li>
 <li><h3>Start a tour</h3>
-<p>Replace <code>#help</code> with your launch button and <code>#title</code> and <code>#notes</code> with the controls you want to highlight. Run this code once those elements are on the page.</p>
+<p>Replace <code>#help</code> with your launch button and <code>#title</code> and <code>#notes</code> with <a href="docs#steps">unique selectors</a> for your controls. Run this code once those elements are on the page.</p>
 <div class="snippet"><pre tabindex="0"><code>import { start } from 'pipstep'
 import 'pipstep/pipstep.css'
 
@@ -106,7 +106,7 @@ help.onclick = () =&gt; {
 <ol id="assisted" hidden><li><h3>Give your agent the files</h3>
 <p>Unzip the download. If your agent supports skills, install the <code>pipstep-onboarding</code> folder in its skills directory. Otherwise, add that folder to your project or attach its files to your chat.</p></li>
 <li><h3>Ask for a tour</h3><p>Paste this prompt with your project open. For a chat-only assistant, include the relevant source or screenshots and ask for a patch.</p>
-<div class="snippet"><code id="prompt">Use Pipstep to build a short, accessible onboarding tour for this web app. Read pipstep-onboarding/SKILL.md if available. Inspect the real UI and choose one useful first task. Write 2–4 steps, each with target, title and text. Use unique selectors. Use the bundled Pipstep files in assets/ or the existing library. Add a replay button, validate targets and test keyboard navigation and mobile layout. Report any checks you could not run.</code><button id="copy" aria-live="polite">Copy prompt</button><a href="site/prompt.txt">Extended prompt</a></div></li>
+<div class="snippet"><code id="prompt">Use Pipstep to build a short, accessible onboarding tour for this web app. Read pipstep-onboarding/SKILL.md if available. Inspect the real UI and choose one useful first task. Write 2–4 steps, each with target, title and text. Use unique IDs, data-pipstep attributes or classes that match exactly one element. Use the bundled Pipstep files in assets/ or the existing library. Add a replay button, validate targets and test keyboard navigation and mobile layout. Report any checks you could not run.</code><button id="copy" aria-live="polite">Copy prompt</button><a href="site/prompt.txt">Extended prompt</a></div></li>
 <li><h3>Review the tour</h3><p>Try the new tour in your app. Check the wording, keyboard navigation and highlights before shipping.</p></li>
 </ol></div>
 </section>

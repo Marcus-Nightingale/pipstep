@@ -360,7 +360,7 @@ test('editor, real tour and agent prompt follow the same edits',async t=>{
   const page=await open(t,'playground',1180)
   const [left,right]=await Promise.all(['.preview-pane','.fields'].map(s=>page.locator(s).boundingBox()))
   assert.ok(left.x+left.width<=right.x)
-  await page.locator('#builder input[name=id]').last().fill('new-note')
+  await page.locator('#builder input[name=value]').last().fill('new-note')
   await page.locator('#builder input[name=title]').last().fill('A new note')
   await page.locator('#builder textarea').last().fill('Add a <note> here.')
   assert.equal(await page.locator('#preview .pip-title').innerText(),'A new note')
@@ -413,4 +413,63 @@ test('copied JavaScript and HTML launch themed tours in a clean page',async t=>{
       getComputedStyle(card).borderRadius,getComputedStyle(card).getPropertyValue('--pip-accent').trim()
     ]),['24px','#007969'])
   }
+})
+
+test('target choices follow edits through all exports and shared links',async t=>{
+  const page=await open(t,'playground',320)
+  const fields=page.locator('#builder fieldset')
+  await fields.first().locator('select').selectOption('attribute')
+  await fields.last().locator('select').selectOption('class')
+  await fields.last().locator('input[name=value]').fill('.save-action')
+  const expected=['[data-pipstep="title"]','.save-action']
+  assert.deepEqual(await page.locator('.tools button').allTextContents(),expected)
+  assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
+  for(const format of ['npm','ts','html','ai']){
+    await page.click('#'+format+'-format')
+    const text=await page.locator('#generated').textContent()
+    for(const selector of expected)assert.ok(text.includes(JSON.stringify(selector)))
+  }
+  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>window.copied=s}}))
+  await page.click('#share-tour')
+  const url=new URL(await page.evaluate(()=>copied))
+  const local=new URL('playground.html',page.url()).href
+  await page.goto(local+'?mixed'+url.hash)
+  assert.deepEqual(await page.locator('.tools button').allTextContents(),expected)
+  const old=JSON.parse(decodeURIComponent(url.hash.slice(6)))
+  old.steps=[{id:'legacy',title:'Hello',text:'Old link'}]
+  await page.goto(local+'?legacy#tour='+encodeURIComponent(JSON.stringify(old)))
+  assert.equal(await page.locator('.tools button').innerText(),'#legacy')
+  await fields.first().locator('select').selectOption('class')
+  await fields.first().locator('input[name=value]').fill('two classes')
+  assert.ok(await page.locator('#copy-code').isDisabled())
+})
+
+test('only unique selectors launch, even when a duplicate is hidden',async t=>{
+  const page=await open(t,'docs')
+  for(const target of ['#title','.idea-notes','[data-pipstep="title"]']){
+    const result=await page.evaluate(target=>{
+      const steps=[{target,title:'Test',text:'Tip'}]
+      const node=document.querySelector(target)
+      const errors=Pipstep.validate(steps)
+      const tour=Pipstep.start(steps)
+      const opened=!!document.querySelector('dialog.pip-layer[open]')
+      tour.close()
+      const duplicate=node.cloneNode()
+      duplicate.hidden=true
+      document.body.append(duplicate)
+      const duplicateErrors=Pipstep.validate(steps)
+      let reason
+      Pipstep.start(steps,{onEnd:r=>reason=r})
+      duplicate.remove()
+      return {errors,opened,duplicateErrors,reason}
+    },target)
+    assert.deepEqual(result.errors,[])
+    assert.ok(result.opened)
+    assert.match(result.duplicateErrors[0],/matched 2 elements/)
+    assert.equal(result.reason,'missing')
+  }
+  await page.fill('#editor','[{"target":".idea-field","title":"Test","text":"Tip"}]')
+  await page.click('#preview')
+  assert.match(await page.locator('#result').innerText(),/matched 2 elements/)
+  assert.equal(await page.locator('dialog.pip-layer').count(),0)
 })

@@ -42,6 +42,8 @@ document.querySelector('#help').addEventListener('click', () => {
 
 Use one step for a hint without a counter. Each step takes a CSS selector or mounted element as its target, plus a plain-text title and tip.
 
+You can target an ID (`#save`), a unique class (`.save-action`) or a custom attribute (`[data-pipstep="save"]`). For the last option, add `data-pipstep="save"` to the control. Each selector must match exactly one element in the document, and that element must be visible. [Try the live validator](https://mnightingale.dev/pipstep/docs#steps).
+
 ### TypeScript
 
 The npm package includes declarations for `Step`, `Options`, `Controller` and `EndReason`. [Start with tour.ts](https://mnightingale.dev/pipstep/docs#typescript) or [generate a typed tour in the playground](https://mnightingale.dev/pipstep/playground?format=ts#tour-builder).

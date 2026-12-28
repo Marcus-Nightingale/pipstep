@@ -20,8 +20,8 @@ chooseLanguage(find('#tab-modules'))
 addEventListener('hashchange',revealAnchor)
 addEventListener('load',revealAnchor)
 const original = [
-  {target:'#title', title:'Name the idea', text:'Give your idea a short name.'},
-  {target:'#notes', title:'Add details', text:'Keep your next steps here.'}
+  {target:"[data-pipstep='title']", title:'Name the idea', text:'Give your idea a short name.'},
+  {target:'.idea-notes', title:'Add details', text:'Keep your next steps here.'}
 ]
 const editor=find('#editor'), statusBox=find('#result')
 function validateEditor(launch=false) {
@@ -29,8 +29,8 @@ function validateEditor(launch=false) {
   try {
     steps=JSON.parse(editor.value)
     errors=Pipstep.validate(steps)
-    if (!errors.length && steps.some(s=>!original.some(o=>o.target===s.target))) {
-      errors.push('Use #title or #notes for this demo.')
+    if (!errors.length && steps.some(s=>!find(s.target).matches('.sample-form input'))) {
+      errors.push('Choose the Title or Notes field for this demo.')
     }
   } catch {
     errors=['Check the JSON syntax. Use double quotes and remove trailing commas.']

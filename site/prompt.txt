@@ -1,4 +1,4 @@
-Use Pipstep to build a short, accessible onboarding tour for this web app. Read pipstep-onboarding/SKILL.md if available. Inspect the real UI and choose one useful first task. Write 2–4 steps, each with target, title and text. Use unique selectors. Use the bundled Pipstep files in assets/ or the existing library. Add a replay button, validate targets and test keyboard navigation and mobile layout. Report any checks you could not run.
+Use Pipstep to build a short, accessible onboarding tour for this web app. Read pipstep-onboarding/SKILL.md if available. Inspect the real UI and choose one useful first task. Write 2–4 steps, each with target, title and text. Use unique IDs, data-pipstep attributes or classes that match exactly one element. Use the bundled Pipstep files in assets/ or the existing library. Add a replay button, validate targets and test keyboard navigation and mobile layout. Report any checks you could not run.
 
 If you cannot edit the app, provide a patch or a proposed tour with the exact attributes to add. If you cannot see the app, ask for a component or screenshot. Never invent selectors and present them as tested.
 

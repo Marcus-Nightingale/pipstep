@@ -37,7 +37,20 @@
 </section>
 <section class="fields" aria-labelledby="steps-title">
 <div class="heading"><h2 id="steps-title">Steps</h2><button id="reset-builder">Reset</button></div>
-<p>Enter the ID of a button or field on your site. The preview uses those IDs as sample targets.</p>
+<p>Choose an ID, class or <code>data-pipstep</code> attribute for each step. The preview uses sample targets. Your page must have exactly one match per selector.</p>
+<template id="step-field">
+<fieldset>
+<legend></legend>
+<div class="pair">
+<label>Target by<select name="kind"><option value="id">ID</option><option value="class">Class</option><option value="attribute">data-pipstep</option></select></label>
+<label><span class="value-label">Element ID</span><input required name="value" placeholder="save" spellcheck="false"></label>
+</div>
+<p class="markup"></p>
+<label>Heading<input required name="title" placeholder="Save your work"></label>
+<label>Tip<textarea name="text" rows="2" required placeholder="Save keeps a copy of your changes."></textarea></label>
+<button type="button">Remove</button>
+</fieldset>
+</template>
 <div id="builder"></div>
 <div class="builder-actions"><button id="add">Add step</button><a class="jump-preview" href="#live-title">Preview</a><a href="#get-code">Get code</a></div>
 <p id="issue" role="status"></p>

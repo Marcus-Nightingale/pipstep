@@ -126,14 +126,15 @@ document.querySelector('#help')?.addEventListener('click', showTour)</code></pre
 <h2>Creating a tour</h2>
 <p>Each step needs a <code>target</code> that matches one visible control, a short <code>title</code> and plain <code>text</code>. Use one step for a hint.</p>
 <div id="validation">
-<p>Edit the tips for this form, then run the tour. Try changing <code>#title</code> to <code>#missing</code> to see a validation error.</p>
-<div class="sample-form"><label>Title<input id="title" placeholder="My idea"></label><label>Notes<input id="notes" placeholder="Next steps"></label></div>
+<p>Target by ID, a unique class or a custom attribute. For example, add <code>data-pipstep="title"</code> to the title field and use <code>[data-pipstep="title"]</code> as the selector.</p>
+<p>Try the attribute and class below, or change the first target to <code>#title</code>. Using <code>.idea-field</code> matches both fields and fails validation.</p>
+<div class="sample-form"><label>Title<input id="title" data-pipstep="title" class="idea-field idea-title" placeholder="My idea"></label><label>Notes<input id="notes" data-pipstep="notes" class="idea-field idea-notes" placeholder="Next steps"></label></div>
 <label for="editor">Tour JSON</label>
 <textarea id="editor" spellcheck="false" rows="8"></textarea>
 <div class="buttons"><button class="btn small" id="preview">Run tour</button><button id="check">Validate</button><button id="reset">Reset</button></div>
 <div id="result" role="status" aria-live="polite"></div>
 </div>
-<details><summary>Choosing a reliable target</summary><p>Prefer a unique ID or a stable <code>data-tour</code> attribute. JavaScript also accepts a mounted element. This demo only uses <code>#title</code> and <code>#notes</code>. In your app, use <code>validate(steps)</code> and check that nothing covers each control. For generated JSON, use the <a href="src/tour.schema.json">step schema</a>.</p></details>
+<details><summary>Choosing a reliable target</summary><p>Use <code>#title</code> for <code>id="title"</code> or <code>.idea-notes</code> for <code>class="idea-notes"</code>. A dedicated <code>data-pipstep</code> value stays stable when styling classes change. A selector must match exactly one element. Hidden duplicates count too. JavaScript also accepts a mounted element. The demo only targets the two fields above. In your app, use <code>validate(steps)</code> and check that nothing covers each control. For generated JSON, use the <a href="src/tour.schema.json">step schema</a>.</p></details>
 </section>
 <section id="theme">
 <h2>Styling</h2>
