@@ -143,20 +143,24 @@ test('builder defaults to npm and keeps edits across HTML export', async t=>{
   assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
 })
 
-test('site preference follows the OS until a visitor chooses a theme',async t=>{
-  const page=await open(t,'index',320)
-  const mode=page.getByRole('button',{name:'Dark mode'})
-  await page.emulateMedia({colorScheme:'dark'})
-  await page.waitForSelector('html[data-theme=dark]')
-  assert.equal(await mode.getAttribute('aria-pressed'),'true')
-  await mode.press('Enter')
-  assert.equal(await mode.getAttribute('aria-pressed'),'false')
-  await page.reload()
-  assert.equal(await page.locator('html').getAttribute('data-theme'),'light')
-  await mode.click()
-  await page.emulateMedia({colorScheme:'light'})
-  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark')
-  assert.equal(await page.evaluate(()=>document.getAnimations().length),0)
+test('light is the default on dark devices and explicit choices persist',async t=>{
+  for(const file of ['index','docs','playground']){
+    const page=await open(t,file,320)
+    const mode=page.getByRole('button',{name:'Dark mode'})
+    await page.emulateMedia({colorScheme:'dark'})
+    await page.reload()
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'light')
+    assert.equal(await mode.getAttribute('aria-pressed'),'false')
+    await mode.press('Enter')
+    await page.reload()
+    assert.equal(await mode.getAttribute('aria-pressed'),'true')
+    await page.emulateMedia({colorScheme:'light'})
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'dark')
+    await mode.click()
+    await page.reload()
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'light')
+    assert.equal(await page.evaluate(()=>document.getAnimations().length),0)
+  }
 })
 
 test('back to top clears the section URL and restores keyboard focus',async t=>{

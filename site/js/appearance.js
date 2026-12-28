@@ -1,14 +1,13 @@
 // Apply the saved preference before the first paint, even on a deep link.
 (() => {
   const root = document.documentElement
-  const system = matchMedia('(prefers-color-scheme: dark)')
   const motion = matchMedia('(prefers-reduced-motion: no-preference)')
   const key = 'pipstep-theme'
   let choice
   try { choice = localStorage.getItem(key) } catch { /* Storage may be disabled. */ }
 
   function apply() {
-    const dark = choice === 'dark' || (choice !== 'light' && system.matches)
+    const dark = choice === 'dark'
     root.dataset.theme = dark ? 'dark' : 'light'
     const toggle = document.querySelector('.theme-switch')
     if (toggle) {
@@ -17,7 +16,6 @@
     }
   }
   apply()
-  system.addEventListener('change', apply)
   addEventListener('storage', event => {
     if (event.key === key || event.key === null) {
       choice = event.newValue
