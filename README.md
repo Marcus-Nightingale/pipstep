@@ -136,7 +136,7 @@ The library has no runtime dependencies.
 | `scripts/` | Browser build and release packaging |
 | `tests/` | Unit, browser and distribution checks |
 
-The three HTML entry points stay at the root for GitHub Pages. The original 0.1.0 tarball stays available for existing lockfiles.
+The three HTML entry points stay at the root for GitHub Pages.
 
 Edit `src/pipstep.mjs` and run `npm run build` to regenerate the classic script.
 Run `npm test` for Node tests. Run `npx playwright install chromium --only-shell`
