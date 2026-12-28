@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your first Pipstep tour</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:550px;margin:8vh auto;padding:24px;background:#faf9f5;color:#191a1c;font:16px/1.55 system-ui}
+h1{letter-spacing:-.04em;font-size:40px;margin-bottom:12px}
+p,small{color:#55565b}
+label,small{display:block;margin-top:20px}
+input,textarea{display:block;width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font:inherit}
+#pipstep-launch{margin-top:20px;min-height:46px;background:#191a1c;border:0;border-radius:9px;color:white;font:inherit;padding:0 20px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>My idea</h1>
+<p>Select Start tour to see how Pipstep highlights each field. This practice page doesn’t save your notes.</p>
+<label>Title<input id="title" placeholder="Weekend project"></label>
+<label>Notes<textarea id="notes" rows="4" placeholder="What would you like to try?"></textarea></label>
+<!-- Pipstep begins -->
+<link rel="stylesheet" href="pipstep.css">
+<script src="pipstep.js"></script>
+<button type="button" id="pipstep-launch">Start tour</button>
+<span role="status" id="pipstep-message"></span>
+<script>
+document.getElementById('pipstep-launch').onclick = function () {
+  const steps = [
+  {
+    "target": "#title",
+    "title": "Name the idea",
+    "text": "Use a short title you can recognize later."
+  },
+  {
+    "target": "#notes",
+    "title": "Add details",
+    "text": "Keep questions and next steps in Notes."
+  }
+]
+  const issues = Pipstep.validate(steps)
+  document.getElementById('pipstep-message').textContent = issues.join(' ')
+  if (issues.length) return
+  this.focus()
+  Pipstep.start(steps)
+}
+</script>
+<!-- Pipstep ends -->
+<small>To change the tips, open start.html in a text editor and edit the title and text inside the steps array.</small>
+</body></html>
