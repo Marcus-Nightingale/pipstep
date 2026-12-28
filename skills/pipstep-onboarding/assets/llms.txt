@@ -23,6 +23,7 @@ document.querySelector('#help').addEventListener('click', () => {
 - validate(steps) returns string[]. Pass {checkTargets:false} as the second argument for structure-only checks in Node. Validate model-generated selectors against the app's intended controls before use.
 - start(steps, {onEnd}) returns {next, back, close}. onEnd receives 'completed', 'dismissed' or 'missing'. Invalid structure throws TypeError. Starting another tour dismisses the previous one. Close on component unmount.
 - The native modal blocks background interaction. Explain controls by name. Keep the launch button mounted for focus return. Check Tab, Shift+Tab, arrow keys, Escape and Done.
+- Pass {overlay:true} for the theme backdrop, {overlay:0.65} for 65% darkness or {overlay:false} for an outline. The tour remains modal.
 - Set --pip-accent, --pip-on-accent and --pip-radius on :root. Keep visible focus and readable contrast.
 
 ## Files
