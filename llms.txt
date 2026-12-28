@@ -4,18 +4,21 @@
 
 ## Integration
 
-Copy pipstep.js and pipstep.css from this distribution. Load the stylesheet and the classic script once. No registry install is required. In a bundler with the local package installed, use import { start, validate } from 'pipstep' and import 'pipstep/pipstep.css' instead of the global. Only call start in the browser.
+For projects with CSS imports, run `npm install pipstep`. Import the module and stylesheet as shown below. For plain HTML, load pipstep.css and pipstep.js from the starter and use the global Pipstep.start and Pipstep.validate instead of imports. Only start a tour in the browser.
 
 Inspect the page. Prefer a stable ID or data attribute that matches one control. For example, given buttons with IDs help and create:
 
 ```js
+import { start, validate } from 'pipstep'
+import 'pipstep/pipstep.css'
+
 const steps = [
   { target: '#create', title: 'New project', text: 'This button opens a blank project.' }
 ]
 document.querySelector('#help').addEventListener('click', () => {
-  const issues = Pipstep.validate(steps)
+  const issues = validate(steps)
   if (issues.length) return console.warn(issues)
-  Pipstep.start(steps)
+  start(steps)
 })
 ```
 
@@ -28,12 +31,12 @@ document.querySelector('#help').addEventListener('click', () => {
 
 ## Files
 
-- [Plain-text agent prompt](./site/prompt.txt)
+- [Plain-text agent prompt](https://mnightingale.dev/pipstep/site/prompt.txt)
 
-- [Interactive documentation](./docs)
-- [Markdown reference](./README.md)
-- [Step array JSON Schema](./src/tour.schema.json)
-- [Example targeting the theme playground](./examples/example.json)
-- [TypeScript API](./src/pipstep.d.ts)
-- [Theme playground](./playground)
-- [Pipstep onboarding skill](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-onboarding.zip)
+- [Interactive documentation](https://mnightingale.dev/pipstep/docs)
+- [Markdown reference](https://mnightingale.dev/pipstep/README.md)
+- [Step array JSON Schema](https://mnightingale.dev/pipstep/src/tour.schema.json)
+- [Example targeting the theme playground](https://mnightingale.dev/pipstep/examples/example.json)
+- [TypeScript API](https://mnightingale.dev/pipstep/src/pipstep.d.ts)
+- [Theme playground](https://mnightingale.dev/pipstep/playground)
+- [Pipstep onboarding skill](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.2/pipstep-onboarding.zip)

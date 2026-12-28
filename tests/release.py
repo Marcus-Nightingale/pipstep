@@ -54,6 +54,15 @@ class ReleaseTests(unittest.TestCase):
             subprocess.run(['node','scripts/check.mjs',root/'examples/example.json'],
                            cwd=Path(folder)/'pipstep-onboarding',check=True)
 
+    def test_npm_readme(self):
+        with tarfile.open(out/f'pipstep-{version}.tgz') as tar:
+            readme = tar.extractfile('package/README.md').read().decode()
+        self.assertEqual(readme, (root/'README.md').read_text())
+        self.assertEqual(re.search(r'```sh\n(.+)', readme)[1], 'npm install pipstep')
+        self.assertNotIn('npm install https://', readme)
+        self.assertNotIn('](./', readme)
+        self.assertIn("import 'pipstep/pipstep.css'", readme)
+
     def test_tarball_contains_exports(self):
         with tarfile.open(out/f'pipstep-{version}.tgz') as tar:
             data=json.load(tar.extractfile('package/package.json'))
