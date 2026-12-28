@@ -1,7 +1,8 @@
 import {test, before, after} from 'node:test'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
-import {readFileSync} from 'node:fs'
+import {readFileSync, mkdtempSync, writeFileSync, rmSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
 import pkg from '../package.json' with {type:'json'}
 
 let browser
@@ -116,7 +117,7 @@ test('docs provide the registry command for each package manager', async t=>{
   const page=await open(t,'docs')
   assert.equal(await page.locator('#manager').inputValue(),'npm')
   assert.equal(await page.locator('#install-command').textContent(),'npm install pipstep')
-  assert.ok(await page.evaluate(()=>document.querySelector('#modules').nextElementSibling.id==='html'))
+  assert.ok(await page.evaluate(()=>document.querySelector('#modules').nextElementSibling.id==='typescript'))
   for(const [manager,command] of Object.entries({
     npm:'npm install pipstep', Bun:'bun add pipstep',
     pnpm:'pnpm add pipstep', Yarn:'yarn add pipstep'
@@ -135,6 +136,10 @@ test('builder defaults to npm and keeps edits across HTML export', async t=>{
   assert.match(code,/import 'pipstep\/pipstep.css'/)
   assert.match(code,/My first tip/)
   assert.match(await page.evaluate(()=>agentPrompt()),/npm install pipstep/)
+  await page.click('#ts-format')
+  assert.match(await generated.innerText(),/const steps: Step\[\]/)
+  assert.match(await generated.innerText(),/My first tip/)
+  assert.match(await page.evaluate(()=>agentPrompt()),/npm install pipstep.*TypeScript/)
   await page.click('#html-format')
   assert.match(await generated.innerText(),/<script src="pipstep.js">/)
   assert.match(await generated.innerText(),/My first tip/)
@@ -185,4 +190,21 @@ test('dark playground keeps the selected accent when the theme changes',async t=
   await toggle.click()
   assert.doesNotMatch(await page.evaluate(()=>theme()),/--pip-bg/)
   assert.match(await page.evaluate(()=>theme()),/--pip-accent: #007969;/)
+})
+
+test('TypeScript docs and playground exports compile in strict mode', async t=>{
+  const page=await open(t,'docs',320)
+  const example=readFileSync('examples/tour.ts','utf8')
+  assert.equal(await page.locator('#typescript pre code').textContent(),example.trim())
+  const link=await page.locator('#typescript a[href*="format=ts"]').getAttribute('href')
+  await page.goto(new URL(link.replace('playground?', 'playground.html?'),page.url()).href)
+  assert.equal(await page.locator('#ts-format').getAttribute('aria-pressed'),'true')
+  assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
+  const dir=mkdtempSync('tests/ts-')
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  writeFileSync(dir+'/generated.ts',await page.locator('#generated').textContent())
+  writeFileSync(dir+'/global.d.ts',"declare module 'pipstep/pipstep.css'")
+  execFileSync(process.execPath,['node_modules/typescript/bin/tsc','--strict','--noEmit',
+    '--module','esnext','--moduleResolution','bundler','--target','es2022',
+    'examples/tour.ts',dir+'/generated.ts',dir+'/global.d.ts'],{stdio:'inherit'})
 })

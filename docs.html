@@ -26,6 +26,7 @@
 <div class="category">Get started</div>
 <a href="#start" aria-current="location">First tour</a>
 <a href="#modules">Install with npm</a>
+<a href="#typescript">TypeScript</a>
 <a href="#html">Plain HTML</a>
 <a href="#agents">Coding agents</a>
 <div class="category">Build a tour</div>
@@ -64,6 +65,30 @@ export function showTour(steps) {
   return start(steps, { onEnd: reason =&gt; console.log(reason) })
 }</code></pre></figure>
 <p>Call <code>showTour(steps)</code> from a click handler after the controls mount. Keep the returned controller and call <code>controller.close()</code> on unmount. Modules can load during server rendering. Starting a tour requires a browser.</p>
+</section>
+<section id="typescript">
+<h2>TypeScript</h2>
+<p><a href="#modules">Install with npm</a>. Pipstep includes its own types. Save this as <code>tour.ts</code> and import it after your page renders. Replace <code>#help</code> with your start button’s selector and <code>#title</code> and <code>#notes</code> with your own targets.</p>
+<figure><figcaption>tour.ts</figcaption><pre><code>import { start, validate, type Controller, type Step } from 'pipstep'
+import 'pipstep/pipstep.css'
+
+const steps: Step[] = [
+  { target: '#title', title: 'Name the idea',
+    text: 'Give your idea a short name.' },
+  { target: '#notes', title: 'Add details',
+    text: 'Keep your next steps here.' }
+]
+
+export function showTour(): Controller {
+  const issues = validate(steps)
+  if (issues.length) throw new Error(issues.join('\n'))
+  return start(steps)
+}
+
+document.querySelector('#help')?.addEventListener('click', showTour)</code></pre></figure>
+<p><code>Step[]</code> checks the shape of each tip as you write. <code>validate</code> checks the live page for missing targets. In a component, call <code>showTour()</code> from your own click handler instead of the last line. Keep the returned <code>Controller</code> and call <code>close()</code> on unmount.</p>
+<p>If your bundler handles CSS but TypeScript reports a missing CSS module, add <code>declare module 'pipstep/pipstep.css'</code> to a <code>global.d.ts</code> file included in your project.</p>
+<p><a href="examples/tour.ts" download>Download tour.ts</a> or <a href="playground?format=ts#tour-builder">build your own TypeScript tour</a>.</p>
 </section>
 <section id="html">
 <h2>Plain HTML</h2>

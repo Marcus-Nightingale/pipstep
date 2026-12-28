@@ -32,13 +32,14 @@ function refresh(){
 }
 function snippet(tour){
   const data=JSON.stringify(tour,null,2).replaceAll('<','\\u003c')
-  if(!$('#npm-guide').hidden){
-    return `import { start, validate } from 'pipstep'
+  if($('#html-guide').hidden){
+    const typed=!$('#ts-guide').hidden
+    return `import { start, validate${typed?", type Controller, type Step":""} } from 'pipstep'
 import 'pipstep/pipstep.css'
 
-const steps = ${data}
+const steps${typed?": Step[]":""} = ${data}
 
-export function showTour() {
+export function showTour()${typed?": Controller":""} {
   const issues = validate(steps)
   if (issues.length) throw new Error(issues.join('\\n'))
   return start(steps, { overlay: ${overlayValue()} })
@@ -112,3 +113,5 @@ $('#colors').addEventListener('click',refresh)
 
 $('#dim').addEventListener('change',refresh)
 $('#strength').addEventListener('input',refresh)
+
+if(new URLSearchParams(location.search).get('format')==='ts') $('#ts-format').click()

@@ -49,6 +49,7 @@
     "./src/pipstep.js"
   ],
   "devDependencies": {
-    "playwright": "1.66.1"
+    "playwright": "1.66.1",
+    "typescript": "6.0.3"
   }
 }

@@ -36,7 +36,10 @@ class ReleaseTests(unittest.TestCase):
                 self.assertTrue(link.startswith(base),link)
                 self.assertTrue((out/link.split('/')[-1]).is_file(),link)
             for href in re.findall(r'href="([^"]+)" download', text):
-                self.assertTrue(href.startswith(base),href)
+                if page == 'docs.html' and href == 'examples/tour.ts':
+                    self.assertIn((root/href).read_text().strip(), text)
+                else:
+                    self.assertTrue(href.startswith(base),href)
 
     def test_starter(self):
         with zipfile.ZipFile(out/'pipstep-starter.zip') as z:

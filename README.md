@@ -42,6 +42,10 @@ document.querySelector('#help').addEventListener('click', () => {
 
 Use one step for a hint without a counter. Each step takes a CSS selector or mounted element as its target, plus a plain-text title and tip.
 
+### TypeScript
+
+The npm package includes declarations for `Step`, `Options`, `Controller` and `EndReason`. [Start with tour.ts](https://mnightingale.dev/pipstep/docs#typescript) or [generate a typed tour in the playground](https://mnightingale.dev/pipstep/playground?format=ts#tour-builder).
+
 ### Plain HTML
 
 [Download the starter](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.2/pipstep-starter.zip) and open `start.html` for a working example. To use it on your own page, copy `pipstep.css` and `pipstep.js` beside your HTML file.
