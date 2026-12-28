@@ -218,23 +218,6 @@ html:has(.license[open]){overflow:hidden}
 .install-command{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:6px}
 .install-command button{margin:0}
 
-#examples{border-top:1px solid var(--rule);padding-block:clamp(42px,7vw,80px);align-items:center}
-#examples p{margin-top:18px;max-width:400px;color:var(--muted)}
-#examples p:last-child{font-size:14px}
-.shop{border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,3vw,32px);font-size:14px;min-width:0}
-.shop h3{font-size:20px;letter-spacing:-.04em}
-.shop select{font-size:14px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);padding:8px;border-radius:7px;min-height:44px}
-.shop label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
-.shop input{accent-color:var(--button-accent);height:18px;width:18px}
-#orders{width:fit-content;margin:12px 0 20px;color:var(--muted)}
-#orders strong{display:block;font:normal 46px/1.1 var(--serif);color:var(--ink)}
-#week{display:flex;justify-content:space-around;background:repeating-linear-gradient(to bottom,var(--rule) 0 1px,transparent 1px 40px);height:152px;font-size:12px;margin-bottom:12px}
-#week span{position:relative;display:flex;align-items:end;justify-content:center;width:13%}
-#week span::before,#week span::after{content:'';width:36%;max-width:18px;position:absolute;bottom:32px;border-radius:3px 3px 0 0}
-#week span::before{right:51%;height:calc(var(--previous) * .79);background:var(--muted)}
-#week span::after{left:51%;height:calc(var(--height) * .79);background:var(--accent)}
-.shop:not(:has(:checked)) #week span::after{left:auto}
-@media(max-width:400px){.shop .top{flex-wrap:wrap;gap:10px}.shop h3{font-size:18px}}
 /* Leave the reading-list check buttons reachable beside the preview. */
 @media(max-width:480px){
   #tip .pip-card{width:min(310px,100% - 64px);padding:16px}

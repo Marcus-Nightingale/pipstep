@@ -321,14 +321,7 @@ test('playground round trips a shared link and treats tips as text',async t=>{
   await page.getByText(/link is incomplete/).waitFor()
 })
 
-test('gallery and interactive API examples launch real tours',async t=>{
-  const page=await open(t,'index',320)
-  for(const [i,count] of [3,2,1].entries()){
-    await page.locator('#examples .method button').nth(i).click()
-    await page.click('#try-example')
-    for(let step=0;step<count;step++) await page.click('.pip-layer .pip-next')
-    assert.equal(await page.locator('.pip-layer').count(),0)
-  }
+test('interactive API example launches a translated tour',async t=>{
   const docs=await open(t,'docs',360)
   await docs.selectOption('#language','es')
   await docs.click('#api-run')

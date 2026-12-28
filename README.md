@@ -76,7 +76,7 @@ Use the same steps and click handler without the imports. Call `Pipstep.validate
 
 Progress saving is opt-in. Only the index or completion marker goes into localStorage. Use a distinct key for each tour version and account.
 
-[Try the API](https://mnightingale.dev/pipstep/docs#api) · [React, Vue, Svelte and Next.js](https://mnightingale.dev/pipstep/docs#frameworks) · [Example gallery](https://mnightingale.dev/pipstep/#examples)
+[Try the API](https://mnightingale.dev/pipstep/docs#api) · [React, Vue, Svelte and Next.js](https://mnightingale.dev/pipstep/docs#frameworks)
 
 ## Styling
 

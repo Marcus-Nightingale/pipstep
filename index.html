@@ -26,7 +26,7 @@
 <section class="hero wrap">
 <div class="pitch">
 <h1>Product tours in <em>plain JavaScript.</em></h1>
-<p>Pipstep adds a guided tour to an existing page with no runtime dependencies. <br>Pick a step in the code to see it in the reading list. <a href="#install">Install with npm</a> or <a href="#examples">try more examples</a>.</p>
+<p>Pipstep adds a guided tour to an existing page with no runtime dependencies. <br>Pick a step in the code to see it in the reading list. <a href="#install">Install with npm</a>.</p>
 </div>
 <div class="workbench">
 <div class="preview-pane">
@@ -109,26 +109,6 @@ help.onclick = () =&gt; {
 <div class="snippet"><code id="prompt">Use Pipstep to build a short, accessible onboarding tour for this web app. Read pipstep-onboarding/SKILL.md if available. Inspect the real UI and choose one useful first task. Write 2–4 steps, each with target, title and text. Use unique selectors. Use the bundled Pipstep files in assets/ or the existing library. Add a replay button, validate targets and test keyboard navigation and mobile layout. Report any checks you could not run.</code><button id="copy" aria-live="polite">Copy prompt</button><a href="site/prompt.txt">Extended prompt</a></div></li>
 <li><h3>Review the tour</h3><p>Try the new tour in your app. Check the wording, keyboard navigation and highlights before shipping.</p></li>
 </ol></div>
-</section>
-<section id="examples" class="wrap setup">
-<div>
-<h2>Try an example</h2>
-<p>Explore a shop dashboard, introduce a new filter or explain a single number.</p>
-<div class="method" role="group" aria-label="Example tour">
-<button aria-pressed="true">Dashboard</button>
-<button aria-pressed="false">New feature</button>
-<button aria-pressed="false">Single hint</button>
-</div>
-<button id="try-example" class="btn">Start dashboard tour</button>
-<p><a href="docs#api">Explore the API</a> · <a href="docs#frameworks">Framework examples</a></p>
-</div>
-<div class="shop">
-<div class="top"><h3>Shop overview</h3>
-<select id="period" aria-label="Sales period"><option>This week</option><option>Last week</option></select></div>
-<div id="orders"><span>Orders</span><strong>184</strong></div>
-<div id="week" role="img"></div>
-<label><input type="checkbox" id="compare"> Compare with previous week</label>
-</div>
 </section>
 </main>
 <footer class="wrap"><span>Pipstep · <a href="LICENSE">MIT license</a></span><nav aria-label="Resources"><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-library.zip" download>Library</a><a href="docs">Docs</a><a href="playground">Playground</a><a href="llms.txt">llms.txt</a></nav></footer>
