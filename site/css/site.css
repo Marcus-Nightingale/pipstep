@@ -125,10 +125,10 @@ footer{align-items:start;flex-direction:column;gap:10px;padding:25px 0}
 @media(min-width:981px) and (min-height:680px){.setup>div{position:sticky;top:60px}}
 @media(max-width:570px){#install{padding:54px 0}.setup{gap:28px}.method button{padding-inline:10px}.setup ol li{padding-left:24px}.setup ol li:before{font-size:12px}#builder fieldset{padding-inline:10px}.snippet{padding-inline:12px}}
 .setup h2 span{color:var(--accent)}
-#manual .snippet+p{margin-top:16px}
-#manual .snippet pre{max-height:none}
-#manual pre code{font-size:13px}
-#manual .snippet pre:focus-visible{outline-color:white}
+:is(#manual,#package) .snippet+p{margin-top:16px}
+:is(#manual,#package) .snippet pre{max-height:none}
+:is(#manual,#package) pre code{font-size:13px}
+:is(#manual,#package) .snippet pre:focus-visible{outline-color:white}
 header nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
 /* Working example */
 .hero{padding:clamp(42px,6.4vh,80px) 0 70px}
@@ -214,3 +214,7 @@ html:has(.license[open]){overflow:hidden}
 .install-links{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:18px;color:var(--accent);font-size:14px}
 .install-links a{padding-block:5px}
 .install-links+.more{margin-top:4px}
+
+.setup [hidden]{display:none}
+.install-command{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:6px}
+.install-command button{margin:0}

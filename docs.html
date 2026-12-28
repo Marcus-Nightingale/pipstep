@@ -23,8 +23,8 @@
 <nav aria-label="Documentation">
 <div class="category">Get started</div>
 <a href="#start" aria-current="location">First tour</a>
+<a href="#modules">Install with npm</a>
 <a href="#html">Plain HTML</a>
-<a href="#modules">Package managers</a>
 <a href="#agents">Coding agents</a>
 <div class="category">Build a tour</div>
 <a href="#steps">Steps &amp; targets</a>
@@ -47,7 +47,21 @@
 <div class="toolbar"><a href="playground" id="style">Playground</a><a id="library" href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-library.zip" download>Library</a></div>
 <button class="btn" id="run">Run example</button>
 </div>
-<div class="paths"><a href="index.html#install">Build a tour <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a><a href="#html">Plain HTML <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,88V192a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h84.69L58.34,69.66A8,8,0,0,1,69.66,58.34L184,172.69V88a8,8,0,0,1,16,0Z"/></svg></a><a href="#modules">Use a bundler <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,88V192a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h84.69L58.34,69.66A8,8,0,0,1,69.66,58.34L184,172.69V88a8,8,0,0,1,16,0Z"/></svg></a><a href="#agents">Coding agent <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,88V192a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h84.69L58.34,69.66A8,8,0,0,1,69.66,58.34L184,172.69V88a8,8,0,0,1,16,0Z"/></svg></a></div>
+<div class="paths"><a href="#modules">Install with npm <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a><a href="#html">Plain HTML <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,88V192a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h84.69L58.34,69.66A8,8,0,0,1,69.66,58.34L184,172.69V88a8,8,0,0,1,16,0Z"/></svg></a><a href="#agents">Coding agent <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,88V192a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h84.69L58.34,69.66A8,8,0,0,1,69.66,58.34L184,172.69V88a8,8,0,0,1,16,0Z"/></svg></a></div>
+</section>
+<section id="modules">
+<h2>Install with npm</h2>
+<p>Run this command in your project folder to install <a href="https://www.npmjs.com/package/pipstep">Pipstep</a>. If your app doesn’t support CSS imports, use <a href="#html">plain HTML</a>.</p>
+<figure><figcaption><select aria-label="Package manager" id="manager"><option>npm</option><option>Bun</option><option>pnpm</option><option>Yarn</option></select></figcaption><pre class="command"><code id="install-command">npm install pipstep</code></pre></figure>
+<figure><figcaption>tour.js</figcaption><pre><code>import { start, validate } from 'pipstep'
+import 'pipstep/pipstep.css'
+
+export function showTour(steps) {
+  const issues = validate(steps)
+  if (issues.length) throw new Error(issues.join('\n'))
+  return start(steps, { onEnd: reason =&gt; console.log(reason) })
+}</code></pre></figure>
+<p>Call <code>showTour(steps)</code> from a click handler after the controls mount. Keep the returned controller and call <code>controller.close()</code> on unmount. Modules can load during server rendering. Starting a tour requires a browser.</p>
 </section>
 <section id="html">
 <h2>Plain HTML</h2>
@@ -80,20 +94,6 @@
 &lt;/script&gt;
 &lt;/html&gt;</code></pre></figure>
 <p>Replace the sample selectors with unique IDs in your app. Keep just one item in the array to show a single hint without a counter.</p>
-</section>
-<section id="modules">
-<h2>Package managers</h2>
-<p>Choose your package manager, then run the command in your project. This installs <a href="https://www.npmjs.com/package/pipstep">Pipstep from npm</a>. Use a bundler that supports CSS imports.</p>
-<figure><figcaption><select aria-label="Package manager" id="manager"><option>npm</option><option>Bun</option><option>pnpm</option><option>Yarn</option></select></figcaption><pre class="command"><code id="install-command">npm install pipstep</code></pre></figure>
-<figure><figcaption>tour.js</figcaption><pre><code>import { start, validate } from 'pipstep'
-import 'pipstep/pipstep.css'
-
-export function showTour(steps) {
-  const issues = validate(steps)
-  if (issues.length) throw new Error(issues.join('\n'))
-  return start(steps, { onEnd: reason =&gt; console.log(reason) })
-}</code></pre></figure>
-<p>Call <code>showTour(steps)</code> from a click handler after the controls mount. Keep the returned controller and call <code>controller.close()</code> on unmount. Modules can load during server rendering. Starting a tour requires a browser.</p>
 </section>
 <section id="agents">
 <h2>With a coding agent</h2>

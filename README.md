@@ -1,32 +1,40 @@
 # Pipstep
 
-Pipstep adds keyboard-friendly product tours and single-step hints to websites with two files and no runtime dependencies.
+Pipstep adds keyboard-friendly product tours and single-step hints to websites with no runtime dependencies.
 
 **[Live demo](https://mnightingale.dev/pipstep/) · [Playground](https://mnightingale.dev/pipstep/playground) · [Documentation](https://mnightingale.dev/pipstep/docs)**
 
 Try the reading list tour in the demo, or select a step in the code to see what it highlights. In the playground you can write tips, preview a theme and copy the code for your own site.
 
-[Download the starter](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-starter.zip) and open `start.html` to run it locally. You can also use the [onboarding skill](./skills/pipstep-onboarding/SKILL.md) with a coding agent.
-
-## Package managers
-
-Install [Pipstep from npm](https://www.npmjs.com/package/pipstep) with your preferred package manager. The imports below use a bundler with CSS support.
+## Install with npm
 
 ```sh
 npm install pipstep
-bun add pipstep
-pnpm add pipstep
-yarn add pipstep
 ```
 
-```js
-import { start, validate } from 'pipstep'
-import 'pipstep/pipstep.css'
-```
-
-[Verify a download](https://mnightingale.dev/pipstep/docs#files) or compare its SHA-256 digest against [SHA256SUMS](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/SHA256SUMS). For example, run `shasum -a 256 pipstep-starter.zip` on macOS.
+[View Pipstep on npm](https://www.npmjs.com/package/pipstep) · [Bun, pnpm and Yarn instructions](https://mnightingale.dev/pipstep/docs#modules)
 
 ## Add a tour
+
+In a project that supports CSS imports, run this after your controls mount. Replace the selectors with IDs from your page.
+
+```js
+import { start } from 'pipstep'
+import 'pipstep/pipstep.css'
+
+document.querySelector('#help').onclick = () => {
+  start([
+    { target: '#create', title: 'Create a project', text: 'Start here.' },
+    { target: '#files', title: 'Browse files', text: 'Find your work here.' }
+  ])
+}
+```
+
+### Plain HTML
+
+[Download the starter](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-starter.zip) and open `start.html` to run it locally. You can also use the [onboarding skill](./skills/pipstep-onboarding/SKILL.md) with a coding agent.
+
+[Verify a download](https://mnightingale.dev/pipstep/docs#files) or compare its SHA-256 digest against [SHA256SUMS](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/SHA256SUMS). For example, run `shasum -a 256 pipstep-starter.zip` on macOS.
 
 Copy pipstep.css and pipstep.js into your project. Load the stylesheet in the head and the script after your controls.
 

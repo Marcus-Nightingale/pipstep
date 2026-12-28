@@ -88,10 +88,18 @@ test('mobile playground applies the chosen opacity and outline mode', async t=>{
 test('changing installation method keeps the versioned release URL',async t=>{
   const page=await open(t)
   const base='https://github.com/Marcus-Nightingale/pipstep/releases/download/v'+pkg.version+'/'
+  assert.equal(await page.locator('#with-npm').getAttribute('aria-pressed'),'true')
+  assert.equal(await page.locator('#package .install-command code').innerText(),'npm install pipstep')
+  assert.ok(await page.locator('#download').isHidden())
   for(const [id,name] of [['with-agent','onboarding'],['by-hand','starter']]){
     await page.click('#'+id)
+    assert.ok(await page.locator('#download').isVisible())
+    assert.ok(await page.locator('#package').isHidden())
     assert.equal(await page.locator('#download').getAttribute('href'),base+'pipstep-'+name+'.zip')
   }
+  await page.click('#with-npm')
+  assert.ok(await page.locator('#package').isVisible())
+  assert.ok(await page.locator('#download').isHidden())
 })
 
 test('docs recognize an intact download and reject a modified file',async t=>{
@@ -106,6 +114,9 @@ test('docs recognize an intact download and reject a modified file',async t=>{
 
 test('docs provide the registry command for each package manager', async t=>{
   const page=await open(t,'docs')
+  assert.equal(await page.locator('#manager').inputValue(),'npm')
+  assert.equal(await page.locator('#install-command').textContent(),'npm install pipstep')
+  assert.ok(await page.evaluate(()=>document.querySelector('#modules').nextElementSibling.id==='html'))
   for(const [manager,command] of Object.entries({
     npm:'npm install pipstep', Bun:'bun add pipstep',
     pnpm:'pnpm add pipstep', Yarn:'yarn add pipstep'
@@ -113,4 +124,21 @@ test('docs provide the registry command for each package manager', async t=>{
     await page.selectOption('#manager',manager)
     assert.equal(await page.locator('#install-command').textContent(),command)
   }
+})
+
+test('builder defaults to npm and keeps edits across HTML export', async t=>{
+  const page=await open(t,'playground',360)
+  const generated=page.locator('#generated')
+  await page.locator('#builder input[name=title]').first().fill('My first tip')
+  const code=await generated.innerText()
+  assert.match(code,/import .* from 'pipstep'/)
+  assert.match(code,/import 'pipstep\/pipstep.css'/)
+  assert.match(code,/My first tip/)
+  assert.match(await page.evaluate(()=>agentPrompt()),/npm install pipstep/)
+  await page.click('#html-format')
+  assert.match(await generated.innerText(),/<script src="pipstep.js">/)
+  assert.match(await generated.innerText(),/My first tip/)
+  await page.click('#npm-format')
+  assert.equal(await generated.innerText(),code)
+  assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
 })

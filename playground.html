@@ -38,7 +38,12 @@
 <div>
 <h2>Write your tips</h2>
 <p>Enter the ID of an existing button or field. For <code>&lt;input id="title"&gt;</code>, enter <code>title</code>. Add one step for each tip.</p>
-<p>Copy the two files from the <a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-starter.zip" download>starter</a> beside your HTML page. Paste the generated code before <code>&lt;/body&gt;</code>. It includes your theme and a Start tour button.</p>
+<div class="method" role="group" aria-label="Code format">
+<button type="button" aria-pressed="true" aria-controls="npm-guide" id="npm-format">npm</button>
+<button type="button" aria-pressed="false" aria-controls="html-guide" id="html-format">HTML</button>
+</div>
+<p id="npm-guide">Run <code>npm install pipstep</code>. Copy the code into your app and call <code>showTour()</code> from a button after the controls mount. Use <strong>Copy CSS</strong> above to add your theme to your stylesheet.</p>
+<p id="html-guide" hidden>Copy the two files from the <a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-starter.zip" download>starter</a> beside your HTML page. Paste the generated code before <code>&lt;/body&gt;</code>. It includes your theme and a Start tour button.</p>
 <button id="agent" class="btn line"><span role="status">Copy AI prompt</span></button></div>
 <div class="fields"><div id="builder"></div>
 <div class="builder-actions"><button type="button" id="add">Add step</button><button type="button" id="reset-builder">Reset example</button></div>
@@ -137,7 +142,7 @@ function theme(){
  return ':root {\n  --pip-accent: '+accent+';\n  --pip-radius: '+$('#radius').value+';\n  --pip-overlay: '+backdropColor()+';\n}'+(overlayValue()?'':'\n.pip-spot { outline: 2px solid var(--pip-accent); }')
 }
 function agentPrompt(){
- return `Add a short, accessible product tour to this app using the supplied Pipstep folder. Read the supplied SKILL.md or llms.txt if available and inspect the actual UI first. If you cannot edit the project, return a patch and label untested selectors. Use the local module with its CSS or the standalone pipstep.js and pipstep.css. Keep the existing design and framework.
+ return `Add a short, accessible product tour to this app using Pipstep. Read the supplied SKILL.md or llms.txt if available and inspect the actual UI first. If you cannot edit the project, return a patch and label untested selectors. ${$('#npm-guide').hidden ? 'Use the standalone pipstep.js and pipstep.css.' : "Use npm install pipstep if needed. Import { start, validate } from 'pipstep' and import 'pipstep/pipstep.css'."} Keep the existing design and framework.
 
 Choose 3–4 useful controls from one screen. Use unique, stable selectors. Define a JSON array matching tour.schema.json. Each step uses target, title and text. Explain each feature briefly in plain language. Background controls are inert during the tour.
 

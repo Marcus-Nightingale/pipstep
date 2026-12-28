@@ -162,21 +162,29 @@ $('#copy').onclick=async()=>{
     setTimeout(()=>$('#copy').textContent='Copy prompt',1600)
   }catch{prompt('Copy this prompt',promptText)}
 }
-function method(useAgent){
-  $('#manual').hidden=useAgent
-  $('#assisted').hidden=!useAgent
-  $('#by-hand').setAttribute('aria-pressed',!useAgent)
-  $('#with-agent').setAttribute('aria-pressed',useAgent)
-  $('#setup-description').innerHTML=useAgent
-    ? 'The skill includes Pipstep and instructions for building a tour from your app’s existing controls.'
-    : 'The starter includes a working example. Open <code>start.html</code> in a browser to try it.'
-  const download=$('#download')
-  download.href=new URL(useAgent?'pipstep-onboarding.zip':'pipstep-starter.zip',download.href).href
-  $('#download').textContent=useAgent?'Download skill':'Download starter'
+const methods=document.querySelectorAll('#install .method button')
+const descriptions={
+  package:$('#setup-description').textContent,
+  manual:'The starter includes a working example. Open start.html in a browser to try it.',
+  assisted:'The skill includes Pipstep and instructions for building a tour from your app’s existing controls.'
 }
-$('#by-hand').onclick=()=>method(false)
-$('#with-agent').onclick=()=>method(true)
-
+for(const button of methods){
+  button.onclick=()=>{
+    const mode=button.getAttribute('aria-controls')
+    for(const option of methods){
+      option.setAttribute('aria-pressed',option===button)
+      document.getElementById(option.getAttribute('aria-controls')).hidden=option!==button
+    }
+    $('#setup-description').textContent=descriptions[mode]
+    const download=$('#download')
+    download.hidden=mode==='package'
+    $('.install-links a[href$="#files"]').hidden=download.hidden
+    $('.install-links a[href$="#modules"]').hidden=!download.hidden
+    const agent=mode==='assisted'
+    download.href=new URL(agent?'pipstep-onboarding.zip':'pipstep-starter.zip',download.href).href
+    download.textContent=agent?'Download skill':'Download starter'
+  }
+}
 
 for (const button of document.querySelectorAll('.copy-example')){
   button.onclick=async()=>{

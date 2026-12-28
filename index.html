@@ -24,7 +24,7 @@
 <section class="hero wrap">
 <div class="pitch">
 <h1>Product tours in <em>plain JavaScript.</em></h1>
-<p>Pipstep adds a guided tour to an existing page with two files and no dependencies. <br>Pick a step in the code to see it in the reading list. <a href="#install">Installation guide</a></p>
+<p>Pipstep adds a guided tour to an existing page with no runtime dependencies. <br>Pick a step in the code to see it in the reading list. <a href="#install">Install with npm</a></p>
 </div>
 <div class="workbench">
 <div class="preview-pane">
@@ -50,16 +50,38 @@
 <div class="wrap setup">
 <div>
 <h2>Installation</h2>
-<p id="setup-description">The starter includes a working example. Open <code>start.html</code> in a browser to try it.</p>
+<p id="setup-description">Use npm if your app can import CSS. For a page without a build step, choose HTML.</p>
 <div class="method" role="group" aria-label="Setup method">
-<button aria-pressed="true" aria-controls="manual" id="by-hand">HTML</button>
+<button aria-pressed="true" aria-controls="package" id="with-npm">npm</button>
+<button aria-pressed="false" aria-controls="manual" id="by-hand">HTML</button>
 <button aria-pressed="false" aria-controls="assisted" id="with-agent">Coding agent</button>
 </div>
-<a class="btn" id="download" href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-starter.zip" download>Download starter</a>
-<div class="install-links"><a href="docs#modules">npm, Bun, pnpm or Yarn</a><a href="docs#files">Verify a download</a></div>
+<a hidden class="btn" id="download" href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-starter.zip" download>Download starter</a>
+<div class="install-links"><a href="docs#modules">Other package managers</a><a hidden href="docs#files">Verify a download</a></div>
 <a class="more" href="docs">Read the documentation <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
 </div>
-<ol id="manual">
+<ol id="package">
+<li><h3>Install Pipstep</h3>
+<p>Run this in your project folder.</p>
+<div class="snippet install-command"><pre tabindex="0"><code>npm install pipstep</code></pre><button class="copy-example" aria-live="polite">Copy code</button></div></li>
+<li><h3>Start a tour</h3>
+<p>Replace <code>#help</code> with your launch button and <code>#title</code> and <code>#notes</code> with the controls you want to highlight. Run this code once those elements are on the page.</p>
+<div class="snippet"><pre tabindex="0"><code>import { start } from 'pipstep'
+import 'pipstep/pipstep.css'
+
+const help =
+  document.querySelector('#help')
+help.onclick = () =&gt; {
+  start([
+    { target: '#title', title: 'Name the idea',
+      text: 'Give your idea a short name.' },
+    { target: '#notes', title: 'Add details',
+      text: 'Keep your next steps here.' }
+  ])
+}</code></pre><button class="copy-example" aria-live="polite">Copy code</button></div>
+<p><a href="playground#tour-builder">Write your own tips in the playground</a></p>
+</li></ol>
+<ol id="manual" hidden>
 <li><h3>Add Pipstep to your page</h3>
 <p>Unzip the starter. Put <code>pipstep.css</code> and <code>pipstep.js</code> beside your HTML file. Paste these two lines inside <code>&lt;head&gt;</code>.</p>
 <div class="snippet"><pre tabindex="0"><code>&lt;link rel="stylesheet" href="pipstep.css"&gt;

@@ -32,6 +32,18 @@ function refresh(){
 }
 function snippet(tour){
   const data=JSON.stringify(tour,null,2).replaceAll('<','\\u003c')
+  if(!$('#npm-guide').hidden){
+    return `import { start, validate } from 'pipstep'
+import 'pipstep/pipstep.css'
+
+const steps = ${data}
+
+export function showTour() {
+  const issues = validate(steps)
+  if (issues.length) throw new Error(issues.join('\\n'))
+  return start(steps, { overlay: ${overlayValue()} })
+}`
+  }
   return `<link rel="stylesheet" href="pipstep.css">
 <style>${theme()}</style>
 <script src="pipstep.js"></script>
@@ -47,6 +59,16 @@ document.getElementById('pipstep-launch').onclick = function () {
   Pipstep.start(steps, { overlay: ${overlayValue()} })
 }
 </script>`
+}
+const formats=document.querySelectorAll('#tour-builder .method button')
+for(const button of formats){
+  button.onclick=()=>{
+    for(const option of formats){
+      option.setAttribute('aria-pressed',option===button)
+      document.getElementById(option.getAttribute('aria-controls')).hidden=option!==button
+    }
+    refresh()
+  }
 }
 function resetExample(){
   builder.replaceChildren()
