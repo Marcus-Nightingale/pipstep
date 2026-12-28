@@ -4,7 +4,7 @@ aside{align-self:start;position:sticky;top:24px;max-height:calc(100vh - 48px);ov
 aside nav{display:flex;align-items:stretch;flex-direction:column;gap:2px}
 aside nav a{min-height:37px;padding:6px 14px;border-radius:7px;color:#535452}
 aside nav a:hover{background:#f2f0eb;text-decoration:none}
-aside nav a[aria-current]{background:#e1e9ff;color:#214cb5}
+aside nav a[aria-current]{background:var(--accent-soft);color:var(--accent)}
 aside nav a:focus-visible{outline-offset:-3px}
 .category{font:500 12px/1.5 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em;padding:0 14px;margin:24px 0 7px}
 .category:first-child{margin-top:0}
@@ -18,7 +18,7 @@ main p,dd{color:#494b50;line-height:1.65}
 p{margin-top:16px}
 .lede{font-size:19px;max-width:600px}
 main a:not(.btn){color:#26262a;text-decoration-color:#9e9e99;text-underline-offset:4px}
-main a:hover{color:#214cb5;text-decoration-color:currentColor}
+main a:hover{color:var(--accent);text-decoration-color:currentColor}
 .example{display:flex;align-items:center;justify-content:center;gap:32px;min-height:186px;background:#f2f3f5;border-block:1px solid var(--rule);margin-top:28px;padding:20px}
 .toolbar{display:flex;align-items:center;background:white;border-radius:10px;box-shadow:0 3px 14px #28271d12,0 0 0 1px #0001;padding:4px}
 .toolbar a{padding:12px;font-size:14px;font-weight:500;text-decoration:none;border-radius:7px}
@@ -30,11 +30,11 @@ dt{font-weight:600;letter-spacing:-.015em}
 dd{margin:4px 0 20px}
 figure{margin:24px 0 0;background:#202731;color:#f8f6f0;border-radius:5px;overflow:hidden}
 figcaption{border-bottom:1px solid #ffffff25;display:flex;align-items:center;justify-content:space-between;color:#cfcfcd;padding:2px 12px 2px 20px;font:13px ui-monospace,monospace}
-figcaption button{color:#c1d4ff;font:500 14px system-ui;min-height:44px;padding:0 10px}
+figcaption button{color:var(--accent-light);font:500 14px system-ui;min-height:44px;padding:0 10px}
 figcaption button:hover{text-decoration:underline}
 figcaption button:focus-visible{outline-color:white;outline-offset:-3px}
 pre{padding:20px;margin:0;overflow:auto}
-pre:focus-visible{outline-offset:-4px;outline-color:#c1d4ff}
+pre:focus-visible{outline-offset:-4px;outline-color:var(--accent-light)}
 pre.prose{white-space:pre-wrap}
 pre.prose code{font:16px/1.65 system-ui}
 :not(pre)>code,kbd{background:#efeee9;border-radius:4px;padding:2px 5px;color:#342f2a;font-size:.91em}

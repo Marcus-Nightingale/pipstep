@@ -74,7 +74,7 @@ Set variables on the root since the dialog attaches directly to the body. The ov
 
 ```css
 :root {
-  --pip-accent: #245ee8;
+  --pip-accent: #b94608;
   --pip-on-accent: white;
   --pip-radius: 12px;
   --pip-width: 310px;

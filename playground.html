@@ -105,7 +105,7 @@ $('#hint').onclick=()=>launch($('#hint'),[
  {target:'#docs',title:'Ready to build your own?',text:'Docs has the HTML and JavaScript for your first step.'}
 ])
 let accent
-for(const [name,color] of Object.entries({Ink:'#191a1c',Blue:'#245ee8',Teal:'#007969',Orange:'#c34815',Rose:'#c62c53'})){
+for(const [name,color] of Object.entries({Orange:getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),Ink:'#191a1c',Blue:'#245ee8',Teal:'#007969',Rose:'#c62c53'})){
  const b=document.createElement('button')
  b.className='swatch'
  b.setAttribute('aria-label',name)
