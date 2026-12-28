@@ -89,7 +89,7 @@ form input,form button{padding:0 9px}form input{font-size:16px}
 ol li{padding-left:30px}
 footer{align-items:start;flex-direction:column;gap:10px;padding:25px 0}
 }
-@media(max-width:370px){header nav{gap:8px}.btn.small span{display:none}.brand{font-size:18px}.stage{padding-inline:6px}.meta{font-size:12px}}
+@media(max-width:370px){header nav{gap:8px}.brand{font-size:18px}.stage{padding-inline:6px}.meta{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #tip{position:absolute;inset:0;pointer-events:none}
 #tip .pip-card{pointer-events:auto}
@@ -235,3 +235,7 @@ html:has(.license[open]){overflow:hidden}
 #week span::after{left:51%;height:calc(var(--height) * .79);background:var(--accent)}
 .shop:not(:has(:checked)) #week span::after{left:auto}
 @media(max-width:400px){.shop .top{flex-wrap:wrap;gap:10px}.shop h3{font-size:18px}}
+/* Leave the reading-list check buttons reachable beside the preview. */
+@media(max-width:480px){
+  #tip .pip-card{width:min(310px,100% - 64px);padding:16px}
+}

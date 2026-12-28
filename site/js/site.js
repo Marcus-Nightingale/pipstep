@@ -112,7 +112,7 @@ function place(){
   if(!target)return
   const base=$('#tip').getBoundingClientRect(), rect=target.getBoundingClientRect()
   const center=rect.left+rect.width/2-base.left
-  const left=Math.max(12,Math.min(center-preview.box.offsetWidth/2,base.width-preview.box.offsetWidth-12))
+  const left=matchMedia('(max-width:480px)').matches?8:Math.max(12,Math.min(center-preview.box.offsetWidth/2,base.width-preview.box.offsetWidth-12))
   preview.box.style.left=left+'px'
   preview.box.style.top=(rect.bottom-base.top+18)+'px'
   preview.box.style.setProperty('--pip-pointer',center-left+'px')

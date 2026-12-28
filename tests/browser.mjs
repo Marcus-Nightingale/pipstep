@@ -230,7 +230,15 @@ test('axe checks each page and the open tour',async t=>{
       failures.push(...await page.evaluate(async()=> (await axe.run({preload:false,runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']})).violations.map(v=>[v.id,v.nodes.slice(0,4).map(n=>n.target)])))
     }
     await scan()
-    if(name==='index'){await page.click('#run');await scan()}
+    if(name==='index'){
+      await page.click('#run')
+      await scan()
+      await page.keyboard.press('Escape')
+      await page.click('#restart')
+    }
+    await page.setViewportSize({width:360,height:740})
+    await page.click('.theme-switch')
+    await scan()
   }
   assert.deepEqual(failures,[])
 })
