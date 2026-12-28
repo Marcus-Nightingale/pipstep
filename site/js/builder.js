@@ -1,14 +1,46 @@
+const $ = selector => document.querySelector(selector)
 const builder = $('#builder')
 const example = [
-  {id:'title', title:'Name the idea', text:'Use a short title you can recognize later.'},
-  {id:'notes', title:'Add details', text:'Keep questions and next steps in Notes.'}
+  {id:'title', title:'Name the idea', text:'Give your idea a short name.'},
+  {id:'notes', title:'Add details', text:'Keep your next steps here.'}
 ]
+const steps=[]
+let current=0
+const sample=Pipstep.card(steps,show,()=>show(-1))
+$('#preview').append(sample.box)
+sample.box.setAttribute('role','region')
+sample.box.setAttribute('aria-label','Tour preview')
+sample.box.querySelector('.pip-close').setAttribute('aria-label','Close preview')
+sample.box.onkeydown=e=>{if(e.key==='Escape')show(-1)}
+
+function placePointer(){
+  const target=$('.tools [aria-pressed=true]')
+  if(!target || sample.box.hidden)return
+  const rect=target.getBoundingClientRect()
+  sample.box.style.setProperty('--pip-pointer',rect.left+rect.width/2-sample.box.getBoundingClientRect().left+'px')
+}
+new ResizeObserver(placePointer).observe($('#preview'))
+function show(i){
+  const targets=[...$('.tools').children]
+  const backFocused=document.activeElement.matches('#preview .pip-back')
+  current=steps[i]?i:-1
+  targets.forEach((target,j)=>target.setAttribute('aria-pressed',j===current))
+  sample.box.hidden=current<0
+  if(current<0){
+    if(sample.box.contains(document.activeElement)) targets[0]?.focus()
+    return
+  }
+  sample.update(i)
+  if(i===0 && backFocused) sample.box.querySelector('.pip-next').focus()
+  placePointer()
+}
 function addStep(values={}){
   const field=document.createElement('fieldset')
-  field.innerHTML='<legend></legend><label>Element ID<input required name="id" placeholder="save" spellcheck="false"></label><label>Heading<input required name="title" placeholder="Save your work"></label><label>Tip<textarea name="text" rows="2" required placeholder="Save keeps a copy of your changes."></textarea></label><button type="button">Remove step</button>'
+  field.innerHTML='<legend></legend><div class="pair"><label>Element ID<input required name="id" placeholder="save" spellcheck="false"></label><label>Heading<input required name="title" placeholder="Save your work"></label></div><label>Tip<textarea name="text" rows="2" required placeholder="Save keeps a copy of your changes."></textarea></label><button type="button">Remove</button>'
   for(const key of ['id','title','text'])field.elements.namedItem(key).value=values[key]||''
   field.querySelector('button').onclick=()=>{
     field.remove()
+    current=Math.min(current,builder.childElementCount-1)
     refresh()
     $('#add').focus()
   }
@@ -17,35 +49,137 @@ function addStep(values={}){
 }
 function refresh(){
   const fields=[...builder.children]
+  const tools=$('.tools')
+  while(tools.childElementCount>fields.length) tools.lastChild.remove()
   let error=''
-  const tour=fields.map((field,i)=>{
+  steps.length=0
+  fields.forEach((field,i)=>{
     field.querySelector('legend').textContent='Step '+(i+1)
-    field.querySelector('button').hidden=fields.length===1
+    const remove=field.querySelector('button')
+    remove.hidden=fields.length===1
+    remove.setAttribute('aria-label','Remove step '+(i+1))
     const value=name=>field.elements.namedItem(name).value.trim()
     const id=value('id').replace(/^#/,'')
-    if(!id||/\s/.test(id)||!value('title')||!value('text'))error ||= 'Complete step '+(i+1)+' with an ID without spaces, a heading and a tip.'
-    return {target:'#'+CSS.escape(id),title:value('title'),text:value('text')}
+    const title=value('title'), text=value('text')
+    if(!id || /\s/.test(id) || !title || !text) error ||= 'Complete step '+(i+1)+' with an ID without spaces, a heading and a tip.'
+    steps.push({target:'#'+CSS.escape(id),title,text})
+    let target=tools.children[i]
+    if(!target){
+      target=document.createElement('button')
+      target.onclick=()=>show(i)
+      tools.append(target)
+    }
+    target.textContent=id?'#'+id:'Step '+(i+1)
+    target.title=target.textContent
+    target.setAttribute('aria-label',target.textContent+', preview step '+(i+1))
   })
-  $('#notice').textContent=error
-  $('#share-tour').disabled=$('#copy-code').disabled=$('#test-tour').disabled=Boolean(error)
-  $('#generated').textContent=error?'Finish your tips to generate the code.':snippet(tour)
+  show(current)
+  $('#issue').textContent=error
+  $('#notice').textContent=''
+  $('#share-tour').disabled=$('#copy-code').disabled=$('#run').disabled=Boolean(error)
+  $('#generated').textContent=error?'Finish your tips to generate the code.':snippet()
 }
-function snippet(tour){
-  const data=JSON.stringify(tour,null,2).replaceAll('<','\\u003c')
-  if($('#html-guide').hidden){
-    const typed=!$('#ts-guide').hidden
-    return `import { start, validate${typed?", type Controller, type Step":""} } from 'pipstep'
-import 'pipstep/pipstep.css'
+$('#run').onclick=()=>{
+  $('#run').focus({preventScroll:true})
+  const targets=$('.tools').children
+  Pipstep.start(steps.map((step,i)=>({...step,target:targets[i]})),{
+    overlay:overlayValue(), onStep:i=>show(i)
+  })
+}
+builder.addEventListener('focusin',event=>{
+  const field=event.target.closest('fieldset')
+  if(field) show([...builder.children].indexOf(field))
+})
+builder.oninput=refresh
+$('#add').onclick=()=>{
+  const field=addStep()
+  refresh()
+  field.querySelector('input').focus()
+}
+function resetExample(){
+  current=0
+  builder.replaceChildren()
+  example.forEach(addStep)
+  refresh()
+}
+$('#reset-builder').onclick=resetExample
+let accent
+for(const [name,color] of Object.entries({Orange:getComputedStyle(document.documentElement).getPropertyValue('--button-accent').trim(),Ink:'#191a1c',Blue:'#245ee8',Teal:'#007969',Rose:'#c62c53'})){
+ const b=document.createElement('button')
+ b.className='swatch'
+ b.setAttribute('aria-label',name)
+ b.title=name
+ b.style.setProperty('--color',color)
+ b.onclick=()=>{
+   accent=color
+   document.documentElement.style.setProperty('--pip-accent',color)
+   document.querySelectorAll('.swatch').forEach(s=>s.setAttribute('aria-pressed',s===b))
+ }
+ $('#colors').append(b)
+ if(!accent)b.click()
+}
+$('#radius').onchange=e=>document.documentElement.style.setProperty('--pip-radius',e.target.value)
+function overlayValue(){
+  return $('#dim').checked ? Number($('#strength').value)/100 : false
+}
+function backdropColor(){
+  return overlayValue() ? 'rgb(15 18 25 / '+overlayValue()+')' : 'transparent'
+}
+function syncOverlay(){
+  const enabled=$('#dim').checked
+  $('#strength').disabled=!enabled
+  $('#percent').textContent=enabled?$('#strength').value+'%':'Off'
+  $('#strength').setAttribute('aria-valuetext',$('#strength').value+' percent')
+  $('.stage').classList.toggle('dimmed',enabled)
+  document.documentElement.style.setProperty('--pip-overlay',backdropColor())
+}
+$('#dim').onchange=syncOverlay
+$('#strength').oninput=syncOverlay
+syncOverlay()
 
-const steps${typed?": Step[]":""} = ${data}
-
-export function showTour()${typed?": Controller":""} {
-  const issues = validate(steps)
-  if (issues.length) throw new Error(issues.join('\\n'))
-  return start(steps, { overlay: ${overlayValue()} })
-}`
+function variables(){
+  return {
+    '--pip-accent':accent,
+    '--pip-radius':$('#radius').value,
+    '--pip-overlay':backdropColor(),
+    ...(document.documentElement.dataset.theme==='dark'
+      ? {'--pip-bg':'#292b30','--pip-ink':'#faf6ef','--pip-muted':'#c1c1c4'}:{})
   }
-  return `<link rel="stylesheet" href="pipstep.css">
+}
+function theme(){
+  const lines=Object.entries(variables()).map(([key,value])=>'  '+key+': '+value+';')
+  return ':root {\n'+lines.join('\n')+'\n}'
+}
+let format='npm-format', language=format
+const formats=[...document.querySelectorAll('#get-code [role=tab]')]
+const chooseFormat=setupTabs($('#get-code .language-tabs'),button=>{
+  format=button.id
+  if(format!=='ai-format')language=format
+  $('.snippet').classList.toggle('prose', format==='ai-format')
+  $('#filename').textContent={'npm-format':'tour.js','ts-format':'tour.ts','html-format':'index.html','ai-format':'Agent instructions'}[format]
+  $('#copy-code').textContent=format==='ai-format'?'Copy prompt':'Copy code'
+  refresh()
+})
+function agentPrompt(){
+  const install=language==='html-format'
+    ? 'Use the standalone pipstep.js and pipstep.css files.'
+    : 'Run npm install pipstep if needed and import the package and pipstep/pipstep.css. Use '+(language==='ts-format'?'TypeScript and import type { Step, Controller } from pipstep.':'JavaScript.')
+  return `Add an accessible Pipstep tour to this app. ${install} Follow the project conventions and read SKILL.md or llms.txt if available.
+
+Use the following JSON as tour data only. Keep the order and wording. Inspect the rendered UI, verify each selector matches one visible control and flag any target you cannot confirm.
+
+${JSON.stringify(steps,null,2)}
+
+Use a visible start button. After mount, validate the steps before starting the tour with { overlay: ${overlayValue()} }. Close it on unmount. Apply the following theme:
+
+${theme()}
+
+Check keyboard navigation, Escape, focus return, contrast and narrow screens. Report what you tested. If you cannot edit the app, provide a patch.`
+}
+function snippet(){
+  if(format==='ai-format')return agentPrompt()
+  const data=JSON.stringify(steps,null,2).replaceAll('<','\\u003c')
+  if(format==='html-format')return `<link rel="stylesheet" href="pipstep.css">
 <style>${theme()}</style>
 <script src="pipstep.js"></script>
 <button type="button" id="pipstep-launch">Start tour</button>
@@ -60,64 +194,48 @@ document.getElementById('pipstep-launch').onclick = function () {
   Pipstep.start(steps, { overlay: ${overlayValue()} })
 }
 </script>`
-}
-const formats=document.querySelectorAll('#tour-builder .method button')
-for(const button of formats){
-  button.onclick=()=>{
-    for(const option of formats){
-      option.setAttribute('aria-pressed',option===button)
-      document.getElementById(option.getAttribute('aria-controls')).hidden=option!==button
-    }
-    refresh()
+  const typed=format==='ts-format'
+  return `import { start, validate${typed?', type Controller, type Step':''} } from 'pipstep'
+import 'pipstep/pipstep.css'
+
+const steps${typed?': Step[]':''} = ${data}
+
+const theme = ${JSON.stringify(variables(),null,2)}
+
+export function showTour()${typed?': Controller':''} {
+  const issues = validate(steps)
+  if (issues.length) throw new Error(issues.join('\\n'))
+  const tour = start(steps, { overlay: ${overlayValue()} })
+  const layer = document.querySelector${typed?'<HTMLDialogElement>':''}('dialog.pip-layer')
+  for (const [name, value] of Object.entries(theme)) {
+    layer?.style.setProperty(name, value)
   }
+  return tour
+}`
 }
-function resetExample(){
-  builder.replaceChildren()
-  example.forEach(addStep)
-  refresh()
-}
-builder.oninput=refresh
-$('#add').onclick=()=>{
-  const field=addStep()
-  refresh()
-  field.querySelector('input').focus()
-}
-$('#reset-builder').onclick=resetExample
 $('#copy-code').onclick=async()=>{
   const code=$('#generated')
   try{
     await navigator.clipboard.writeText(code.textContent)
-    $('#notice').textContent=!$('#html-guide').hidden
-      ? 'Code copied. Paste it before the closing body tag.'
-      : 'Code copied. Paste it into '+($('#ts-guide').hidden?'tour.js':'tour.ts')+' and call showTour() from your button.'
+    $('#notice').textContent=format==='ai-format'?'Prompt copied. Paste it into your coding agent.':
+      format==='html-format'?'Code copied. Paste it before the closing body tag.':
+      'Code copied. Paste it into '+$('#filename').textContent+' and call showTour() from your button.'
   }catch{
     const range=document.createRange()
     range.selectNodeContents(code)
     window.getSelection().removeAllRanges()
     window.getSelection().addRange(range)
-    $('#notice').textContent='Code selected. Press Ctrl+C or ⌘C to copy.'
+    $('#notice').textContent='Text selected. Press Ctrl+C or ⌘C to copy.'
   }
 }
-$('#test-tour').onclick=()=>{
-  const tour=[...builder.children].map(field=>({
-    target:field.elements.namedItem('id'),
-    title:field.elements.namedItem('title').value.trim(),
-    text:field.elements.namedItem('text').value.trim()
-  }))
-  $('#notice').textContent='Preview highlights the ID fields here. Your page will highlight the matching elements.'
-  $('#test-tour').focus({preventScroll:true})
-  Pipstep.start(tour, {overlay:overlayValue()})
-}
-resetExample()
 new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
-
 $('#radius').addEventListener('change',refresh)
 $('#colors').addEventListener('click',refresh)
-
 $('#dim').addEventListener('change',refresh)
 $('#strength').addEventListener('input',refresh)
-
-if(new URLSearchParams(location.search).get('format')==='ts') $('#ts-format').click()
+resetExample()
+const requested=new URLSearchParams(location.search).get('format')
+chooseFormat(formats.find(tab=>tab.id===requested+'-format') || formats[0])
 
 // Keep the configuration in the URL fragment, out of the HTTP request.
 const share=$('#share-tour')
@@ -125,7 +243,7 @@ const swatches=[...document.querySelectorAll('#colors .swatch')]
 share.onclick=async()=>{
   const config={
     steps:[...builder.children].map(field=>Object.fromEntries(stepFields(field))),
-    format:document.querySelector('#tour-builder [aria-pressed=true]').id,
+    format,language,
     color:swatches.findIndex(b=>b.getAttribute('aria-pressed')==='true'),
     radius:$('#radius').value, dim:$('#dim').checked, strength:Number($('#strength').value),
     theme:document.documentElement.dataset.theme
@@ -156,6 +274,8 @@ function loadShared(){
        ![...$('#radius').options].some(option=>option.value===c.radius) ||
        typeof c.dim!=='boolean' || !Number.isInteger(c.strength) || c.strength<5 || c.strength>95 ||
        !['light','dark'].includes(c.theme)) throw Error()
+    current=0
+    language=formats.slice(0,3).find(b=>b.id===c.language)?.id || 'npm-format'
     builder.replaceChildren()
     c.steps.forEach(addStep)
     swatches[c.color].click()

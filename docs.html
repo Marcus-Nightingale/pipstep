@@ -23,53 +23,55 @@
 <div class="layout wrap">
 <aside>
 <nav aria-label="Documentation">
-<div class="category">Get started</div>
-<a href="#start" aria-current="location">First tour</a>
-<a href="#modules">Install with npm</a>
-<a href="#typescript">TypeScript</a>
-<a href="#html">Plain HTML</a>
-<a href="#frameworks">Frameworks</a>
-<a href="#agents">Coding agents</a>
-<div class="category">Build a tour</div>
-<a href="#steps">Steps &amp; targets</a>
-<a href="#validation">Live validator</a>
+<a href="#start">Quick start</a>
+<a href="#steps">Creating a tour</a>
 <a href="#theme">Styling</a>
+<a href="#integrations">Integrations</a>
+<a href="#api">API reference</a>
 <a href="#accessibility">Accessibility</a>
-<div class="category">Reference</div>
-<a href="#api">JavaScript API</a>
-<a href="#trouble">Troubleshooting</a>
-<a href="#files">Downloads</a>
+<a href="#trouble">Troubleshooting &amp; downloads</a>
 </nav>
 <label class="mobile">Jump to <select aria-label="Jump to section"></select></label>
 </aside>
 <main id="main">
 <section id="start">
-
-<h1>Your first tour</h1>
-<p class="lede">Pipstep highlights one control at a time. Try this two-step tour, then choose how to add one to your app.</p>
-<div class="example">
-<div class="toolbar"><a href="playground" id="style">Playground</a><a id="library" href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-library.zip" download>Library</a></div>
-<button class="btn" id="run">Run example</button>
+<h1>Quick start</h1>
+<p class="lede">Add a two-step tour to a form. <a href="#steps">Try it here</a> or <a href="playground">build your own</a>.</p>
+<div class="language-tabs" role="tablist" aria-label="Quick start language">
+<button role="tab" id="tab-modules" aria-controls="modules" aria-selected="true">JavaScript</button>
+<button role="tab" id="tab-typescript" aria-controls="typescript" aria-selected="false">TypeScript</button>
+<button role="tab" id="tab-html" aria-controls="html" aria-selected="false">HTML</button>
 </div>
-<div class="paths"><a href="#modules">Install with npm <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a><a href="#html">Plain HTML <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,88V192a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h84.69L58.34,69.66A8,8,0,0,1,69.66,58.34L184,172.69V88a8,8,0,0,1,16,0Z"/></svg></a><a href="#agents">Coding agent <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,88V192a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h84.69L58.34,69.66A8,8,0,0,1,69.66,58.34L184,172.69V88a8,8,0,0,1,16,0Z"/></svg></a></div>
-</section>
-<section id="modules">
-<h2>Install with npm</h2>
-<p>Run this command in your project folder to install <a href="https://www.npmjs.com/package/pipstep">Pipstep</a>. If your app doesn’t support CSS imports, use <a href="#html">plain HTML</a>.</p>
+<div id="package-setup">
 <figure><figcaption><select aria-label="Package manager" id="manager"><option>npm</option><option>Bun</option><option>pnpm</option><option>Yarn</option></select></figcaption><pre class="command"><code id="install-command">npm install pipstep</code></pre></figure>
+<p>Use a bundler that loads CSS. Replace <code>#help</code> with your launch button and <code>#title</code> and <code>#notes</code> with your fields.</p>
+<details><summary>Sample form</summary>
+<figure><figcaption>index.html</figcaption><pre><code>&lt;button id="help" type="button"&gt;Start tour&lt;/button&gt;
+&lt;label&gt;Title &lt;input id="title"&gt;&lt;/label&gt;
+&lt;label&gt;Notes &lt;textarea id="notes"&gt;&lt;/textarea&gt;&lt;/label&gt;</code></pre></figure></details>
+</div>
+<div id="modules" role="tabpanel" aria-labelledby="tab-modules">
+<p>Import this file after the form renders, then click your launch button.</p>
 <figure><figcaption>tour.js</figcaption><pre><code>import { start, validate } from 'pipstep'
 import 'pipstep/pipstep.css'
 
-export function showTour(steps) {
+const steps = [
+  { target: '#title', title: 'Name the idea',
+    text: 'Give your idea a short name.' },
+  { target: '#notes', title: 'Add details',
+    text: 'Keep your next steps here.' }
+]
+
+export function showTour() {
   const issues = validate(steps)
   if (issues.length) throw new Error(issues.join('\n'))
-  return start(steps, { onEnd: reason =&gt; console.log(reason) })
-}</code></pre></figure>
-<p>Call <code>showTour(steps)</code> from a click handler after the controls mount. Keep the returned controller and call <code>controller.close()</code> on unmount. Modules can load during server rendering. Starting a tour requires a browser.</p>
-</section>
-<section id="typescript">
-<h2>TypeScript</h2>
-<p><a href="#modules">Install with npm</a>. Pipstep includes its own types. Save this as <code>tour.ts</code> and import it after your page renders. Replace <code>#help</code> with your start button’s selector and <code>#title</code> and <code>#notes</code> with your own targets.</p>
+  return start(steps)
+}
+
+document.querySelector('#help')?.addEventListener('click', showTour)</code></pre></figure>
+</div>
+<div id="typescript" role="tabpanel" aria-labelledby="tab-typescript" hidden>
+<p>Types are included. Import this file after the form renders.</p>
 <figure><figcaption>tour.ts</figcaption><pre><code>import { start, validate, type Controller, type Step } from 'pipstep'
 import 'pipstep/pipstep.css'
 
@@ -87,14 +89,11 @@ export function showTour(): Controller {
 }
 
 document.querySelector('#help')?.addEventListener('click', showTour)</code></pre></figure>
-<p><code>Step[]</code> checks the shape of each tip as you write. <code>validate</code> checks the live page for missing targets. In a component, call <code>showTour()</code> from your own click handler instead of the last line. Keep the returned <code>Controller</code> and call <code>close()</code> on unmount.</p>
-<p>Use a bundler that loads CSS. Since 0.2.0 the package includes a declaration for the stylesheet import, so strict TypeScript projects can check it too.</p>
-<p><a href="examples/tour.ts" download>Download tour.ts</a> or <a href="playground?format=ts#tour-builder">build your own TypeScript tour</a>.</p>
-</section>
-<section id="html">
-<h2>Plain HTML</h2>
+<p><a href="examples/tour.ts" download>Download tour.ts</a> or <a href="playground?format=ts#tour-builder">build a TypeScript tour</a>.</p>
+</div>
+<div id="html" role="tabpanel" aria-labelledby="tab-html" hidden>
 <p><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-starter.zip" download>Download the starter</a>, unzip it and open <code>start.html</code>. Click <strong>Start tour</strong> to see how two tips connect to a title field and a notes box.</p>
-<p>To use your own page, <a href="playground#tour-builder">write the tips in the builder</a> or adapt the code below. Copy <code>pipstep.js</code> and <code>pipstep.css</code> into the same folder as your page. A target like <code>#title</code> finds the element with <code>id="title"</code>.</p>
+<p>To start from scratch, save this page beside <code>pipstep.js</code> and <code>pipstep.css</code> from the starter.</p>
 <figure><figcaption>index.html</figcaption><pre><code>&lt;!doctype html&gt;
 &lt;html lang="en"&gt;
 &lt;meta charset="utf-8"&gt;
@@ -121,11 +120,46 @@ document.querySelector('#help')?.addEventListener('click', showTour)</code></pre
   }
 &lt;/script&gt;
 &lt;/html&gt;</code></pre></figure>
-<p>Replace the sample selectors with unique IDs in your app. Keep just one item in the array to show a single hint without a counter.</p>
+</div>
 </section>
-<section id="frameworks">
-<h2>Frameworks</h2>
-<p>After <a href="#modules">installing Pipstep</a>, try a one-field editor. Each example starts a hint on demand and closes it when the component unmounts. Keep IDs unique if you mount multiple editors.</p>
+<section id="steps">
+<h2>Creating a tour</h2>
+<p>Each step needs a <code>target</code> that matches one visible control, a short <code>title</code> and plain <code>text</code>. Use one step for a hint.</p>
+<div id="validation">
+<p>Edit the tips for this form, then run the tour. Try changing <code>#title</code> to <code>#missing</code> to see a validation error.</p>
+<div class="sample-form"><label>Title<input id="title" placeholder="My idea"></label><label>Notes<input id="notes" placeholder="Next steps"></label></div>
+<label for="editor">Tour JSON</label>
+<textarea id="editor" spellcheck="false" rows="8"></textarea>
+<div class="buttons"><button class="btn small" id="preview">Run tour</button><button id="check">Validate</button><button id="reset">Reset</button></div>
+<div id="result" role="status" aria-live="polite"></div>
+</div>
+<details><summary>Choosing a reliable target</summary><p>Prefer a unique ID or a stable <code>data-tour</code> attribute. JavaScript also accepts a mounted element. This demo only uses <code>#title</code> and <code>#notes</code>. In your app, use <code>validate(steps)</code> and check that nothing covers each control. For generated JSON, use the <a href="src/tour.schema.json">step schema</a>.</p></details>
+</section>
+<section id="theme">
+<h2>Styling</h2>
+<p>Choose colors, corners and dimming in the <a href="playground">playground</a>. The exported code includes your theme.</p>
+<p>For custom styles, override variables on <code>:root</code> so the dialog inherits them. Keep only the values you change.</p>
+<figure><figcaption>theme.css</figcaption><pre><code>:root {
+  --pip-accent: #b94608;
+  --pip-on-accent: white;
+  --pip-radius: 12px;
+  --pip-highlight: 10px;
+  --pip-width: 310px;
+  --pip-bg: white;
+  --pip-ink: #191a1c;
+  --pip-muted: #60636b;
+  --pip-overlay: rgb(15 18 25 / .42);
+  --pip-shadow: 0 8px 30px #0002;
+  --pip-font: system-ui, sans-serif;
+}</code></pre></figure>
+<details><summary>Backdrop and card selectors</summary>
+<p>Set <code>overlay</code> to a number from 0 to 1 to control darkness. Zero or false draws an outline. Background controls stay inactive.</p><figure><figcaption>Tour options</figcaption><pre><code>// Use true for the theme, false for an outline, or a number for darkness.
+Pipstep.start(steps, { overlay: 0.65 })</code></pre></figure><p>For finer control use <code>.pip-card</code>, <code>.pip-title</code>, <code>.pip-text</code>, <code>.pip-progress</code>, <code>.pip-back</code>, <code>.pip-next</code> and <code>.pip-close</code>.</p></details>
+</section>
+<section id="integrations">
+<h2>Integrations</h2>
+<div id="frameworks">
+<p><a href="#modules">Install Pipstep</a>, then launch a hint from your component. Call <code>close()</code> when it unmounts.</p>
 <details><summary>React</summary><figure><figcaption>Editor.tsx</figcaption><pre><code>import { useEffect, useRef } from 'react'
 import { start, type Controller } from 'pipstep'
 import 'pipstep/pipstep.css'
@@ -190,9 +224,8 @@ export default function Editor() {
     &lt;button type="button" onClick={help}&gt;Show tip&lt;/button&gt;
   &lt;/&gt;
 }</code></pre></figure></details>
-</section>
-<section id="agents">
-<h2>With a coding agent</h2>
+<details id="agents"><summary>Coding agents</summary>
+
 <p>Download the <a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-onboarding.zip" download>onboarding skill</a> and unzip it. Keep <code>SKILL.md</code>, <code>assets/</code> and <code>scripts/</code> together.</p>
 <dl>
 <dt>Native skill support</dt><dd>Install the folder in your agent’s skills directory. Open your app project and ask for a tour.</dd>
@@ -200,48 +233,32 @@ export default function Editor() {
 <dt>Chat or read-only access</dt><dd>Share the component source and the skill files. Request a patch. Screenshots can support a draft, but you’ll need the rendered page to verify selectors.</dd>
 </dl>
 <figure><figcaption>Agent prompt</figcaption><pre class="prose"><code>Use pipstep-onboarding/SKILL.md to inspect this app. Choose one useful first task and build a short, accessible tour using the bundled Pipstep files. Add a replay button. Validate every selector, test keyboard navigation and check the mobile layout. Report anything you couldn’t verify.</code></pre></figure>
-<p>For a custom theme, pick colors in the <a href="playground">playground</a> and choose <strong>Copy AI prompt</strong>. The generated prompt includes your CSS.</p>
+<p>For an existing tour, open <a href="playground?format=ai#tour-builder">AI prompt in the playground</a>. It includes your steps and theme.</p></details></div>
 </section>
-<section id="steps">
-<h2>Steps &amp; targets</h2>
-<p>Each step has exactly three required fields. Use plain text and a stable selector for a control that’s visible when the tour reaches it.</p>
-<dl><dt><code>target</code></dt><dd>A CSS selector matching one element, or a mounted DOM element in JavaScript. Prefer an ID or <code>data-tour</code> attribute.</dd>
-<dt><code>title</code></dt><dd>A short heading naming the feature or the outcome.</dd>
-<dt><code>text</code></dt><dd>A sentence explaining what the feature does. A modal tour blocks clicks on the highlighted control until the tour closes.</dd></dl>
-<p>For generated JSON, use the <a href="src/tour.schema.json">step schema</a>. Review the copy and restrict generated selectors to approved controls.</p>
-</section>
-<section id="validation">
-<h2>Live validator</h2>
-<p>Edit these steps and check them against this page. Try replacing <code>#style</code> with <code>#missing</code> to see the error. Only the two example controls can launch a tour here.</p>
-<label for="editor">Tour JSON</label>
-<textarea id="editor" spellcheck="false" rows="12"></textarea>
-<div class="buttons"><button class="btn small" id="check">Validate</button><button class="btn small line" id="preview">Run tour</button><button id="reset">Reset</button></div>
-<div id="result" role="status" aria-live="polite"></div>
-<p>In your app, <code>Pipstep.validate(steps)</code> checks the structure and selector matches. It cannot tell whether another element covers the target. Inspect each highlight in the browser.</p>
-</section>
-<section id="theme">
-<h2>Styling</h2>
-<h3>Dim the page</h3>
-<p>The overlay darkens the page around the current target. Use <strong>Dim page</strong> in the <a href="playground">playground</a> to try it and adjust the darkness.</p>
-<figure><figcaption>Tour options</figcaption><pre><code>// Use true for the theme, false for an outline, or a number for darkness.
-Pipstep.start(steps, { overlay: 0.65 })</code></pre></figure>
-<p>Numbers from 0 to 1 set the opacity of the dark backdrop. Zero and false keep an outline around the target. The tour stays modal in every mode. Use the CSS variable below for a custom backdrop color.</p>
-<h3>Theme variables</h3>
-<p>The card inherits your font. The dialog attaches to the document body, so place these variables on <code>:root</code>. Keep only the values you want to change.</p>
-<figure><figcaption>theme.css</figcaption><pre><code>:root {
-  --pip-accent: #b94608;
-  --pip-on-accent: white;
-  --pip-radius: 12px;
-  --pip-highlight: 10px;
-  --pip-width: 310px;
-  --pip-bg: white;
-  --pip-ink: #191a1c;
-  --pip-muted: #60636b;
-  --pip-overlay: rgb(15 18 25 / .42);
-  --pip-shadow: 0 8px 30px #0002;
-  --pip-font: system-ui, sans-serif;
-}</code></pre></figure>
-<p>Use the <a href="playground">theme playground</a> to preview colors and corners. For finer control, style <code>.pip-card</code>, <code>.pip-title</code>, <code>.pip-text</code>, <code>.pip-progress</code>, <code>.pip-back</code>, <code>.pip-next</code> and <code>.pip-close</code>.</p>
+<section id="api">
+<h2>API reference</h2>
+<p>Pick a side and a language, then run a two-step tour of these controls. The card moves to another side if space runs out.</p>
+<div class="api-controls">
+<label>Placement <select id="placement"><option>auto</option><option>above</option><option>below</option><option>left</option><option>right</option></select></label>
+<label>Language <select id="language"><option value="en">English</option><option value="es">Español</option></select></label>
+<button class="btn small" id="api-run">Run example</button>
+</div>
+<p id="api-log" role="status">Events will appear here.</p>
+<details><summary>View example code</summary><figure><figcaption>Live example</figcaption><pre><code id="api-code"></code></pre></figure></details>
+<p>The classic script exposes <code>Pipstep</code>. Module users can import <code>start</code> and <code>validate</code> directly.</p>
+
+<details><summary><code>validate(steps, options?)</code></summary><p>Returns an array of error messages. An empty array means all checks passed. Use <code>{ checkTargets: false }</code> for structure-only checks in Node.</p></details>
+<details><summary><code>start(steps, options?)</code></summary><p>Starts a tour and returns a controller. Invalid structure throws a <code>TypeError</code>. Starting a second tour dismisses the first.</p></details>
+<details><summary><code>options.overlay</code></summary><p>Use true for the theme backdrop, false for an outline, or a number between 0 and 1 for darkness.</p></details>
+<details><summary><code>options.placement</code></summary><p>Use <code>auto</code> (default), <code>above</code>, <code>below</code>, <code>left</code> or <code>right</code>. Auto tries below, above, right and left in that order.</p></details>
+<details><summary><code>options.labels</code></summary><p>Override any of <code>next</code>, <code>back</code>, <code>done</code>, <code>close</code>, <code>tour</code>, <code>hint</code> and <code>progress</code>. Include <code>{current}</code> and <code>{total}</code> in the progress text. Choose Español above to see the full object.</p></details>
+<details><summary><code>options.waitFor</code></summary><p>Milliseconds to wait for each target to render. Defaults to zero. For a delayed control, use <code>validate(steps, {checkTargets:false})</code> before starting. Duplicate matches and invalid selectors fail immediately. Escape or <code>close()</code> cancels the wait.</p></details>
+<details><summary><code>options.progressKey</code></summary><p>Set a unique key such as <code>'editor-v1'</code> to resume at the last displayed step. Completion skips future launches. Call <code>resetProgress('editor-v1')</code> before replay. Only the index or a completion flag is stored in localStorage. Omit this option on shared devices or scope it to the current account. Storage failures leave tours usable.</p></details>
+<details><summary><code>options.onStart(index)</code> and <code>options.onStep(index, step)</code></summary><p>onStart fires once when the first card appears. onStep runs for each displayed step, including the first and any revisits. Indices start at zero.</p></details>
+<details><summary><code>controller.next()</code> and <code>controller.back()</code></summary><p>Move between steps. Back on the first step has no effect.</p></details>
+<details><summary><code>controller.close()</code></summary><p>Dismiss the tour, remove the dialog and restore focus.</p></details>
+<details><summary><code>options.onEnd(reason)</code></summary><p>Receives <code>completed</code> after the final step, <code>dismissed</code> on early exit, <code>missing</code> when a target cannot be displayed, or <code>skipped</code> for a previously completed tour.</p></details>
+<details><summary><code>resetProgress(key)</code></summary><p>Clear the stored step or completion flag before replaying a saved tour.</p></details>
 </section>
 <section id="accessibility">
 <h2>Accessibility</h2>
@@ -251,41 +268,16 @@ Pipstep.start(steps, { overlay: 0.65 })</code></pre></figure>
 <dt><kbd>Esc</kbd></dt><dd>Dismiss the tour and return focus to the launcher.</dd></dl>
 <p>Check focus visibility, contrast, 200% zoom, reduced motion, your keyboard workflow and screen-reader announcements before release.</p>
 </section>
-<section id="api">
-<h2>JavaScript API</h2>
-<p>Pick a side and a language, then run a two-step tour of these controls. The card moves to another side if space runs out.</p>
-<div class="api-controls">
-<label>Placement <select id="placement"><option>auto</option><option>above</option><option>below</option><option>left</option><option>right</option></select></label>
-<label>Language <select id="language"><option value="en">English</option><option value="es">Español</option></select></label>
-<button class="btn small" id="api-run">Run example</button>
-</div>
-<p id="api-log" role="status">Events will appear here.</p>
-<figure><figcaption>Live example</figcaption><pre><code id="api-code"></code></pre></figure>
-<p>The classic script exposes <code>Pipstep</code>. Module users can import <code>start</code> and <code>validate</code> directly.</p>
-<dl><dt><code>validate(steps, options?)</code></dt><dd>Returns an array of error messages. An empty array means all checks passed. Use <code>{ checkTargets: false }</code> for structure-only checks in Node.</dd>
-<dt><code>start(steps, options?)</code></dt><dd>Starts a tour and returns a controller. Invalid structure throws a <code>TypeError</code>. Starting a second tour dismisses the first.</dd>
-<dt><code>options.overlay</code></dt><dd>Use true for the theme backdrop, false for an outline, or a number between 0 and 1 for darkness.</dd>
-<dt><code>options.placement</code></dt><dd>Use <code>auto</code> (default), <code>above</code>, <code>below</code>, <code>left</code> or <code>right</code>. Auto tries below, above, right and left in that order.</dd>
-<dt><code>options.labels</code></dt><dd>Override any of <code>next</code>, <code>back</code>, <code>done</code>, <code>close</code>, <code>tour</code>, <code>hint</code> and <code>progress</code>. Include <code>{current}</code> and <code>{total}</code> in the progress text. Choose Español above to see the full object.</dd>
-<dt><code>options.waitFor</code></dt><dd>Milliseconds to wait for each target to render. Defaults to zero. For a delayed control, use <code>validate(steps, {checkTargets:false})</code> before starting. Duplicate matches and invalid selectors fail immediately. Escape or <code>close()</code> cancels the wait.</dd>
-<dt><code>options.progressKey</code></dt><dd>Set a unique key such as <code>'editor-v1'</code> to resume at the last displayed step. Completion skips future launches. Call <code>resetProgress('editor-v1')</code> before replay. Only the index or a completion flag is stored in localStorage. Omit this option on shared devices or scope it to the current account. Storage failures leave tours usable.</dd>
-<dt><code>options.onStart(index)</code> and <code>options.onStep(index, step)</code></dt><dd>onStart fires once when the first card appears. onStep runs for each displayed step, including the first and any revisits. Indices start at zero.</dd>
-<dt><code>controller.next()</code> and <code>controller.back()</code></dt><dd>Move between steps. Back on the first step has no effect.</dd>
-<dt><code>controller.close()</code></dt><dd>Dismiss the tour, remove the dialog and restore focus.</dd>
-<dt><code>options.onEnd(reason)</code></dt><dd>Receives <code>completed</code> after the final step, <code>dismissed</code> on early exit, <code>missing</code> when a target cannot be displayed, or <code>skipped</code> for a previously completed tour.</dd></dl>
-</section>
 <section id="trouble">
-<h2>Troubleshooting</h2>
+<h2>Troubleshooting &amp; downloads</h2>
 <details><summary>The tour closes immediately</summary><p>Run validation after the view mounts. Check for missing controls, hidden menus or selectors that differ on mobile. Start separate tours on each route.</p></details>
-<details><summary>The wrong control is highlighted</summary><p>Start uses the first match. Run validation to detect duplicates. Add a unique ID to the visible control and avoid generated class names.</p></details>
-<details><summary>The card overlaps a control</summary><p>When vertical space runs out the card can cover its target. Shorten the tip, choose a smaller target and test at narrow widths.</p></details>
+<details><summary>A selector matches several controls</summary><p><code>start()</code> ends the tour with <code>missing</code> if a selector matches more than one element. Run <code>validate(steps)</code> to find duplicates. Add a unique ID to the visible control and avoid generated class names.</p></details>
+<details><summary>The card overlaps a control</summary><p>When no side has enough room the card can cover its target. Shorten the tip, choose a smaller target and test at narrow widths.</p></details>
 <details><summary>The theme has no effect</summary><p>Confirm that pipstep.css loads and the theme variables reach the document root. A framework’s scoped component styles may exclude the dialog.</p></details>
-</section>
-<section id="files">
-<h2>Downloads</h2>
+<div id="files"><h3>Downloads</h3>
 <p><a href="https://github.com/Marcus-Nightingale/pipstep/releases/tag/v0.2.0">Pipstep v0.2.0 · Release notes</a></p>
 <div class="paths"><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-starter.zip" download>Starter</a><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-library.zip" download>Library</a><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-onboarding.zip" download>Agent skill</a></div>
-<h3>Verify a download</h3>
+<details id="verify"><summary>Verify a download</summary>
 <p>Choose a Pipstep ZIP, <a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-0.2.0.tgz" download>package tarball</a> or <a href="llms.txt">llms.txt</a>. Your browser checks the file locally against this release’s SHA-256 hashes. The file stays on your device.</p>
 <label for="verify-file">Downloaded file</label>
 <input type="file" id="verify-file" aria-describedby="verify-result">
@@ -294,11 +286,12 @@ Pipstep.start(steps, { overlay: 0.65 })</code></pre></figure>
 <details><summary>Check from a terminal</summary>
 <p>On macOS, run <code>shasum -a 256 pipstep-starter.zip</code>. On Linux use <code>sha256sum pipstep-starter.zip</code>. In PowerShell use <code>Get-FileHash .\pipstep-starter.zip -Algorithm SHA256</code>. Substitute your filename.</p>
 </details>
+</details>
 <script type="application/json" id="digests">{"pipstep-starter.zip": "d3235bc5908ca8717308fb1c4683905b39d8d77cc3264c8d779c3d057f1e214f", "pipstep-library.zip": "5764c6ceb1481b4dfb83fe0ab932701efdf1efe841df37d951aba0ead1b0b36e", "pipstep-onboarding.zip": "a0587d2543b986fb0b1c499fffef7856d4c321f718ac0e33eb1cfb94de455c85", "pipstep-0.2.0.tgz": "8ff592c44475177727652d1c1196ba97ccfedf77690e811f5e436fd357347f96", "llms.txt": "518d1b4dc1e84da8646b655774a28eb2c52f01824aee16dcaacfd9bf32d855af", "pipstep.js": "dd8f779d4fa01c8cb10688e53229a4835ae866e4e00f9edf0dc2a448058def22", "pipstep.css": "f74cbced36defd15011105f705416ce18e22df7563835d1fd5f5ffe7b22ee1c5", "pipstep.mjs": "feb0d96b144c2f705e7e04447bdd103a3a4a42ef91d16116eeafbaaaa150e8cc"}</script>
 <p>Developer files include the <a href="src/pipstep.d.ts">TypeScript declarations</a>, <a href="src/tour.schema.json">JSON Schema</a> and <a href="examples/example.json">playground example</a>. Agents can read <a href="llms.txt">llms.txt</a> or use the <a href="site/prompt.txt">plain prompt</a>.</p>
-<a href="#start">Back to the first tour <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg></a>
+<a href="#start">Back to quick start <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg></a></div>
 </section>
 </main></div>
 <script src="src/pipstep.js"></script>
-<script src="site/js/docs.js"></script><button class="back-top" type="button" aria-label="Back to top" title="Back to top" hidden></button>
+<script src="site/js/tabs.js"></script><script src="site/js/docs.js"></script><button class="back-top" type="button" aria-label="Back to top" title="Back to top" hidden></button>
 </body></html>

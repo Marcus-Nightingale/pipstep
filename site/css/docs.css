@@ -1,8 +1,8 @@
 header nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
-.layout{display:grid;grid-template-columns:220px minmax(0,740px);gap:clamp(40px,7vw,110px);padding:56px 0 100px}
+.layout{display:grid;grid-template-columns:224px minmax(0,740px);gap:clamp(40px,7vw,110px);padding:56px 0 100px}
 aside{align-self:start;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto}
 aside nav{display:flex;align-items:stretch;flex-direction:column;gap:2px}
-aside nav a{min-height:37px;padding:6px 14px;border-radius:7px;color:#535452}
+aside nav a{min-height:37px;line-height:1.4;padding:10px 14px;border-radius:7px;color:#535452}
 aside nav a:hover{background:#f2f0eb;text-decoration:none}
 aside nav a[aria-current]{background:var(--accent-soft);color:var(--accent)}
 aside nav a:focus-visible{outline-offset:-3px}
@@ -19,10 +19,6 @@ p{margin-top:16px}
 .lede{font-size:19px;max-width:600px}
 main a:not(.btn){color:#26262a;text-decoration-color:#9e9e99;text-underline-offset:4px}
 main a:hover{color:var(--accent);text-decoration-color:currentColor}
-.example{display:flex;align-items:center;justify-content:center;gap:32px;min-height:186px;background:#f2f3f5;border-block:1px solid var(--rule);margin-top:28px;padding:20px}
-.toolbar{display:flex;align-items:center;background:white;border-radius:10px;box-shadow:0 3px 14px #28271d12,0 0 0 1px #0001;padding:4px}
-.toolbar a{padding:12px;font-size:14px;font-weight:500;text-decoration:none;border-radius:7px}
-.toolbar a:hover{background:#f7f5f1}
 .paths,.buttons{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;margin-top:18px;font-size:15px;font-weight:500}
 .paths a{display:inline-flex;align-items:center;min-height:44px}
 dl{margin:24px 0 0}
@@ -56,13 +52,12 @@ aside nav{display:none}.mobile{display:flex;align-items:center;justify-content:s
 section{scroll-margin-top:76px}
 }
 @media(max-width:560px){
-.example{flex-direction:column;gap:16px}
 .paths{gap:4px 16px;font-size:14px}
 .lede{font-size:17px}
 section+section{margin-top:32px;padding-top:32px}
 pre{padding:14px}pre code{font-size:13px}
 }
-@media(max-width:850px){body:has(.pip-layer) aside{visibility:hidden}.toolbar a{scroll-margin-top:84px}}
+@media(max-width:850px){body:has(.pip-layer) aside{visibility:hidden}}
 h2{font:normal clamp(32px,3vw,40px)/1.13 var(--serif);letter-spacing:-.04em}
 h1{margin-top:0}
 main a:not(.btn){color:var(--accent)}
@@ -84,3 +79,19 @@ pre.command{white-space:pre-wrap;overflow-wrap:anywhere}
 .api-controls label{display:grid;gap:6px;font-size:14px;font-weight:500}
 .api-controls select{height:44px;border:1px solid var(--rule);background:var(--paper);border-radius:7px;padding:0 12px}
 #api-log{font:14px/1.6 ui-monospace,monospace}
+main :is(details,div)[id]{scroll-margin-top:92px}
+main details{margin-top:12px;border-color:var(--rule)}
+main details+details{margin-top:0}
+details figure{margin:0 0 16px}
+#api summary code{white-space:normal;overflow-wrap:anywhere}
+#api summary{justify-content:flex-start;flex-wrap:wrap;gap:6px}
+#api summary::after{margin-left:auto}
+#files{margin-top:36px}
+#files>a{display:inline-flex;gap:6px;align-items:center;margin-top:20px}
+#start pre:not(.command),#api pre{max-height:360px}
+#start .language-tabs{margin-top:22px}
+.sample-form{display:flex;flex-wrap:wrap;gap:12px}
+.sample-form label{flex:1;min-width:145px}
+.sample-form input{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--rule);background:var(--paper);border-radius:7px}
+#validation .sample-form label{margin-bottom:0}
+#validation textarea{white-space:pre-wrap;overflow-wrap:anywhere}

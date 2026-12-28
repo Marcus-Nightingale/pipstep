@@ -222,3 +222,10 @@ html:has(.license[open]){overflow:hidden}
 @media(max-width:480px){
   #tip .pip-card{width:min(310px,100% - 64px);padding:16px}
 }
+
+.language-tabs{display:flex;gap:6px 22px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin-top:18px}
+.language-tabs button{padding:0 1px;min-height:44px;font-size:15px;color:var(--muted);font-weight:500;border-bottom:2px solid transparent}
+.language-tabs button[aria-selected=true]{color:var(--accent);border-color:currentColor}
+.language-tabs button:hover{color:var(--accent)}
+@media(max-width:500px){.language-tabs{gap:0 12px}.language-tabs button{font-size:14px}}
+@media(forced-colors:active){.language-tabs button[aria-selected=true]{border-color:Highlight}}

@@ -1,7 +1,27 @@
 const find = selector => document.querySelector(selector)
+const chooseLanguage=setupTabs(find('.language-tabs'),(tab,user)=>{
+  find('#package-setup').hidden=tab.id==='tab-html'
+  if(user) history.replaceState(null,'','#'+tab.getAttribute('aria-controls'))
+})
+function revealAnchor(){
+  const id=location.hash.slice(1)
+  const tab=document.getElementById('tab-'+id)
+  if(tab?.getAttribute('role')==='tab' || id==='start'){
+    chooseLanguage(tab || find('#tab-modules'))
+    find('#start').scrollIntoView()
+  }
+  const target=document.getElementById(id)
+  if(target?.matches('details')){
+    target.open=true
+    target.scrollIntoView()
+  }
+}
+chooseLanguage(find('#tab-modules'))
+addEventListener('hashchange',revealAnchor)
+addEventListener('load',revealAnchor)
 const original = [
-  {target:'#style', title:'Choose your theme', text:'The playground previews colors and corners and generates the matching CSS.'},
-  {target:'#library', title:'Take the library with you', text:'After the tour, use Library to download the browser and module files.'}
+  {target:'#title', title:'Name the idea', text:'Give your idea a short name.'},
+  {target:'#notes', title:'Add details', text:'Keep your next steps here.'}
 ]
 const editor=find('#editor'), statusBox=find('#result')
 function validateEditor(launch=false) {
@@ -10,7 +30,7 @@ function validateEditor(launch=false) {
     steps=JSON.parse(editor.value)
     errors=Pipstep.validate(steps)
     if (!errors.length && steps.some(s=>!original.some(o=>o.target===s.target))) {
-      errors.push('Use #style or #library for this demo.')
+      errors.push('Use #title or #notes for this demo.')
     }
   } catch {
     errors=['Check the JSON syntax. Use double quotes and remove trailing commas.']
@@ -28,7 +48,6 @@ function run(button,steps){
   button.focus({preventScroll:true})
   Pipstep.start(steps)
 }
-find('#run').onclick=e=>run(e.currentTarget,original)
 find('#check').onclick=()=>validateEditor()
 find('#preview').onclick=()=>validateEditor(true)
 find('#reset').onclick=reset

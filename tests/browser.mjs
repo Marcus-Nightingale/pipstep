@@ -106,6 +106,7 @@ test('changing installation method keeps the versioned release URL',async t=>{
 test('docs recognize an intact download and reject a modified file',async t=>{
   const page=await open(t,'docs',360)
   const file=readFileSync('llms.txt')
+  await page.click('#verify > summary')
   const input=page.locator('#verify-file')
   for(const changed of [false,true]){
     await input.setInputFiles({name:'llms.txt',mimeType:'text/plain',buffer:changed?file.subarray(1):file})
@@ -117,7 +118,8 @@ test('docs provide the registry command for each package manager', async t=>{
   const page=await open(t,'docs')
   assert.equal(await page.locator('#manager').inputValue(),'npm')
   assert.equal(await page.locator('#install-command').textContent(),'npm install pipstep')
-  assert.ok(await page.evaluate(()=>document.querySelector('#modules').nextElementSibling.id==='typescript'))
+  assert.equal(await page.locator('aside nav a').count(),7)
+  assert.ok(await page.locator('#modules').isVisible())
   for(const [manager,command] of Object.entries({
     npm:'npm install pipstep', Bun:'bun add pipstep',
     pnpm:'pnpm add pipstep', Yarn:'yarn add pipstep'
@@ -195,9 +197,10 @@ test('dark playground keeps the selected accent when the theme changes',async t=
 test('TypeScript docs and playground exports compile in strict mode', async t=>{
   const page=await open(t,'docs',320)
   const example=readFileSync('examples/tour.ts','utf8')
+  await page.click('#tab-typescript')
   assert.equal(await page.locator('#typescript pre code').textContent(),example.trim())
   await page.click('#typescript a[href*="format=ts"]')
-  assert.equal(await page.locator('#ts-format').getAttribute('aria-pressed'),'true')
+  assert.equal(await page.locator('#ts-format').getAttribute('aria-selected'),'true')
   assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
   const dir=mkdtempSync('tests/ts-')
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
@@ -316,7 +319,7 @@ test('playground round trips a shared link and treats tips as text',async t=>{
   await page.goto(new URL('playground.html',page.url()).href+'?shared=1'+new URL(url).hash)
   assert.equal(await page.locator('#generated').textContent(),code)
   assert.equal(await page.evaluate(()=>theme()),css)
-  assert.equal(await page.locator('#ts-format').getAttribute('aria-pressed'),'true')
+  assert.equal(await page.locator('#ts-format').getAttribute('aria-selected'),'true')
   await page.evaluate(()=>location.hash='tour=bad')
   await page.getByText(/link is incomplete/).waitFor()
 })
@@ -328,4 +331,86 @@ test('interactive API example launches a translated tour',async t=>{
   await docs.getByRole('button',{name:'Siguiente'}).click()
   await docs.getByRole('button',{name:'Listo'}).click()
   assert.match(await docs.locator('#api-log').innerText(),/start 0 .*step 0 .*step 1 .*completed/)
+})
+
+test('docs tabs, deep links and live form use the same targets',async t=>{
+  const page=await open(t,'docs',375)
+  await page.locator('#tab-modules').press('ArrowRight')
+  assert.ok(await page.locator('#typescript').isVisible())
+  await page.locator('#tab-typescript').press('End')
+  assert.ok(await page.locator('#html').isVisible())
+  assert.ok(await page.locator('#manager').isHidden())
+  await page.reload()
+  assert.ok(await page.locator('#html').isVisible())
+  await page.evaluate(()=>location.hash='modules')
+  await page.locator('#modules').waitFor()
+  await page.click('#preview')
+  assert.equal(await page.locator('dialog .pip-title').innerText(),'Name the idea')
+  await page.click('dialog .pip-next')
+  assert.equal(await page.locator('dialog .pip-title').innerText(),'Add details')
+  await page.keyboard.press('Escape')
+  await page.fill('#editor','[{"target":"#missing","title":"A","text":"B"}]')
+  await page.click('#check')
+  assert.match(await page.locator('#result').innerText(),/matched 0/)
+  await page.evaluate(()=>location.hash='agents')
+  await page.locator('#agents[open]').waitFor()
+})
+
+test('editor, real tour and agent prompt follow the same edits',async t=>{
+  const page=await open(t,'playground',1180)
+  const [left,right]=await Promise.all(['.preview-pane','.fields'].map(s=>page.locator(s).boundingBox()))
+  assert.ok(left.x+left.width<=right.x)
+  await page.locator('#builder input[name=id]').last().fill('new-note')
+  await page.locator('#builder input[name=title]').last().fill('A new note')
+  await page.locator('#builder textarea').last().fill('Add a <note> here.')
+  assert.equal(await page.locator('#preview .pip-title').innerText(),'A new note')
+  await page.click('#run')
+  await page.click('dialog .pip-next')
+  assert.equal(await page.locator('dialog .pip-text').innerText(),'Add a <note> here.')
+  await page.keyboard.press('Escape')
+  await page.click('[aria-label=Teal]')
+  await page.click('#ts-format')
+  await page.click('#ai-format')
+  const prompt=await page.locator('#generated').textContent()
+  for(const part of ['TypeScript','#new-note','A new note','Add a <note> here.','#007969']){
+    assert.ok(prompt.includes(part))
+  }
+  await page.click('#add')
+  assert.ok(await page.locator('#run').isDisabled())
+  await page.getByRole('button',{name:'Remove step 3'}).click()
+  await page.getByRole('button',{name:'Remove step 2'}).click()
+  await page.click('#run')
+  assert.equal(await page.locator('dialog .pip-next').innerText(),'Done')
+  await page.click('dialog .pip-next')
+  await page.click('#reset-builder')
+  assert.equal(await page.locator('#builder fieldset').count(),2)
+})
+
+test('copied JavaScript and HTML launch themed tours in a clean page',async t=>{
+  const page=await open(t,'playground')
+  await page.click('[aria-label=Teal]')
+  await page.selectOption('#radius','24px')
+  await page.locator('#builder textarea').first().fill('Tip </script> with markup')
+  for(const format of ['npm','html']){
+    await page.click('#'+format+'-format')
+    const code=await page.locator('#generated').textContent()
+    const app=await browser.newPage()
+    t.after(()=>app.close())
+    app.setDefaultTimeout(3000)
+    // Model the bundler's CSS import with a stylesheet link and an empty module.
+    const module=`<link rel="stylesheet" href="pipstep.css">
+      <script type="importmap">{"imports":{"pipstep":"/pipstep.mjs","pipstep/pipstep.css":"data:text/javascript,export{}"}}</script>
+      <script type="module">${code}\nshowTour()</script>`
+    await app.route('https://example.test/**',route=>{
+      const file=new URL(route.request().url()).pathname.slice(1)
+      if(['pipstep.css','pipstep.js','pipstep.mjs'].includes(file))return route.fulfill({path:'src/'+file})
+      return route.fulfill({contentType:'text/html',body:'<input id="title"><input id="notes">'+(format==='html'?code:module)})
+    })
+    await app.goto('https://example.test/')
+    if(format==='html')await app.click('#pipstep-launch')
+    assert.equal(await app.locator('dialog .pip-text').innerText(),'Tip </script> with markup')
+    assert.deepEqual(await app.locator('dialog .pip-card').evaluate(card=>[
+      getComputedStyle(card).borderRadius,getComputedStyle(card).getPropertyValue('--pip-accent').trim()
+    ]),['24px','#007969'])
+  }
 })

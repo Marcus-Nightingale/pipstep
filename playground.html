@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Playground · Pipstep</title>
-<meta name="description" content="Try a tiny JavaScript product tour and copy your custom CSS.">
+<meta name="description" content="Build a product tour, preview your steps and copy the themed code or AI prompt.">
 <link rel="stylesheet" href="src/pipstep.css">
 <script src="site/js/appearance.js"></script>
 <link rel="icon" href="site/mark.svg">
@@ -19,161 +19,56 @@
 </header>
 <main id="main" class="wrap">
 <div class="intro">
-<div>
-<h1>The playground</h1>
-<p>Adjust the backdrop, colors and corners, then copy the CSS or <a href="#tour-builder">build your own steps</a>.</p></div>
-<div class="launch"><button class="btn" id="run">Try the tour</button><button class="btn line" id="hint">Show hint</button></div>
+<h1>Playground</h1>
+<p><a href="#steps-title">Edit the steps</a>, play your tour and <a href="#get-code">get the code</a>.</p>
 </div>
-<div class="panel">
-<div class="stage"><div class="bar"><span>Preview</span><button id="reset">Replay</button></div>
-<div id="preview"><div class="tools" aria-label="Example toolbar" role="group"></div></div>
-
+<div id="tour-builder">
+<section class="preview-pane" aria-labelledby="live-title">
+<div class="heading"><h2 id="live-title">Live preview</h2><button class="btn small" id="run">Play tour</button></div>
+<div class="stage">
+<div id="preview"><div class="tools" aria-label="Example targets" role="group"></div></div>
 </div>
 <div class="controls">
 <div class="group" id="colors" role="group" aria-label="Accent color">Accent</div>
 <label class="group" id="corners">Corners<select id="radius"><option value="4px">Sharp</option><option value="14px" selected>Soft</option><option value="24px">Round</option></select></label>
 <div id="backdrop" class="group"><label class="dim-control"><input id="dim" type="checkbox" checked> Dim page</label><label class="strength"><input type="range" min="5" max="95" step="1" value="42" id="strength" aria-label="Overlay darkness"><output for="strength" id="percent">42%</output></label></div>
-<button class="btn small" id="copy"><span role="status">Copy CSS</span></button>
 </div>
-<p id="keys">During the tour, use <svg class="ph" width="18" height="18" role="img" aria-label="Left arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> and <svg class="ph" width="18" height="18" role="img" aria-label="Right arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg> to move between steps, Tab to reach buttons, and Esc to exit.</p></div>
-<section id="tour-builder" class="setup">
-<div>
-<h2>Write your tips</h2>
-<p>Enter the ID of an existing button or field. For <code>&lt;input id="title"&gt;</code>, enter <code>title</code>. Add one step for each tip.</p>
-<div class="method" role="group" aria-label="Code format">
-<button type="button" aria-pressed="true" aria-controls="npm-guide" id="npm-format">JavaScript</button>
-<button type="button" aria-pressed="false" aria-controls="ts-guide" id="ts-format">TypeScript</button>
-<button type="button" aria-pressed="false" aria-controls="html-guide" id="html-format">HTML</button>
+<p id="keys">During the tour, use <svg class="ph" width="18" height="18" role="img" aria-label="Left arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> and <svg class="ph" width="18" height="18" role="img" aria-label="Right arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg> to move between steps, Tab to reach buttons, and Esc to exit.</p>
+</section>
+<section class="fields" aria-labelledby="steps-title">
+<div class="heading"><h2 id="steps-title">Steps</h2><button id="reset-builder">Reset</button></div>
+<p>Enter the ID of a button or field on your site. The preview uses those IDs as sample targets.</p>
+<div id="builder"></div>
+<div class="builder-actions"><button id="add">Add step</button><a class="jump-preview" href="#live-title">Preview</a><a href="#get-code">Get code</a></div>
+<p id="issue" role="status"></p>
+</section>
 </div>
-<p id="npm-guide">Run <code>npm install pipstep</code>. Copy the code into your app and call <code>showTour()</code> from a button after the controls mount. Use <strong>Copy CSS</strong> above to add your theme to your stylesheet.</p>
-<p id="ts-guide" hidden>Run <code>npm install pipstep</code>. Paste the code into <code>tour.ts</code> and call <code>showTour()</code> from your button after the controls mount. Use <strong>Copy CSS</strong> for your theme. <a href="docs#typescript">See the full example</a>.</p>
-<p id="html-guide" hidden>Copy the two files from the <a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-starter.zip" download>starter</a> beside your HTML page. Paste the generated code before <code>&lt;/body&gt;</code>. It includes your theme and a Start tour button.</p>
-<button id="agent" class="btn line"><span role="status">Copy AI prompt</span></button></div>
-<div class="fields"><div id="builder"></div>
-<div class="builder-actions"><button type="button" id="add">Add step</button><button type="button" id="reset-builder">Reset example</button></div>
-<div class="snippet"><pre tabindex="0"><code id="generated"></code></pre><button id="copy-code">Copy code</button><button id="test-tour">Preview tips</button></div>
-<div class="share-row"><button class="btn line small" id="share-tour">Copy share link</button><small>Anyone with the link can read your tips.</small></div>
+<section id="get-code">
+<div class="heading"><h2>Get code</h2><button class="btn line small" id="share-tour" aria-describedby="privacy">Share link</button></div>
+<div class="language-tabs" role="tablist" aria-label="Export format">
+<button role="tab" id="npm-format" aria-controls="npm-guide" aria-selected="true">JavaScript</button>
+<button role="tab" id="ts-format" aria-controls="ts-guide" aria-selected="false">TypeScript</button>
+<button role="tab" id="html-format" aria-controls="html-guide" aria-selected="false">HTML</button>
+<button role="tab" id="ai-format" aria-controls="ai-guide" aria-selected="false">AI prompt</button>
+</div>
+<div class="export">
+<div class="instructions">
+<div role="tabpanel" id="npm-guide" aria-labelledby="npm-format">Run <code>npm install pipstep</code>. Paste this into <code>tour.js</code> and call <code>showTour()</code> from your button after the page renders. <a href="docs#modules">JavaScript setup</a></div>
+<div role="tabpanel" id="ts-guide" aria-labelledby="ts-format" hidden>Run <code>npm install pipstep</code>. Paste this into <code>tour.ts</code> and call <code>showTour()</code> from your button after the page renders. <a href="docs#typescript">TypeScript setup</a></div>
+<div role="tabpanel" id="html-guide" aria-labelledby="html-format" hidden>Save <code>pipstep.js</code> and <code>pipstep.css</code> from the <a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-starter.zip" download>starter</a> beside your page. Paste this before <code>&lt;/body&gt;</code>.</div>
+<div role="tabpanel" id="ai-guide" aria-labelledby="ai-format" hidden>Paste this prompt into your coding agent with your project open. It includes your steps and styling. <a href="docs#agents">Using the skill</a></div>
+<p id="privacy">Anyone with a shared link can read your tips.</p>
 <p id="notice" role="status"></p>
-</div></section>
+</div>
+<div class="snippet">
+<div class="code-head"><span id="filename">tour.js</span><button id="copy-code">Copy code</button></div>
+<pre tabindex="0" aria-label="Tour export"><code id="generated"></code></pre>
+</div>
+</div>
+</section>
 </main><footer class="wrap"><span>Pipstep · <a href="LICENSE">MIT license</a></span><nav aria-label="Resources"><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-library.zip" download>Library</a><a href="docs">Docs</a><a href="playground">Playground</a><a href="llms.txt">llms.txt</a></nav></footer>
 <script src="site/js/license.js"></script>
 <script src="src/pipstep.js"></script>
-<script>
-const $ = selector => document.querySelector(selector)
-const steps = [
- ['Create a project','Start a new project from scratch or choose a template.','plus'],
- ['Find your files','Open a folder to browse the files in your project.','folder-open'],
- ['Invite teammates','Share the project with your team and choose who can edit.','user-plus'],
- ['Adjust your settings','Change project details and set your notification preferences.','sliders-horizontal']
-].map(([title,text,iconName],i)=>{
- const b=document.createElement('button')
- b.classList.add('tool-'+iconName)
- b.setAttribute('aria-label',title)
- b.onclick=()=>show(i)
- $('.tools').append(b)
- return {title,text,target:b}
-})
-const sample=Pipstep.card(steps,show,()=>show(-1))
-$('#preview').append(sample.box)
-sample.box.setAttribute('role','region')
-sample.box.setAttribute('aria-label','Tour preview')
-sample.box.setAttribute('aria-live','polite')
-sample.box.setAttribute('aria-atomic','true')
-sample.box.querySelector('.pip-close').setAttribute('aria-label','Close preview')
-sample.box.onkeydown=e=>{if(e.key==='Escape')show(-1)}
-function show(i){
- steps.forEach(({target},j)=>target.setAttribute('aria-pressed',i===j))
- const backFocused=document.activeElement===sample.box.querySelector('.pip-back')
- $('#preview').classList.toggle('off',!steps[i])
- sample.box.hidden=!steps[i]
- if(steps[i]){
-   sample.update(i)
-   if(i===0 && backFocused) sample.box.querySelector('.pip-next').focus()
-   sample.box.style.setProperty('--pip-pointer','calc(50% + '+((i-1.5)*46)+'px)')
- }else $('#reset').focus()
-}
-show(0)
-$('#reset').onclick=()=>show(0)
-
-function launch(trigger,tour){
- trigger.focus({preventScroll:true})
- Pipstep.start(tour,{overlay:overlayValue()})
-}
-$('#run').onclick=()=>launch($('#run'),[
- {target:'.tools',title:'Preview a step',text:'Each toolbar button shows a different tip. After the tour, select one to try it.'},
- {target:'#colors',title:'Pick an accent',text:'The selected color carries through to the Next button and the active toolbar icon.'},
- {target:'#corners',title:'Choose a corner style',text:'Sharp, soft and round change the shape of both the card and its buttons.'},
- {target:'#backdrop',title:'Dim the page',text:'The slider controls how dark the rest of the page looks. The highlighted control stays clear.'},
- {target:'#copy',title:'Copy your theme',text:'After you finish, use Copy CSS to take the color and corner settings into your project.'}
-])
-$('#hint').onclick=()=>launch($('#hint'),[
- {target:'#docs',title:'Ready to build your own?',text:'Docs has the HTML and JavaScript for your first step.'}
-])
-let accent
-for(const [name,color] of Object.entries({Orange:getComputedStyle(document.documentElement).getPropertyValue('--button-accent').trim(),Ink:'#191a1c',Blue:'#245ee8',Teal:'#007969',Rose:'#c62c53'})){
- const b=document.createElement('button')
- b.className='swatch'
- b.setAttribute('aria-label',name)
- b.title=name
- b.style.setProperty('--color',color)
- b.onclick=()=>{
-   accent=color
-   document.documentElement.style.setProperty('--pip-accent',color)
-   document.querySelectorAll('.swatch').forEach(s=>s.setAttribute('aria-pressed',s===b))
- }
- $('#colors').append(b)
- if(!accent)b.click()
-}
-$('#radius').onchange=e=>document.documentElement.style.setProperty('--pip-radius',e.target.value)
-function overlayValue(){
-  return $('#dim').checked ? Number($('#strength').value)/100 : false
-}
-function backdropColor(){
-  return overlayValue() ? 'rgb(15 18 25 / '+overlayValue()+')' : 'transparent'
-}
-function syncOverlay(){
-  const enabled=$('#dim').checked
-  $('#strength').disabled=!enabled
-  $('#percent').textContent=enabled?$('#strength').value+'%':'Off'
-  $('#strength').setAttribute('aria-valuetext',$('#strength').value+' percent')
-  $('.stage').classList.toggle('dimmed',enabled)
-  document.documentElement.style.setProperty('--pip-overlay',backdropColor())
-  if(sample.box.hidden)show(0)
-}
-$('#dim').onchange=syncOverlay
-$('#strength').oninput=syncOverlay
-syncOverlay()
-function theme(){
- const card=document.documentElement.dataset.theme==='dark'
-   ? '\n  --pip-bg: #292b30;\n  --pip-ink: #faf6ef;\n  --pip-muted: #c1c1c4;' : ''
- return ':root {'+card+'\n  --pip-accent: '+accent+';\n  --pip-radius: '+$('#radius').value+';\n  --pip-overlay: '+backdropColor()+';\n}'+(overlayValue()?'':'\n.pip-spot { outline: 2px solid var(--pip-accent); }')
-}
-function agentPrompt(){
- return `Add a short, accessible product tour to this app using Pipstep. Read the supplied SKILL.md or llms.txt if available and inspect the actual UI first. If you cannot edit the project, return a patch and label untested selectors. ${!$('#html-guide').hidden ? 'Use the standalone pipstep.js and pipstep.css.' : "Use npm install pipstep if needed. Import { start, validate } from 'pipstep' and import 'pipstep/pipstep.css'."}${$('#ts-guide').hidden ? "" : " Use TypeScript and import type { Step, Controller } from 'pipstep'."} Keep the existing design and framework.
-
-Choose 3–4 useful controls from one screen. Use unique, stable selectors. Define a JSON array matching tour.schema.json. Each step uses target, title and text. Explain each feature briefly in plain language. Background controls are inert during the tour.
-
-Add a visible button to start or replay the tour after mounting. Check validate(steps) for errors before calling start(steps). For classic scripts use Pipstep.validate and Pipstep.start. Close on unmount. Pass {overlay: ${overlayValue()}} as the second argument to start. Apply this theme and check contrast:
-
-${theme()}
-
-Verify keyboard navigation, Escape, completion, focus return and narrow screens. Report what you tested.`
-}
-function copyAction(id,content){
- const button=$(id), label=button.querySelector('span'), original=label.textContent
- let timer
- button.onclick=async()=>{
-   const value=content()
-   try{
-     await navigator.clipboard.writeText(value)
-     label.textContent='Copied!'
-     clearTimeout(timer)
-     timer=setTimeout(()=>label.textContent=original,1500)
-   }catch{prompt(original,value)}
- }
-}
-copyAction('#copy',theme)
-copyAction('#agent',agentPrompt)
-
-</script><script src="site/js/builder.js"></script><button class="back-top" type="button" aria-label="Back to top" title="Back to top" hidden></button>
+<script src="site/js/tabs.js"></script>
+<script src="site/js/builder.js"></script><button class="back-top" type="button" aria-label="Back to top" title="Back to top" hidden></button>
 </body></html>
