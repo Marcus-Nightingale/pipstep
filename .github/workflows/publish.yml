@@ -55,7 +55,7 @@ jobs:
       - run: python3 tests/release.py
       - run: npm ci --ignore-scripts
       - run: npm test
-      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npx playwright install --with-deps chromium firefox webkit --only-shell
       - run: npm run test:browser
       - run: npm publish "./dist/pipstep-${TAG#v}.tgz" --ignore-scripts --access public --dry-run
 

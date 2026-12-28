@@ -87,7 +87,9 @@ $('#copy-code').onclick=async()=>{
   const code=$('#generated')
   try{
     await navigator.clipboard.writeText(code.textContent)
-    $('#notice').textContent='Code copied. Paste it before the closing body tag.'
+    $('#notice').textContent=!$('#html-guide').hidden
+      ? 'Code copied. Paste it before the closing body tag.'
+      : 'Code copied. Paste it into '+($('#ts-guide').hidden?'tour.js':'tour.ts')+' and call showTour() from your button.'
   }catch{
     const range=document.createRange()
     range.selectNodeContents(code)
@@ -107,6 +109,7 @@ $('#test-tour').onclick=()=>{
   Pipstep.start(tour, {overlay:overlayValue()})
 }
 resetExample()
+new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
 
 $('#radius').addEventListener('change',refresh)
 $('#colors').addEventListener('click',refresh)

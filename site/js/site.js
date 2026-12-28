@@ -55,7 +55,7 @@ const steps=[
 const rows=steps.map((step,index)=>{
   const button=document.createElement('button')
   button.type='button'
-  button.setAttribute('aria-label', 'Preview step '+(index+1)+': '+step.title)
+  button.setAttribute('aria-description', 'Preview step '+(index+1)+': '+step.title)
   button.onclick=()=>{
     show(index)
     if(matchMedia('(max-width:980px)').matches){

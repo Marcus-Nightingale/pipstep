@@ -43,7 +43,7 @@ function validate(steps, {checkTargets = true} = {}) {
 }
 
 function rendered(node) {
-  return node?.ownerDocument === document && node.getClientRects().length &&
+  return node?.ownerDocument === document && Array.from(node.getClientRects()).some(r => r.width && r.height) &&
     getComputedStyle(node).visibility === 'visible'
 }
 
@@ -105,9 +105,8 @@ function start(steps, {onEnd, overlay = true} = {}) {
   title.setAttribute('aria-describedby', 'pip-description')
   box.querySelector('.pip-progress').setAttribute('aria-hidden', 'true')
   box.querySelector('.pip-text').id = 'pip-description'
-  let index, target, frame, ended = false
-  const observer = new ResizeObserver(schedule)
-  const events = new AbortController()
+  let index, target, frame, last, ended = false
+
   const api = {close, next: () => go(index+1), back: () => go(index-1)}
   active = api
   function finish(reason) {
@@ -115,8 +114,6 @@ function start(steps, {onEnd, overlay = true} = {}) {
     ended = true
     active = null
     cancelAnimationFrame(frame)
-    observer.disconnect()
-    events.abort()
     layer.close()
     layer.remove()
     previous?.focus?.()
@@ -124,14 +121,16 @@ function start(steps, {onEnd, overlay = true} = {}) {
     onEnd?.(reason)
   }
   function close() { finish('dismissed') }
-  function schedule() {
-    cancelAnimationFrame(frame)
-    frame = requestAnimationFrame(position)
-  }
+  // Layout shifts and CSS transforms can move a target without resizing it.
   function position() {
+    if (ended) return
     if (!rendered(target)) return finish('missing')
+    frame = requestAnimationFrame(position)
     const r = target.getBoundingClientRect()
     const w = layer.clientWidth, h = layer.clientHeight
+    const bounds = [r.left,r.top,r.width,r.height,w,h,box.offsetWidth,box.scrollHeight]
+    if (last && bounds.every((v,i) => v === last[i])) return
+    last = bounds
     const clamp = (v, max) => Math.max(12, Math.min(v, max - 12))
     const x = r.left + r.width/2
     Object.assign(spot.style, {left:r.left-5+'px', top:r.top-5+'px',
@@ -149,7 +148,10 @@ function start(steps, {onEnd, overlay = true} = {}) {
     if (ended || i < 0) return
     if (i >= steps.length) return finish('completed')
     const t = steps[i].target
-    try { target = typeof t === 'string' ? document.querySelector(t) : t }
+    try {
+      const matches = typeof t === 'string' ? document.querySelectorAll(t) : [t]
+      target = matches.length === 1 ? matches[0] : null
+    }
     catch { return finish('missing') }
     if (!rendered(target)) return finish('missing')
     index = i
@@ -162,9 +164,8 @@ function start(steps, {onEnd, overlay = true} = {}) {
     title = heading
     if (!layer.open) layer.showModal()
     target.scrollIntoView({behavior:'instant', block:'nearest', inline:'nearest'})
-    observer.disconnect()
-    observer.observe(target)
-    observer.observe(box)
+    cancelAnimationFrame(frame)
+    last = null
     box.scrollTop = 0
     position()
     heading.focus({preventScroll:true})
@@ -186,8 +187,6 @@ function start(steps, {onEnd, overlay = true} = {}) {
       buttons[j].focus()
     }
   }
-  for (const name of ['resize','scroll'])
-    window.addEventListener(name,schedule,{capture:true,signal:events.signal})
   go(0)
   return api
 }

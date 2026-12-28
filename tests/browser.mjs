@@ -196,8 +196,7 @@ test('TypeScript docs and playground exports compile in strict mode', async t=>{
   const page=await open(t,'docs',320)
   const example=readFileSync('examples/tour.ts','utf8')
   assert.equal(await page.locator('#typescript pre code').textContent(),example.trim())
-  const link=await page.locator('#typescript a[href*="format=ts"]').getAttribute('href')
-  await page.goto(new URL(link.replace('playground?', 'playground.html?'),page.url()).href)
+  await page.click('#typescript a[href*="format=ts"]')
   assert.equal(await page.locator('#ts-format').getAttribute('aria-pressed'),'true')
   assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
   const dir=mkdtempSync('tests/ts-')
@@ -207,4 +206,30 @@ test('TypeScript docs and playground exports compile in strict mode', async t=>{
   execFileSync(process.execPath,['node_modules/typescript/bin/tsc','--strict','--noEmit',
     '--module','esnext','--moduleResolution','bundler','--target','es2022',
     'examples/tour.ts',dir+'/generated.ts',dir+'/global.d.ts'],{stdio:'inherit'})
+})
+
+test('copy guidance follows the selected format and HTML follows the theme',async t=>{
+  const page=await open(t,'playground')
+  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{}}}))
+  for(const [format,hint] of [['npm','tour.js'],['ts','tour.ts'],['html','body tag']]){
+    await page.click('#'+format+'-format')
+    await page.click('#copy-code')
+    assert.ok((await page.locator('#notice').innerText()).includes(hint))
+  }
+  await page.click('.theme-switch')
+  assert.match(await page.locator('#generated').innerText(),/--pip-bg/)
+})
+
+test('axe checks each page and the open tour',async t=>{
+  const failures=[]
+  for(const name of ['index','docs','playground']){
+    const page=await open(t,name)
+    await page.addScriptTag({path:'node_modules/axe-core/axe.min.js'})
+    async function scan(){
+      failures.push(...await page.evaluate(async()=> (await axe.run({preload:false,runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']})).violations.map(v=>[v.id,v.nodes.slice(0,4).map(n=>n.target)])))
+    }
+    await scan()
+    if(name==='index'){await page.click('#run');await scan()}
+  }
+  assert.deepEqual(failures,[])
 })

@@ -48,7 +48,7 @@ The npm package includes declarations for `Step`, `Options`, `Controller` and `E
 
 ### Plain HTML
 
-[Download the starter](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.2/pipstep-starter.zip) and open `start.html` for a working example. To use it on your own page, copy `pipstep.css` and `pipstep.js` beside your HTML file.
+[Download the starter](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.3/pipstep-starter.zip) and open `start.html` for a working example. To use it on your own page, copy `pipstep.css` and `pipstep.js` beside your HTML file.
 
 ```html
 <link rel="stylesheet" href="pipstep.css">
@@ -86,14 +86,16 @@ The dialog keeps the rest of the page inert, even with dimming off. Name each hi
 
 ## Use with a coding agent
 
-[Download the onboarding skill](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.2/pipstep-onboarding.zip) or share the [plain prompt](https://mnightingale.dev/pipstep/site/prompt.txt) with your agent. The [tour builder](https://mnightingale.dev/pipstep/playground#tour-builder) also generates code and prompts. Review the copy and test the selectors in your app before shipping.
+[Download the onboarding skill](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.3/pipstep-onboarding.zip) or share the [plain prompt](https://mnightingale.dev/pipstep/site/prompt.txt) with your agent. The [tour builder](https://mnightingale.dev/pipstep/playground#tour-builder) also generates code and prompts. Review the copy and test the selectors in your app before shipping.
 
 [Integration guide](https://mnightingale.dev/pipstep/llms.txt) · [JSON Schema](https://mnightingale.dev/pipstep/src/tour.schema.json) · [Example tour](https://mnightingale.dev/pipstep/examples/example.json) · [Types](https://mnightingale.dev/pipstep/src/pipstep.d.ts)
 
 ## Downloads and development
 
-[Verify a download](https://mnightingale.dev/pipstep/docs#files) in your browser or compare its SHA-256 digest with [SHA256SUMS](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.2/SHA256SUMS). See the [contributor guide](https://github.com/Marcus-Nightingale/pipstep/blob/main/CONTRIBUTING.md) for build, test and release instructions.
+[Verify a download](https://mnightingale.dev/pipstep/docs#files) in your browser or compare its SHA-256 digest with [SHA256SUMS](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.3/SHA256SUMS). See the [contributor guide](https://github.com/Marcus-Nightingale/pipstep/blob/main/CONTRIBUTING.md) for build, test and release instructions.
 
 ## License
 
 Pipstep by Marcus Nightingale is distributed under the [MIT license](https://github.com/Marcus-Nightingale/pipstep/blob/main/LICENSE). [Phosphor Icons](https://github.com/phosphor-icons/core) are covered by their own [MIT notice](https://github.com/Marcus-Nightingale/pipstep/blob/main/THIRD_PARTY_NOTICES).
+
+[Changelog](https://github.com/Marcus-Nightingale/pipstep/blob/main/CHANGELOG.md) · [Roadmap](https://github.com/Marcus-Nightingale/pipstep/blob/main/ROADMAP.md)

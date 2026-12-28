@@ -22,7 +22,7 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts
       - run: npm test
-      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npx playwright install --with-deps chromium firefox webkit --only-shell
       - run: npm run test:browser
       - run: npm run release:build
       - run: python3 tests/release.py
