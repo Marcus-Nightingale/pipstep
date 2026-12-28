@@ -170,7 +170,8 @@ function method(useAgent){
   $('#setup-description').innerHTML=useAgent
     ? 'The skill includes Pipstep and instructions for building a tour from your app’s existing controls.'
     : 'The starter includes a working example. Open <code>start.html</code> in a browser to try it.'
-  $('#download').href=useAgent?'pipstep-onboarding.zip':'pipstep-starter.zip'
+  const download=$('#download')
+  download.href=new URL(useAgent?'pipstep-onboarding.zip':'pipstep-starter.zip',download.href).href
   $('#download').textContent=useAgent?'Download skill':'Download starter'
 }
 $('#by-hand').onclick=()=>method(false)

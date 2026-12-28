@@ -1,0 +1,105 @@
+import {test, before, after} from 'node:test'
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright'
+import {readFileSync} from 'node:fs'
+import pkg from '../package.json' with {type:'json'}
+
+let browser
+before(async()=>{ browser = await chromium.launch() })
+after(async()=>{ await browser?.close() })
+
+async function open(t, name = 'index', width = 1100) {
+  const page = await browser.newPage({viewport:{width,height:780}, reducedMotion:'reduce'})
+  const errors = []
+  page.setDefaultTimeout(4000)
+  page.on('pageerror', error=>errors.push(error.message))
+  page.on('requestfailed', request=>errors.push(request.url()))
+  t.after(async()=>{ await page.close(); assert.deepEqual(errors,[]) })
+  await page.goto(new URL('../'+name+'.html',import.meta.url).href)
+  assert.ok(await page.evaluate(()=>document.body.scrollWidth <= innerWidth))
+  return page
+}
+
+test('tour navigation, focus wrapping, Escape and focus return',async t=>{
+  const page = await open(t)
+  await page.click('#run')
+  const dialog = page.getByRole('dialog',{name:'Guided tour'})
+  const heading = dialog.getByRole('heading')
+  assert.match(await heading.getAttribute('aria-label'),/Step 1 of 3/)
+  const focused = selector=>page.evaluate(s=>document.activeElement.matches(s),selector)
+  assert.ok(await focused('.pip-title'))
+  await page.keyboard.press('Shift+Tab')
+  assert.ok(await focused('.pip-close'))
+  await page.keyboard.press('Shift+Tab')
+  assert.ok(await focused('.pip-next'))
+  await page.keyboard.press('ArrowRight')
+  assert.match(await heading.getAttribute('aria-label'),/Step 2 of 3/)
+  await page.keyboard.press('ArrowLeft')
+  assert.match(await heading.getAttribute('aria-label'),/Step 1 of 3/)
+  await page.keyboard.press('Escape')
+  await dialog.waitFor({state:'detached'})
+  assert.ok(await focused('#run'))
+})
+
+test('single hints render text literally and complete exactly once', async t=>{
+  const page = await open(t)
+  const result = await page.evaluate(()=>{
+    const ends=[]
+    const tip={target:document.querySelector('#run'),title:'<b>Hello</b>',text:'<img src=x>'}
+    const tour=Pipstep.start([tip],{onEnd:reason=>ends.push(reason)})
+    const dialog=document.querySelector('.pip-layer')
+    const values=['.pip-title','.pip-text','.pip-progress','.pip-next'].map(s=>dialog.querySelector(s).textContent)
+    tour.next()
+    tour.close()
+    return [values,ends,dialog.isConnected]
+  })
+  assert.deepEqual(result,[['<b>Hello</b>','<img src=x>','','Done'],['completed'],false])
+})
+
+test('duplicate, hidden and missing targets report issues and clean up',async t=>{
+  const page=await open(t)
+  const result=await page.evaluate(()=>{
+    const tip=target=>({target,title:'Example',text:'Test'})
+    const errors=Pipstep.validate(['[','button','#missing','#assisted'].map(tip))
+    const ends=[]
+    const opts={onEnd:e=>ends.push(e)}
+    Pipstep.start([tip('#run')],opts)
+    Pipstep.start([tip('#run'),tip('#missing')],opts).next()
+    return [errors.length,ends,document.querySelectorAll('.pip-layer').length]
+  })
+  assert.deepEqual(result,[4,['dismissed','missing'],0])
+})
+
+test('mobile playground applies the chosen opacity and outline mode', async t=>{
+  const page=await open(t,'playground',320)
+  for(const dim of [false,true]){
+    await page.setChecked('#dim',dim)
+    if(dim) await page.locator('#strength').fill('75')
+    await page.click('#run')
+    const shadow=await page.locator('.pip-layer .pip-spot').evaluate(el=>getComputedStyle(el).boxShadow)
+    if(dim) assert.match(shadow,/0\.75/)
+    else assert.equal(shadow,'none')
+    const box=await page.locator('.pip-layer .pip-card').boundingBox()
+    assert.ok(box.x>=0 && box.x+box.width<=320 && box.y>=0 && box.y+box.height<=780)
+    await page.keyboard.press('Escape')
+  }
+})
+
+test('changing installation method keeps the versioned release URL',async t=>{
+  const page=await open(t)
+  const base='https://github.com/Marcus-Nightingale/pipstep/releases/download/v'+pkg.version+'/'
+  for(const [id,name] of [['with-agent','onboarding'],['by-hand','starter']]){
+    await page.click('#'+id)
+    assert.equal(await page.locator('#download').getAttribute('href'),base+'pipstep-'+name+'.zip')
+  }
+})
+
+test('docs recognize an intact download and reject a modified file',async t=>{
+  const page=await open(t,'docs',360)
+  const file=readFileSync('llms.txt')
+  const input=page.locator('#verify-file')
+  for(const changed of [false,true]){
+    await input.setInputFiles({name:'llms.txt',mimeType:'text/plain',buffer:changed?file.subarray(1):file})
+    await page.locator('#verify-result').filter({hasText:changed?'No match':'SHA-256 matches llms.txt'}).waitFor()
+  }
+})

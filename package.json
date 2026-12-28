@@ -1,6 +1,6 @@
 {
   "name": "pipstep",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Marcus-Nightingale/pipstep.git"
@@ -16,38 +16,39 @@
   ],
   "license": "MIT",
   "type": "module",
-  "types": "./pipstep.d.ts",
+  "types": "./src/pipstep.d.ts",
   "exports": {
     ".": {
-      "types": "./pipstep.d.ts",
-      "import": "./pipstep.mjs"
+      "types": "./src/pipstep.d.ts",
+      "import": "./src/pipstep.mjs"
     },
-    "./pipstep.css": "./pipstep.css",
-    "./tour.schema.json": "./tour.schema.json",
-    "./pipstep.js": "./pipstep.js"
+    "./pipstep.css": "./src/pipstep.css",
+    "./tour.schema.json": "./src/tour.schema.json",
+    "./pipstep.js": "./src/pipstep.js"
   },
   "scripts": {
-    "build": "node build.mjs",
-    "test": "node --test test.mjs",
-    "prepack": "node build.mjs --check && node --test test.mjs"
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node --test tests/browser.mjs",
+    "release:build": "python3 scripts/package-downloads.py",
+    "prepack": "node scripts/build.mjs --check && npm test"
   },
   "files": [
+    "src/",
     "THIRD_PARTY_NOTICES",
-    "pipstep.mjs",
-    "pipstep.js",
-    "pipstep.css",
-    "pipstep.d.ts",
     "llms.txt",
-    "tour.schema.json",
-    "example.json"
+    "examples/example.json"
   ],
   "homepage": "https://mnightingale.dev/pipstep/",
   "bugs": "https://github.com/Marcus-Nightingale/pipstep/issues",
-  "module": "./pipstep.mjs",
-  "main": "./pipstep.mjs",
-  "style": "./pipstep.css",
+  "module": "./src/pipstep.mjs",
+  "main": "./src/pipstep.mjs",
+  "style": "./src/pipstep.css",
   "sideEffects": [
-    "./pipstep.css",
-    "./pipstep.js"
-  ]
+    "./src/pipstep.css",
+    "./src/pipstep.js"
+  ],
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
 }

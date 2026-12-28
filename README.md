@@ -6,17 +6,17 @@ Pipstep adds keyboard-friendly product tours and single-step hints to websites w
 
 Try the reading list tour in the demo, or select a step in the code to see what it highlights. In the playground you can write tips, preview a theme and copy the code for your own site.
 
-[Download the starter](https://mnightingale.dev/pipstep/pipstep-starter.zip) and open `start.html` to run it locally. You can also use the [onboarding skill](./skills/pipstep-onboarding/SKILL.md) with a coding agent.
+[Download the starter](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-starter.zip) and open `start.html` to run it locally. You can also use the [onboarding skill](./skills/pipstep-onboarding/SKILL.md) with a coding agent.
 
 ## Package managers
 
 For a bundler with CSS support, choose one command.
 
 ```sh
-npm install https://mnightingale.dev/pipstep/pipstep-0.1.0.tgz
-bun add https://mnightingale.dev/pipstep/pipstep-0.1.0.tgz
-pnpm add https://mnightingale.dev/pipstep/pipstep-0.1.0.tgz
-yarn add pipstep@https://mnightingale.dev/pipstep/pipstep-0.1.0.tgz
+npm install https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-0.1.1.tgz
+bun add https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-0.1.1.tgz
+pnpm add https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-0.1.1.tgz
+yarn add pipstep@https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-0.1.1.tgz
 ```
 
 ```js
@@ -24,7 +24,7 @@ import { start, validate } from 'pipstep'
 import 'pipstep/pipstep.css'
 ```
 
-[Verify a download](https://mnightingale.dev/pipstep/docs#files) or compare its SHA-256 digest against [SHA256SUMS](https://mnightingale.dev/pipstep/SHA256SUMS). For example, run `shasum -a 256 pipstep-starter.zip` on macOS.
+[Verify a download](https://mnightingale.dev/pipstep/docs#files) or compare its SHA-256 digest against [SHA256SUMS](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/SHA256SUMS). For example, run `shasum -a 256 pipstep-starter.zip` on macOS.
 
 ## Add a tour
 
@@ -91,17 +91,17 @@ Before shipping your theme, try keyboard-only navigation, long text at 200% zoom
 
 ## Use with a coding agent
 
-Download [the portable skill](./pipstep-onboarding.zip) and unzip it. Keep SKILL.md, assets/ and scripts/ together. Choose the path supported by your agent.
+Download [the portable skill](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-onboarding.zip) and unzip it. Keep SKILL.md, assets/ and scripts/ together. Choose the path supported by your agent.
 
 - **Native skill support** — install the folder in the agent’s supported skill location and ask it to use Pipstep onboarding.
-- **Project access** — put the extracted folder in the workspace and paste [the agent prompt](./prompt.txt). No skill loader is needed.
+- **Project access** — put the extracted folder in the workspace and paste [the agent prompt](./site/prompt.txt). No skill loader is needed.
 - **Chat or read-only access** — share the prompt, relevant UI code and Pipstep files. Request a patch. A screenshot is enough for draft copy and suggested targets. Real selector checks require the mounted app.
 
 The optional Node checker validates JSON structure. The browser library handles live target checks. No model-specific command, SDK or server is required.
 
 ## Coding agents and generated tours
 
-[Compact integration guide](./llms.txt) · [JSON Schema](./tour.schema.json) · [Example tour](./example.json) · [Types](./pipstep.d.ts)
+[Compact integration guide](./llms.txt) · [JSON Schema](./src/tour.schema.json) · [Example tour](./examples/example.json) · [Types](./src/pipstep.d.ts)
 
 Use **Copy AI prompt** in the playground after picking a theme. Give your coding assistant the source folder and the prompt. No model, network request or API key is needed at runtime.
 
@@ -124,9 +124,30 @@ Call `Pipstep.validate(steps)` in the browser for a list of errors. It checks ea
 
 ## Development
 
-Use Node 22.12 or later. Edit pipstep.mjs and run `node build.mjs` to regenerate the classic script. Run `node --test test.mjs` to check the distribution. No dependencies are needed. The classic script includes an internal card helper for the playground.
+Use Node 24, npm 11 and Python 3. Install the test tools with `npm ci`.
+The library has no runtime dependencies.
 
-Run `python3 package-downloads.py` to refresh the browser script, bundled skill assets and all three ZIP downloads. This also runs `npm pack` and writes the package tarball, SHA256SUMS and the verification data in docs.html. Use Node 24 and npm 11. Bump the version before changing a published package. Edit the starter in `examples/start.html` and the [portable skill](./skills/pipstep-onboarding/SKILL.md) in `skills/pipstep-onboarding/`.
+| Directory | Contents |
+| --- | --- |
+| `src/` | Library, stylesheet, types and JSON schema |
+| `site/` | Site scripts, styles, branding and prompt |
+| `examples/` | Starter page and example steps |
+| `skills/` | Portable onboarding skill |
+| `scripts/` | Browser build and release packaging |
+| `tests/` | Unit, browser and distribution checks |
+
+The three HTML entry points stay at the root for GitHub Pages. The original 0.1.0 tarball stays available for existing lockfiles.
+
+Edit `src/pipstep.mjs` and run `npm run build` to regenerate the classic script.
+Run `npm test` for Node tests. Run `npx playwright install chromium --only-shell`
+once, then `npm run test:browser` for browser checks.
+
+### Releases
+
+1. Bump the package version and update versioned release links in the README, site and llms.txt.
+2. Run `npm run release:build` to refresh the bundled skill, generate assets in `dist/` and update the docs checker.
+3. Run `python3 tests/release.py` and both test suites. Commit the source and generated docs together.
+4. Create a GitHub Release tagged `v<version>` at that commit. Attach the three ZIPs, package tarball, runtime files, llms.txt and SHA256SUMS from `dist/`. Keep published versions immutable.
 
 ## License
 

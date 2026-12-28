@@ -28,12 +28,12 @@ document.querySelector('#help').addEventListener('click', () => {
 
 ## Files
 
-- [Plain-text agent prompt](./prompt.txt)
+- [Plain-text agent prompt](./site/prompt.txt)
 
 - [Interactive documentation](./docs)
 - [Markdown reference](./README.md)
-- [Step array JSON Schema](./tour.schema.json)
-- [Example targeting the theme playground](./example.json)
-- [TypeScript API](./pipstep.d.ts)
+- [Step array JSON Schema](./src/tour.schema.json)
+- [Example targeting the theme playground](./examples/example.json)
+- [TypeScript API](./src/pipstep.d.ts)
 - [Theme playground](./playground)
-- [Pipstep onboarding skill](./pipstep-onboarding.zip)
+- [Pipstep onboarding skill](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-onboarding.zip)

@@ -2,12 +2,12 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {start, validate} from 'pipstep'
-import sample from './example.json' with {type:'json'}
-import schema from './tour.schema.json' with {type:'json'}
+import sample from '../examples/example.json' with {type:'json'}
+import schema from '../src/tour.schema.json' with {type:'json'}
 
 const check = value => validate(value, {checkTargets:false})
 test('standalone browser file matches the module', () => {
-  execFileSync(process.execPath, ['build.mjs','--check'])
+  execFileSync(process.execPath, ['scripts/build.mjs','--check'])
 })
 test('the documented JSON example matches the contract', () => {
   assert.deepEqual(check(sample), [])

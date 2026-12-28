@@ -1,4 +1,4 @@
-// Generated from pipstep.mjs by node build.mjs
+// Generated from pipstep.mjs by node scripts/build.mjs
 ;(() => {
 'use strict'
 // Pipstep · MIT
