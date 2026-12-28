@@ -1,0 +1,84 @@
+name: Publish to npm
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to verify without publishing
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipstep-npm
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  verify:
+    if: github.repository == 'Marcus-Nightingale/pipstep' && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      digest: ${{ steps.verify.outputs.digest }}
+    steps:
+      - name: Require a stable version tag
+        run: '[[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check release assets against the tagged source
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$TAG" = "v$(node -p 'require("./package.json").version')"
+          test "$(node -p 'require("./package.json").name')" = pipstep
+          gh release download "$TAG" --dir dist
+          file="pipstep-${TAG#v}.tgz"
+          tar -xOf "dist/$file" package/package.json | cmp - package.json
+          for path in src/pipstep.{js,mjs,css,d.ts} src/tour.schema.json; do
+            tar -xOf "dist/$file" "package/$path" | cmp - "$path"
+          done
+          echo "digest=$(sha256sum "dist/$file" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - run: python3 tests/release.py
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npm run test:browser
+      - run: npm publish "./dist/pipstep-${TAG#v}.tgz" --ignore-scripts --access public --dry-run
+
+  publish:
+    if: github.event_name == 'release' && github.ref_type == 'tag' && !github.event.release.prerelease
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Publish the verified release tarball with npm trusted publishing
+        env:
+          DIGEST: ${{ needs.verify.outputs.digest }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file="pipstep-${TAG#v}.tgz"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$file"
+          echo "$DIGEST  $file" | sha256sum --check -
+          npm publish "./$file" --registry=https://registry.npmjs.org --access public --provenance --ignore-scripts
