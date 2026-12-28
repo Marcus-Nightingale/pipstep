@@ -1,0 +1,94 @@
+/* Site controls stay independent of the accent selected in the playground. */
+:root{color-scheme:light;scroll-padding-bottom:80px}
+.theme-switch,.back-top{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:50%;color:var(--ink);font-size:18px}
+.theme-switch[hidden]{visibility:hidden}
+.back-top[hidden]{display:none}
+.theme-switch:hover{color:var(--accent);background:var(--accent-soft)}
+.back-top{position:fixed;z-index:4;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:var(--paper);box-shadow:0 3px 14px #0002;border:1px solid var(--paper)}
+.back-top:hover{background:var(--button-accent);color:white}
+body:has(dialog[open]) .back-top{visibility:hidden}
+@media(max-width:1250px){
+  body{padding-bottom:72px}
+  .back-top{right:12px}
+}
+@media(max-width:780px){header nav{gap:12px}.github-link span{display:none}}
+@media(max-width:520px){
+  header nav{gap:6px}
+  header .theme-switch{width:36px}
+  header nav .btn.small{font-size:0;width:38px;padding:0;min-height:38px;gap:0}
+  header nav .btn.small::after{display:block;width:18px;height:18px}
+}
+@media(max-width:355px){
+  header.wrap{width:96%}
+  header nav{gap:4px}
+  header .brand{font-size:17px}
+  header .github-link{min-width:28px}
+}
+
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#17181b;--ink:#faf6ef;--muted:#c1c1c4;--rule:#414247;
+  --surface:#212226;--raised:#292b30;--border:#686971;
+  --accent:#ffa56c;--accent-soft:#4c2e20;--accent-light:#ffbc8e;
+  --pip-bg:var(--raised);--pip-ink:var(--ink);--pip-muted:var(--muted);
+  --pip-shadow:0 0 0 1px #ffffff30,0 14px 36px -8px #0009;
+  --pip-overlay:rgb(0 0 0 / .58);
+}
+[data-theme="dark"] .pitch h1 em{color:#ff914f}
+[data-theme="dark"] :is(.pitch p,main p,dd,.category,aside nav a,#builder label,.library li button){color:var(--muted)}
+[data-theme="dark"] ol li::before,[data-theme="dark"] .line-code::before{color:var(--muted)}
+[data-theme="dark"] input::placeholder,[data-theme="dark"] textarea::placeholder{color:#b0b1b6}
+[data-theme="dark"] aside nav a[aria-current],
+[data-theme="dark"] .library li button:is(:hover,.finished){color:var(--accent)}
+[data-theme="dark"] :is(.source,.example,.panel,.stage:not(.hero .stage),.skip,.method button[aria-pressed=true],.toolbar,.tools){background-color:var(--surface)}
+[data-theme="dark"] .panel .stage .bar{background:var(--surface)}
+[data-theme="dark"] .tools button:not([aria-pressed=true]){color:var(--muted)}
+[data-theme="dark"] .tools button:focus-visible{outline-offset:-3px}
+[data-theme="dark"] :is(.literal,#result){color:#a0dab8}
+[data-theme="dark"] :is(#result.error,#builder button:hover,#reset-builder:hover){color:#ffa48f}
+[data-theme="dark"] :is(.listing button:not([aria-pressed=true]),.line,.library li button,.license-head button,.toolbar a,.tools button:not([aria-pressed=true]),.method button,.builder-actions button,aside nav a:not([aria-current])):hover{background-color:#393337}
+[data-theme="dark"] .method button[aria-pressed=true]{border-color:var(--accent)}
+[data-theme="dark"] .tools{box-shadow:0 0 0 1px var(--border)}
+[data-theme="dark"] .swatch::before{box-shadow:0 0 0 1px #a5a5ae}
+[data-theme="dark"] .swatch[aria-pressed=true]::before{outline-color:var(--ink)}
+[data-theme="dark"] :is(.snippet,figure,#manager){background:#101114}
+[data-theme="dark"] :is(ol li+li,section+section,details,aside,#builder fieldset){border-color:var(--rule)}
+[data-theme="dark"] :is(.line,.builder-actions button,.method button:not([aria-pressed=true]),#builder input,#builder textarea,form input,textarea,select,.mobile select){border-color:var(--border)}
+[data-theme="dark"] :is(#builder input,#builder textarea,form input,textarea,select,.mobile select,.stage .tools button:not([aria-pressed=true]):focus-visible,:not(pre)>code,kbd){background-color:var(--raised);color:var(--ink)}
+[data-theme="dark"] :is(select#shelf,select#radius,.mobile select){appearance:auto;background-image:none;padding-right:8px}
+[data-theme="dark"] #verify-file::file-selector-button{background:var(--raised);color:var(--ink)}
+[data-theme="dark"] form button{color:var(--paper)}
+[data-theme="dark"] form button:hover{background:#ffdbc2}
+[data-theme="dark"] body:has(.pip-layer) .tools button{background:var(--raised);color:var(--ink)}
+[data-theme="dark"] .hero .stage.dimmed [data-highlight]{box-shadow:0 0 0 3px var(--accent),0 0 0 200vmax var(--pip-overlay)}
+[data-theme="dark"] .hero .stage:focus-within .library:focus-within [data-highlight]{box-shadow:none}
+
+@media(prefers-reduced-motion:no-preference){
+  @keyframes steps-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  .brand img{animation:steps-in .52s steps(4,end) both}
+  body,.source,.panel,.stage,.toolbar,.tools,.theme-switch{transition:background-color .2s ease,color .2s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+  @keyframes reveal{from{opacity:0}}
+  @keyframes turn{from{transform:rotate(-35deg) scale(.75)}}
+  .pitch h1,.intro h1,#start h1,.arrive{animation:rise .38s ease-out backwards}
+  .pitch p,.intro p,.lede{animation:rise .38s .06s ease-out backwards}
+  .workbench,.panel,.example{animation:reveal .38s .1s ease-out backwards}
+  .back-top,.license[open],.setup ol:not([hidden]){animation:rise .22s ease-out}
+  .theme-switch::before{transition:transform .25s ease}
+  [data-theme="dark"] .theme-switch::before{transform:rotate(90deg)}
+  .swatch[aria-pressed=true]::before{animation:turn .24s ease-out}
+  .brand img,.back-top::before,.cover{transition:transform .2s ease-out}
+  .brand:hover img,.back-top:hover::before{transform:translateY(-3px)}
+  .library li:hover .cover{transform:rotate(-5deg) translateY(-2px)}
+  #tip .pip-card{transition:top .23s ease-out,left .23s ease-out}
+  .stage .pip-card::before{transition:left .23s ease-out}
+  .pip-layer .pip-title,details[open] p{animation:rise .18s ease-out}
+  .listing button,.swatch,.tools button{transition:background-color .2s ease,transform .2s ease}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn:hover,.swatch:hover,button:active,.btn:active{transform:none}
+}
+@media(forced-colors:active){
+  .theme-switch::before,.back-top::before{forced-color-adjust:none;background-color:ButtonText}
+  .back-top{border-color:ButtonText}
+}

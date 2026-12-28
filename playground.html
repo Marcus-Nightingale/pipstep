@@ -4,16 +4,18 @@
 <title>Playground · Pipstep</title>
 <meta name="description" content="Try a tiny JavaScript product tour and copy your custom CSS.">
 <link rel="stylesheet" href="src/pipstep.css">
+<script src="site/js/appearance.js"></script>
 <link rel="icon" href="site/mark.svg">
 <link rel="stylesheet" href="site/css/site.css">
 <link rel="stylesheet" href="site/css/playground.css">
 <link rel="stylesheet" href="site/css/icons.css">
+<link rel="stylesheet" href="site/css/appearance.css">
 <script defer src="site/js/local-links.js"></script>
 </head><body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="wrap">
 <a href="./index.html" class="brand"><img alt="" width="31" height="31" src="site/mark.svg">Pipstep</a>
-<nav aria-label="Main"><a href="playground" aria-current="page">Playground</a><a id="docs" class="docs" href="docs">Docs</a><a class="github-link" href="https://github.com/Marcus-Nightingale/pipstep" aria-label="Pipstep on GitHub" title="Pipstep on GitHub"><svg aria-hidden="true" width="21" height="21" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg><span>GitHub</span></a><a class="btn small" href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.2/pipstep-starter.zip" download>Download</a></nav>
+<nav aria-label="Main"><a href="playground" aria-current="page">Playground</a><a id="docs" class="docs" href="docs">Docs</a><a class="github-link" href="https://github.com/Marcus-Nightingale/pipstep" aria-label="Pipstep on GitHub" title="Pipstep on GitHub"><svg aria-hidden="true" width="21" height="21" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg><span>GitHub</span></a><button type="button" class="theme-switch" aria-label="Dark mode" aria-pressed="false" hidden></button><a class="btn small" aria-label="Download starter" title="Download starter" href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.2/pipstep-starter.zip" download>Download</a></nav>
 </header>
 <main id="main" class="wrap">
 <div class="intro">
@@ -105,7 +107,7 @@ $('#hint').onclick=()=>launch($('#hint'),[
  {target:'#docs',title:'Ready to build your own?',text:'Docs has the HTML and JavaScript for your first step.'}
 ])
 let accent
-for(const [name,color] of Object.entries({Orange:getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),Ink:'#191a1c',Blue:'#245ee8',Teal:'#007969',Rose:'#c62c53'})){
+for(const [name,color] of Object.entries({Orange:getComputedStyle(document.documentElement).getPropertyValue('--button-accent').trim(),Ink:'#191a1c',Blue:'#245ee8',Teal:'#007969',Rose:'#c62c53'})){
  const b=document.createElement('button')
  b.className='swatch'
  b.setAttribute('aria-label',name)
@@ -139,7 +141,9 @@ $('#dim').onchange=syncOverlay
 $('#strength').oninput=syncOverlay
 syncOverlay()
 function theme(){
- return ':root {\n  --pip-accent: '+accent+';\n  --pip-radius: '+$('#radius').value+';\n  --pip-overlay: '+backdropColor()+';\n}'+(overlayValue()?'':'\n.pip-spot { outline: 2px solid var(--pip-accent); }')
+ const card=document.documentElement.dataset.theme==='dark'
+   ? '\n  --pip-bg: #292b30;\n  --pip-ink: #faf6ef;\n  --pip-muted: #c1c1c4;' : ''
+ return ':root {'+card+'\n  --pip-accent: '+accent+';\n  --pip-radius: '+$('#radius').value+';\n  --pip-overlay: '+backdropColor()+';\n}'+(overlayValue()?'':'\n.pip-spot { outline: 2px solid var(--pip-accent); }')
 }
 function agentPrompt(){
  return `Add a short, accessible product tour to this app using Pipstep. Read the supplied SKILL.md or llms.txt if available and inspect the actual UI first. If you cannot edit the project, return a patch and label untested selectors. ${$('#npm-guide').hidden ? 'Use the standalone pipstep.js and pipstep.css.' : "Use npm install pipstep if needed. Import { start, validate } from 'pipstep' and import 'pipstep/pipstep.css'."} Keep the existing design and framework.
@@ -168,4 +172,5 @@ function copyAction(id,content){
 copyAction('#copy',theme)
 copyAction('#agent',agentPrompt)
 
-</script><script src="site/js/builder.js"></script></body></html>
+</script><script src="site/js/builder.js"></script><button class="back-top" type="button" aria-label="Back to top" title="Back to top" hidden></button>
+</body></html>

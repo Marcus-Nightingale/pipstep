@@ -142,3 +142,43 @@ test('builder defaults to npm and keeps edits across HTML export', async t=>{
   assert.equal(await generated.innerText(),code)
   assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
 })
+
+test('site preference follows the OS until a visitor chooses a theme',async t=>{
+  const page=await open(t,'index',320)
+  const mode=page.getByRole('button',{name:'Dark mode'})
+  await page.emulateMedia({colorScheme:'dark'})
+  await page.waitForSelector('html[data-theme=dark]')
+  assert.equal(await mode.getAttribute('aria-pressed'),'true')
+  await mode.press('Enter')
+  assert.equal(await mode.getAttribute('aria-pressed'),'false')
+  await page.reload()
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'light')
+  await mode.click()
+  await page.emulateMedia({colorScheme:'light'})
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark')
+  assert.equal(await page.evaluate(()=>document.getAnimations().length),0)
+})
+
+test('back to top clears the section URL and restores keyboard focus',async t=>{
+  for(const file of ['index','docs','playground']){
+    const page=await open(t,file,360)
+    const back=page.getByRole('button',{name:'Back to top'})
+    assert.ok(await back.isHidden())
+    await page.evaluate(()=>{location.hash='main';window.scrollTo(0,document.body.scrollHeight)})
+    await back.waitFor({state:'visible'})
+    await back.press('Enter')
+    await back.waitFor({state:'hidden'})
+    assert.deepEqual(await page.evaluate(()=>[scrollY, location.hash,document.activeElement.matches('header .brand')]),[0,'',true])
+  }
+})
+
+test('dark playground keeps the selected accent when the theme changes',async t=>{
+  const page=await open(t,'playground',390)
+  await page.getByRole('button',{name:'Teal'}).click()
+  const toggle=page.getByRole('button',{name:'Dark mode'})
+  await toggle.click()
+  assert.match(await page.evaluate(()=>theme()),/--pip-bg: #292b30;/)
+  await toggle.click()
+  assert.doesNotMatch(await page.evaluate(()=>theme()),/--pip-bg/)
+  assert.match(await page.evaluate(()=>theme()),/--pip-accent: #007969;/)
+})
