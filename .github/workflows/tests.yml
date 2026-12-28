@@ -22,8 +22,12 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts
       - run: npm test
-      - run: npx playwright install --with-deps chromium firefox webkit --only-shell
-      - run: npm run test:browser
+      - name: Run browser tests in Playwright 1.66.1 (Noble)
+        run: |
+          docker run --rm --init --shm-size=1g -v "$PWD:/project" -w /project \
+            mcr.microsoft.com/playwright@sha256:6e4815b5ff11cda4a541946976a4d75be8ad3aa034198628327e1e251067d79e \
+            node --test tests/browser.mjs tests/engines.mjs
+      - run: node scripts/size.mjs
       - run: npm run release:build
       - run: python3 tests/release.py
       - run: git diff --exit-code -- src skills
