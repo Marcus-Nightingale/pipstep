@@ -5,7 +5,11 @@ export interface Step {
   text: string
 }
 export type EndReason = 'completed' | 'dismissed' | 'missing'
-export interface Options { onEnd?: (reason: EndReason) => void }
+export interface Options {
+  /** true uses --pip-overlay (default), false shows an outline, 0–1 sets darkness. */
+  overlay?: boolean | number
+  onEnd?: (reason: EndReason) => void
+}
 export interface Controller { next(): void; back(): void; close(): void }
 /** Check structure and, by default, current DOM targets. Returns [] on success. */
 export function validate(steps: unknown, options?: { checkTargets?: boolean }): string[]

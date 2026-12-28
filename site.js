@@ -81,7 +81,18 @@ const rows=steps.map((step,index)=>{
   $('#source-steps').append(button)
   return button
 })
-const sourceText=Array.from(document.querySelectorAll('.line-code'),el=>el.textContent).join('\n')
+function updateOverlay(){
+  const enabled=$('#dim').checked
+  $('.stage').classList.toggle('dimmed',enabled)
+  $('#end-code').textContent=`], { overlay: ${enabled} })`
+  sourceText=Array.from(document.querySelectorAll('.line-code'),el=>el.textContent).join('\n')
+}
+let sourceText
+updateOverlay()
+$('#dim').onchange=()=>{
+  updateOverlay()
+  if(!target)show(0)
+}
 $('#copy-source').onclick=async()=>{
   try{
     await navigator.clipboard.writeText(sourceText)
@@ -138,7 +149,7 @@ $('#run').onclick=()=>{
     rows.forEach((row,i)=>row.setAttribute('aria-pressed',steps[i].title===event.target.textContent))
   }
   document.addEventListener('focusin',highlight)
-  Pipstep.start(steps,{onEnd:()=>{
+  Pipstep.start(steps,{overlay:$('#dim').checked,onEnd:()=>{
     document.removeEventListener('focusin',highlight)
     rows.forEach(row=>row.setAttribute('aria-pressed','false'))
   }})

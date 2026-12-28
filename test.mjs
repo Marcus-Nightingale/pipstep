@@ -32,3 +32,8 @@ test('module imports safely outside the browser', () => {
   assert.match(validate(sample)[0], /DOM unavailable/)
   assert.throws(()=>start(sample), /browser/)
 })
+
+test('overlay accepts booleans and opacity values in the closed interval 0 to 1', () => {
+  for (const overlay of [false, true, 0, 0.65, 1]) assert.throws(()=>start(sample,{overlay}), /browser/)
+  for (const overlay of ['false', null, NaN, Infinity, -1, 1.01]) assert.throws(()=>start(sample,{overlay}), /overlay must/)
+})

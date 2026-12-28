@@ -44,7 +44,7 @@ document.getElementById('pipstep-launch').onclick = function () {
   document.getElementById('pipstep-message').textContent = issues.join(' ')
   if (issues.length) return
   this.focus()
-  Pipstep.start(steps)
+  Pipstep.start(steps, { overlay: ${overlayValue()} })
 }
 </script>`
 }
@@ -81,9 +81,12 @@ $('#test-tour').onclick=()=>{
   }))
   $('#notice').textContent='Preview highlights the ID fields here. Your page will highlight the matching elements.'
   $('#test-tour').focus({preventScroll:true})
-  Pipstep.start(tour)
+  Pipstep.start(tour, {overlay:overlayValue()})
 }
 resetExample()
 
 $('#radius').addEventListener('change',refresh)
 $('#colors').addEventListener('click',refresh)
+
+$('#dim').addEventListener('change',refresh)
+$('#strength').addEventListener('input',refresh)

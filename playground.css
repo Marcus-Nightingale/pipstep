@@ -39,3 +39,19 @@ select{border:1px solid #d7d4cd;background:white;padding:7px;border-radius:8px;m
 #keys{margin-top:8px}
 .intro{margin-top:52px}
 #tour-builder{border-bottom:0}
+
+.stage{overflow:hidden}
+.stage .bar{z-index:2;pointer-events:none}
+.stage .bar button{pointer-events:auto}
+body:not(:has(.pip-layer)) .stage.dimmed .tools [aria-pressed=true]{position:relative;z-index:1;box-shadow:0 0 0 3px white,0 0 0 200vmax var(--pip-overlay)}
+.stage .pip-card{z-index:2}
+.stage .tools button:focus-visible{position:relative;z-index:2;background:white;outline-offset:0}
+.stage .tools button[aria-pressed=true]:focus-visible{background:var(--pip-accent)}
+.stage .bar{background:var(--paper);inset:0 0 auto;padding:0 18px}
+.strength{display:flex;align-items:center;gap:6px;min-height:44px}
+.strength input{width:clamp(80px,9vw,128px);accent-color:var(--accent);cursor:pointer}
+.strength output{min-width:4ch;font-variant-numeric:tabular-nums}
+.controls{padding-inline:16px;gap:12px}
+@media(max-width:980px){.controls{display:grid;grid-template-columns:1fr auto}.controls #copy,#corners{justify-self:end}}
+@media(max-width:590px){.controls{display:flex}#backdrop{order:3;width:100%;justify-content:space-between}#colors{justify-content:space-between}.strength input{width:clamp(72px,30vw,150px)}}
+@media(forced-colors:active){.tools [aria-pressed=true]{outline:2px solid Highlight}}

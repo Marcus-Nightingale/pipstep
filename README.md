@@ -32,6 +32,16 @@ Each target is a CSS selector or a rendered element. Titles and descriptions are
 
 The native modal dialog blocks interaction with the underlying page. Use Left and Right to navigate, Tab to move between buttons and Escape or an outside click to dismiss. The spotlight follows scrolling and resizing. For best results use small, stationary targets and short descriptions. When space runs out the card can cover the target.
 
+## Dim the page
+
+The tour darkens the page around the current target by default. Try **Dim page** in the [playground](https://mnightingale.dev/pipstep/playground.html).
+
+```js
+Pipstep.start(steps, { overlay: 0.65 })
+```
+
+Use `true` for the theme color (42% by default), a number from 0 to 1 for darkness, or `false` or 0 for an outline alone. Background controls stay inert in each mode.
+
 ## Theme
 
 Set variables on the root since the dialog attaches directly to the body. The overlay inherits your font. Change just the properties you need.

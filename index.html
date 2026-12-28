@@ -27,7 +27,7 @@
 </div>
 <div class="workbench">
 <div class="preview-pane">
-<div class="demo-label"><button class="btn" id="run">Take the tour</button><button id="restart">Replay preview</button></div>
+<div class="demo-label"><button class="btn" id="run">Take the tour</button><label class="dim-control"><input id="dim" type="checkbox" checked> Dim page</label><button id="restart">Replay</button></div>
 <div class="stage" aria-label="Interactive reading list demo" role="region">
 <div class="library">
 <div class="top"><h2>Reading list</h2><select id="shelf" aria-label="Shelf"><option>To read</option><option>Finished</option></select></div>
@@ -41,7 +41,7 @@
 <div class="listing" aria-label="Select a step in the example code">
 <div class="line-code"><b>Pipstep</b>.start([</div>
 <div id="source-steps"></div>
-<div class="line-code">])</div>
+<div class="line-code" id="end-code">], { overlay: true })</div>
 </div>
 </div></div>
 </section>

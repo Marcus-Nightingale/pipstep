@@ -72,7 +72,10 @@ function card(steps, go, close) {
 }
 
 let active
-export function start(steps, {onEnd} = {}) {
+export function start(steps, {onEnd, overlay = true} = {}) {
+  if (typeof overlay !== 'boolean' && !(Number.isFinite(overlay) && overlay >= 0 && overlay <= 1)) {
+    throw new TypeError('overlay must be true, false or a number from 0 to 1.')
+  }
   const issues = validate(steps, {checkTargets:false})
   if (issues.length) throw new TypeError(issues.join('\n'))
   if (typeof document === 'undefined') throw new Error('Call start() in the browser after mounting.')
@@ -81,6 +84,12 @@ export function start(steps, {onEnd} = {}) {
   layer.className = 'pip-layer'
   const spot = document.createElement('div')
   spot.className = 'pip-spot'
+  if (!overlay) {
+    spot.style.boxShadow = 'none'
+    spot.style.outline = '2px solid var(--pip-accent, #191a1c)'
+  } else if (typeof overlay === 'number') {
+    spot.style.setProperty('--pip-overlay', `rgb(15 18 25 / ${overlay})`)
+  }
   const view = card(steps, go, close)
   const {box} = view
   let title = view.title

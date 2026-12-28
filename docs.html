@@ -124,6 +124,12 @@ export function showTour(steps) {
 </section>
 <section id="theme">
 <h2>Styling</h2>
+<h3>Dim the page</h3>
+<p>The overlay darkens the page around the current target. Use <strong>Dim page</strong> in the <a href="playground.html">playground</a> to try it and adjust the darkness.</p>
+<figure><figcaption>Tour options</figcaption><pre><code>// Use true for the theme, false for an outline, or a number for darkness.
+Pipstep.start(steps, { overlay: 0.65 })</code></pre></figure>
+<p>Numbers from 0 to 1 set the opacity of the dark backdrop. Zero and false keep an outline around the target. The tour stays modal in every mode. Use the CSS variable below for a custom backdrop color.</p>
+<h3>Theme variables</h3>
 <p>The card inherits your font. The dialog attaches to the document body, so place these variables on <code>:root</code>. Keep only the values you want to change.</p>
 <figure><figcaption>theme.css</figcaption><pre><code>:root {
   --pip-accent: #245ee8;
@@ -153,6 +159,7 @@ export function showTour(steps) {
 <p>The classic script exposes <code>Pipstep</code>. Module users can import <code>start</code> and <code>validate</code> directly.</p>
 <dl><dt><code>validate(steps, options?)</code></dt><dd>Returns an array of error messages. An empty array means all checks passed. Use <code>{ checkTargets: false }</code> for structure-only checks in Node.</dd>
 <dt><code>start(steps, options?)</code></dt><dd>Starts a tour and returns a controller. Invalid structure throws a <code>TypeError</code>. Starting a second tour dismisses the first.</dd>
+<dt><code>options.overlay</code></dt><dd>Use true for the theme backdrop, false for an outline, or a number between 0 and 1 for darkness.</dd>
 <dt><code>controller.next()</code> and <code>controller.back()</code></dt><dd>Move between steps. Back on the first step has no effect.</dd>
 <dt><code>controller.close()</code></dt><dd>Dismiss the tour, remove the dialog and restore focus.</dd>
 <dt><code>options.onEnd(reason)</code></dt><dd>Receives <code>completed</code> after the final step, <code>dismissed</code> on early exit or <code>missing</code> when a target cannot be displayed.</dd></dl>
