@@ -103,3 +103,14 @@ test('docs recognize an intact download and reject a modified file',async t=>{
     await page.locator('#verify-result').filter({hasText:changed?'No match':'SHA-256 matches llms.txt'}).waitFor()
   }
 })
+
+test('docs provide the registry command for each package manager', async t=>{
+  const page=await open(t,'docs')
+  for(const [manager,command] of Object.entries({
+    npm:'npm install pipstep', Bun:'bun add pipstep',
+    pnpm:'pnpm add pipstep', Yarn:'yarn add pipstep'
+  })){
+    await page.selectOption('#manager',manager)
+    assert.equal(await page.locator('#install-command').textContent(),command)
+  }
+})

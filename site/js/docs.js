@@ -78,8 +78,7 @@ const command=find('#install-command')
 const packageSpec=command.textContent.slice('npm install '.length)
 find('#manager').onchange=event=>{
   const tool=event.target.value.toLowerCase()
-  const spec=tool==='yarn' && packageSpec.startsWith('https:') ? 'pipstep@'+packageSpec : packageSpec
-  command.textContent=(tool==='npm'?'npm install ':tool+' add ')+spec
+  command.textContent=(tool==='npm'?'npm install ':tool+' add ')+packageSpec
 }
 
 const digests=JSON.parse(find('#digests').textContent)

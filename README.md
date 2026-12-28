@@ -10,13 +10,13 @@ Try the reading list tour in the demo, or select a step in the code to see what 
 
 ## Package managers
 
-For a bundler with CSS support, choose one command.
+Install [Pipstep from npm](https://www.npmjs.com/package/pipstep) with your preferred package manager. The imports below use a bundler with CSS support.
 
 ```sh
-npm install https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-0.1.1.tgz
-bun add https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-0.1.1.tgz
-pnpm add https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-0.1.1.tgz
-yarn add pipstep@https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.1.1/pipstep-0.1.1.tgz
+npm install pipstep
+bun add pipstep
+pnpm add pipstep
+yarn add pipstep
 ```
 
 ```js
@@ -147,7 +147,10 @@ once, then `npm run test:browser` for browser checks.
 1. Bump the package version and update versioned release links in the README, site and llms.txt.
 2. Run `npm run release:build` to refresh the bundled skill, generate assets in `dist/` and update the docs checker.
 3. Run `python3 tests/release.py` and both test suites. Commit the source and generated docs together.
-4. Create a GitHub Release tagged `v<version>` at that commit. Attach the three ZIPs, package tarball, runtime files, llms.txt and SHA256SUMS from `dist/`. Keep published versions immutable.
+4. Draft a GitHub Release tagged `v<version>` at that commit. Attach the three ZIPs, package tarball, runtime files, llms.txt and SHA256SUMS from `dist/` before publishing.
+5. Publishing a stable release runs [Publish to npm](https://github.com/Marcus-Nightingale/pipstep/actions/workflows/publish.yml). The workflow checks the tag, verifies the release files and runs the tests. Only then does it publish the verified tarball to npm using OIDC. Prereleases skip publishing. A manual run verifies an existing release without publishing it.
+
+Keep published versions immutable. To check an existing release, run the workflow manually with its tag. Rebuilding from a newer commit can change the package contents and hashes.
 
 ## License
 
