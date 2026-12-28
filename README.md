@@ -1,0 +1,103 @@
+# Pipstep
+
+[Download the starter](https://github.com/Marcus-Nightingale/pipstep/raw/refs/heads/main/pipstep-starter.zip) · [Agent skill](./skills/pipstep-onboarding/SKILL.md) · [API guide](#add-a-tour)
+
+Pipstep adds keyboard-friendly product tours and single-step hints to a website with two files and no runtime dependencies.
+
+Clone or download this repository and open **docs.html** for interactive documentation. Open **index.html** for the reading list demo and two-step setup guide. For a working example, unzip [the starter](./pipstep-starter.zip) and open **start.html**. Use **playground.html** to customize the theme and build a tour visually. Everything runs locally.
+
+## Add a tour
+
+Copy pipstep.css and pipstep.js into your project. Load the stylesheet in the head and the script after your controls.
+
+```html
+<link rel="stylesheet" href="pipstep.css">
+<button id="help">Show me around</button>
+<button id="create">New project</button>
+<button id="files">Files</button>
+<script src="pipstep.js"></script>
+<script>
+  document.querySelector('#help').onclick = () => {
+    Pipstep.start([
+      { target: '#create', title: 'Create a project', text: 'Start here.' },
+      { target: '#files', title: 'Browse files', text: 'Find your work here.' }
+    ], { onEnd: reason => console.log(reason) })
+  }
+</script>
+```
+
+Each target is a CSS selector or a rendered element. Titles and descriptions are plain text. Start after the targets have mounted. A new tour closes the previous one. The returned controller has next(), back() and close(). The optional onEnd callback receives completed, dismissed or missing (an unavailable target ends the tour).
+
+The native modal dialog blocks interaction with the underlying page. Use Left and Right to navigate, Tab to move between buttons and Escape or an outside click to dismiss. The spotlight follows scrolling and resizing. For best results use small, stationary targets and short descriptions. When space runs out the card can cover the target.
+
+## Theme
+
+Set variables on the root since the dialog attaches directly to the body. The overlay inherits your font. Change just the properties you need.
+
+```css
+:root {
+  --pip-accent: #245ee8;
+  --pip-on-accent: white;
+  --pip-radius: 12px;
+  --pip-width: 310px;
+  --pip-bg: white;
+  --pip-ink: #191a1c;
+  --pip-muted: #60636b;
+  --pip-overlay: rgb(15 18 25 / .42);
+  --pip-highlight: 10px;
+  --pip-shadow: 0 8px 30px #0002;
+}
+```
+
+Use --pip-font for a different typeface. For more control style .pip-card, .pip-title, .pip-text, .pip-progress, .pip-back, .pip-next and .pip-close in your own CSS. Check text contrast when choosing colors.
+
+## Accessibility checks
+
+Start the tour from a focusable button. Each step focuses a heading with the step number and title. Its accessible description contains the tip. Tab moves from the heading to Next or Done, Shift+Tab to Close. The dialog keeps background controls inert. A single step uses the same API and omits the counter.
+
+Name the highlighted feature in the tip. Someone using a screen reader may have no access to the underlying control while the dialog is open. Avoid asking people to interact with the highlighted control until they dismiss the tour.
+
+Before shipping your theme, try keyboard-only navigation, long text at 200% zoom, forced colors and reduced motion. Check announcements and focus return with VoiceOver or NVDA. Keep the exit button visible and provide a way to reopen the tour.
+
+## Use with a coding agent
+
+Download [the portable skill](./pipstep-onboarding.zip) and unzip it. Keep SKILL.md, assets/ and scripts/ together. Choose the path supported by your agent.
+
+- **Native skill support** — install the folder in the agent’s supported skill location and ask it to use Pipstep onboarding.
+- **Project access** — put the extracted folder in the workspace and paste [the agent prompt](./prompt.txt). No skill loader is needed.
+- **Chat or read-only access** — share the prompt, relevant UI code and Pipstep files. Request a patch. A screenshot is enough for draft copy and suggested targets. Real selector checks require the mounted app.
+
+The optional Node checker validates JSON structure. The browser library handles live target checks. No model-specific command, SDK or server is required.
+
+## Coding agents and generated tours
+
+[Compact integration guide](./llms.txt) · [JSON Schema](./tour.schema.json) · [Example tour](./example.json) · [Types](./pipstep.d.ts)
+
+Use **Copy AI prompt** in the playground after picking a theme. Give your coding assistant the source folder and the prompt. No model, network request or API key is needed at runtime.
+
+For a project with a CSS-aware bundler, install from the extracted directory with `npm install ./path/to/pipstep` (replace the path). This is a local package. The module can be imported during server rendering. Invoke start only after the browser mounts the controls.
+
+```js
+import { start, validate } from 'pipstep'
+import 'pipstep/pipstep.css'
+
+export function showHelp(steps) {
+  const issues = validate(steps)
+  if (issues.length) throw new Error(issues.join('\n'))
+  return start(steps)
+}
+```
+
+The JSON format is an array. Each object must contain exactly three nonblank strings named target, title and text. Use the schema for structured output. In JavaScript a target may also be an Element. For untrusted input, restrict targets to an approved list and review the copy. Validation checks structure and DOM matches, not the meaning or trustworthiness of a tip.
+
+Call `Pipstep.validate(steps)` in the browser for a list of errors. It checks each selector for syntax and a single rendered match without opening a tour. It does not detect occlusion. Before mounting or in Node, use `validate(steps, {checkTargets:false})` for structure only. The start function throws TypeError for invalid structure. It resolves selectors at each step and uses the first match, so run the stricter validator first.
+
+## Development
+
+Use Node 22.12 or later. Edit pipstep.mjs and run `node build.mjs` to regenerate the classic script. Run `node --test test.mjs` to check the distribution. No dependencies are needed. The classic script includes an internal card helper for the playground.
+
+Run `python3 package-downloads.py` to refresh the browser script, bundled skill assets and all three ZIP downloads. Edit the starter in `examples/start.html` and the [portable skill](./skills/pipstep-onboarding/SKILL.md) in `skills/pipstep-onboarding/`.
+
+## License
+
+Pipstep by Marcus Nightingale is distributed under the [MIT license](./LICENSE). The [Phosphor icons](https://github.com/phosphor-icons/core) are covered by their own [MIT notice](./THIRD_PARTY_NOTICES).

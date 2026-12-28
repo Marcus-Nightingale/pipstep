@@ -1,0 +1,38 @@
+# Pipstep
+
+> Dependency-free JavaScript product tours and single-step hints for modern browsers. Use for a dismissible, read-only walkthrough of mounted controls. Choose a different approach for tasks requiring clicks inside the highlighted area, cross-page flows or waiting for async targets.
+
+## Integration
+
+Copy pipstep.js and pipstep.css from this distribution. Load the stylesheet and the classic script once. No registry install is required. In a bundler with the local package installed, use import { start, validate } from 'pipstep' and import 'pipstep/pipstep.css' instead of the global. Only call start in the browser.
+
+Inspect the page. Prefer a stable ID or data attribute that matches one control. For example, given buttons with IDs help and create:
+
+```js
+const steps = [
+  { target: '#create', title: 'New project', text: 'This button opens a blank project.' }
+]
+document.querySelector('#help').addEventListener('click', () => {
+  const issues = Pipstep.validate(steps)
+  if (issues.length) return console.warn(issues)
+  Pipstep.start(steps)
+})
+```
+
+- Use one step for a hint, multiple for a tour. Use target, title and text only. All three are required. Text is plain. JavaScript also accepts an Element as target.
+- validate(steps) returns string[]. Pass {checkTargets:false} as the second argument for structure-only checks in Node. Validate model-generated selectors against the app's intended controls before use.
+- start(steps, {onEnd}) returns {next, back, close}. onEnd receives 'completed', 'dismissed' or 'missing'. Invalid structure throws TypeError. Starting another tour dismisses the previous one. Close on component unmount.
+- The native modal blocks background interaction. Explain controls by name. Keep the launch button mounted for focus return. Check Tab, Shift+Tab, arrow keys, Escape and Done.
+- Set --pip-accent, --pip-on-accent and --pip-radius on :root. Keep visible focus and readable contrast.
+
+## Files
+
+- [Plain-text agent prompt](./prompt.txt)
+
+- [Interactive documentation](./docs.html)
+- [Markdown reference](./README.md)
+- [Step array JSON Schema](./tour.schema.json)
+- [Example targeting the theme playground](./example.json)
+- [TypeScript API](./pipstep.d.ts)
+- [Theme playground](./playground.html)
+- [Pipstep onboarding skill](./pipstep-onboarding.zip)

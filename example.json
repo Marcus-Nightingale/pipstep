@@ -1,0 +1,4 @@
+[
+  { "target": "#colors", "title": "Accent color", "text": "The selected color appears on the main button." },
+  { "target": "#copy", "title": "Copy CSS", "text": "After the tour, copy your theme into your stylesheet." }
+]

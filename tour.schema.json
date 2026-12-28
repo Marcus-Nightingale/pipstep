@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pipstep tour",
+  "description": "Ordered steps for start(). Use one step for a hint.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["target", "title", "text"],
+    "properties": {
+      "target": { "type": "string", "pattern": "\\S", "description": "CSS selector for one rendered control in the current document." },
+      "title": { "type": "string", "pattern": "\\S", "description": "Short heading naming the control." },
+      "text": { "type": "string", "pattern": "\\S", "description": "Plain text explaining the feature. Underlying controls are inert during a tour." }
+    }
+  }
+}

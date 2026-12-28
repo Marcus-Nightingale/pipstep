@@ -1,0 +1,184 @@
+const $ = selector => document.querySelector(selector)
+const books = [
+  ['The Left Hand of Darkness','Ursula K. Le Guin','#275165'],
+  ['The Summer Book','Tove Jansson','#df662e'],
+  ['A Room of One’s Own','Virginia Woolf','#82977a'],
+  ['The Time Machine','H. G. Wells','#cb9937',true]
+].map(([title,author,color,finished=false])=>({title,author,color,finished}))
+
+function render() {
+  const list = $('#list')
+  list.replaceChildren()
+  for (const book of books.filter(book=>book.finished===Boolean($('#shelf').selectedIndex))) {
+    const row=document.createElement('li')
+    const cover=document.createElement('div')
+    cover.className='cover'
+    cover.style.setProperty('--c',book.color)
+    const name=document.createElement('span')
+    name.textContent=book.title
+    const author=document.createElement('small')
+    author.textContent=book.author
+    name.append(author)
+    const move=document.createElement('button')
+    move.title=(book.finished?'Read again':'Mark finished')+' · '+book.title
+    move.setAttribute('aria-label',move.title)
+    move.className=book.finished?'finished':'unread'
+    move.onclick=()=>{
+      book.finished=!book.finished
+      render()
+      $('#shelf').focus({preventScroll:true})
+    }
+    row.append(cover,name,move)
+    list.append(row)
+  }
+  if (!list.children.length) list.textContent='No books on this shelf yet.'
+  list.scrollTop=0
+}
+$('#entry').onsubmit=e=>{
+  e.preventDefault()
+  const title=$('#book').value.trim()
+  if (!title) return $('#book').focus()
+  books.unshift({title,author:'',color:'#924a33',finished:false})
+  $('#entry').reset()
+  $('#shelf').selectedIndex=0
+  render()
+  $('#book').focus()
+}
+$('#shelf').onchange=render
+render()
+
+const steps=[
+  {target:'#book',title:'Start your reading list',text:'Type the title of a book you want to read.'},
+  {target:'#save',title:'Save a book for later',text:'Add book puts it first on your To read shelf.'},
+  {target:'#shelf',title:'Find finished books',text:'Switch shelves to revisit books you’ve read.'}
+]
+const rows=steps.map((step,index)=>{
+  const button=document.createElement('button')
+  button.type='button'
+  button.setAttribute('aria-label', 'Preview step '+(index+1)+': '+step.title)
+  button.onclick=()=>{
+    show(index)
+    if(matchMedia('(max-width:980px)').matches){
+      preview.box.querySelector('.pip-next').focus({preventScroll:true})
+      $('.stage').scrollIntoView({block:'center'})
+    }
+  }
+  const line = (key,value)=>{
+    const el = document.createElement('span')
+    el.className='line-code'
+    if(!key) el.textContent=value
+    else {
+      const literal=document.createElement('span')
+      literal.className='literal'
+      literal.textContent=JSON.stringify(value)
+      el.append('    '+key+': ',literal,key==='text'?'':',')
+    }
+    button.append(el)
+  }
+  line(null,'  {')
+  for(const [key,value] of Object.entries(step)) line(key,value)
+  line(null,index===steps.length-1?'  }':'  },')
+  $('#source-steps').append(button)
+  return button
+})
+const sourceText=Array.from(document.querySelectorAll('.line-code'),el=>el.textContent).join('\n')
+$('#copy-source').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(sourceText)
+    $('#copy-source').textContent='Copied!'
+    setTimeout(()=>$('#copy-source').textContent='Copy code',1500)
+  }catch{prompt('Copy the reading list example',sourceText)}
+}
+const preview=Pipstep.card(steps,show,hide)
+$('#tip').append(preview.box)
+preview.box.setAttribute('role','region')
+preview.box.setAttribute('aria-label','Tour preview')
+preview.box.setAttribute('aria-live','polite')
+preview.box.setAttribute('aria-atomic','true')
+preview.box.querySelector('.pip-close').setAttribute('aria-label','Close preview')
+let target
+function place(){
+  if(!target)return
+  const base=$('#tip').getBoundingClientRect(), rect=target.getBoundingClientRect()
+  const center=rect.left+rect.width/2-base.left
+  const left=Math.max(12,Math.min(center-preview.box.offsetWidth/2,base.width-preview.box.offsetWidth-12))
+  preview.box.style.left=left+'px'
+  preview.box.style.top=(rect.bottom-base.top+18)+'px'
+  preview.box.style.setProperty('--pip-pointer',center-left+'px')
+}
+function hide(){
+  target?.removeAttribute('data-highlight')
+  rows.forEach(row=>row.setAttribute("aria-pressed","false"))
+  target=null
+  preview.box.hidden=true
+  if(preview.box.contains(document.activeElement)) $('#restart').focus({preventScroll:true})
+}
+function show(index){
+  if(!steps[index])return hide()
+  target?.removeAttribute('data-highlight')
+  rows.forEach((row,i)=>row.setAttribute("aria-pressed",i===index))
+  target=$(steps[index].target)
+  target.setAttribute('data-highlight','')
+  preview.box.hidden=false
+  const moveFocus=index===0 && document.activeElement.matches('.pip-back')
+  preview.update(index)
+  place()
+  if(moveFocus)preview.box.querySelector('.pip-next').focus()
+}
+new ResizeObserver(place).observe($('.stage'))
+preview.box.onkeydown=e=>{if(e.key==='Escape')hide()}
+$('#restart').onclick=()=>show(0)
+$('.library').addEventListener('focusin', hide)
+show(0)
+$('#run').onclick=()=>{
+  hide()
+  $('#run').focus({preventScroll:true})
+  function highlight(event){
+    if(!event.target.matches('.pip-layer .pip-title'))return
+    rows.forEach((row,i)=>row.setAttribute('aria-pressed',steps[i].title===event.target.textContent))
+  }
+  document.addEventListener('focusin',highlight)
+  Pipstep.start(steps,{onEnd:()=>{
+    document.removeEventListener('focusin',highlight)
+    rows.forEach(row=>row.setAttribute('aria-pressed','false'))
+  }})
+}
+$('#copy').onclick=async()=>{
+  const promptText=$('#prompt').textContent
+  try{
+    await navigator.clipboard.writeText(promptText)
+    $('#copy').textContent='Copied!'
+    setTimeout(()=>$('#copy').textContent='Copy prompt',1600)
+  }catch{prompt('Copy this prompt',promptText)}
+}
+function method(useAgent){
+  $('#manual').hidden=useAgent
+  $('#assisted').hidden=!useAgent
+  $('#by-hand').setAttribute('aria-pressed',!useAgent)
+  $('#with-agent').setAttribute('aria-pressed',useAgent)
+  $('#setup-description').innerHTML=useAgent
+    ? 'The skill includes Pipstep and instructions for building a tour from your app’s existing controls.'
+    : 'The starter includes a working example. Open <code>start.html</code> in a browser to try it.'
+  $('#download').href=useAgent?'pipstep-onboarding.zip':'pipstep-starter.zip'
+  $('#download').textContent=useAgent?'Download skill':'Download starter'
+}
+$('#by-hand').onclick=()=>method(false)
+$('#with-agent').onclick=()=>method(true)
+
+
+for (const button of document.querySelectorAll('.copy-example')){
+  button.onclick=async()=>{
+    const pre=button.previousElementSibling
+    try{
+      await navigator.clipboard.writeText(pre.textContent)
+      button.textContent='Copied!'
+      setTimeout(()=>button.textContent='Copy code',1500)
+    }catch{
+      const range=document.createRange()
+      range.selectNodeContents(pre)
+      window.getSelection().removeAllRanges()
+      window.getSelection().addRange(range)
+      button.textContent='Selected · Ctrl/Cmd+C'
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "pipstep",
+  "version": "0.1.0",
+  "private": true,
+  "repository": {"type": "git", "url": "git+https://github.com/Marcus-Nightingale/pipstep.git"},
+  "description": "Dependency-free JavaScript product tours, onboarding walkthroughs and single-step hints for modern browsers.",
+  "keywords": ["product-tour", "onboarding", "walkthrough", "spotlight", "vanilla-js", "guided-tour"],
+  "license": "MIT",
+  "type": "module",
+  "types": "./pipstep.d.ts",
+  "exports": {
+    ".": { "types": "./pipstep.d.ts", "import": "./pipstep.mjs" },
+    "./pipstep.css": "./pipstep.css",
+    "./tour.schema.json": "./tour.schema.json"
+  },
+  "scripts": { "build": "node build.mjs", "test": "node --test test.mjs" },
+  "files": ["THIRD_PARTY_NOTICES", "pipstep.mjs", "pipstep.js", "pipstep.css", "pipstep.d.ts", "llms.txt", "tour.schema.json", "example.json"]
+}
