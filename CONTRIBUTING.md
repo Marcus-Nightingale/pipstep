@@ -1,5 +1,7 @@
 # Developing Pipstep
 
+For a suspected vulnerability, follow the [security policy](./SECURITY.md) and report it privately.
+
 Use Node 24, npm 11 and Python 3. Install the test tools with `npm ci`.
 The library has no runtime dependencies.
 
