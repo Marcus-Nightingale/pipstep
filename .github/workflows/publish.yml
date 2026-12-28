@@ -48,7 +48,7 @@ jobs:
           gh release download "$TAG" --dir dist
           file="pipstep-${TAG#v}.tgz"
           tar -xOf "dist/$file" package/package.json | cmp - package.json
-          for path in src/pipstep.{js,mjs,css,d.ts} src/tour.schema.json; do
+          for path in src/pipstep.{js,mjs,css,d.ts} src/style.d.ts src/tour.schema.json; do
             tar -xOf "dist/$file" "package/$path" | cmp - "$path"
           done
           echo "digest=$(sha256sum "dist/$file" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"

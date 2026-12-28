@@ -27,7 +27,7 @@ function refresh(){
     return {target:'#'+CSS.escape(id),title:value('title'),text:value('text')}
   })
   $('#notice').textContent=error
-  $('#copy-code').disabled=$('#test-tour').disabled=Boolean(error)
+  $('#share-tour').disabled=$('#copy-code').disabled=$('#test-tour').disabled=Boolean(error)
   $('#generated').textContent=error?'Finish your tips to generate the code.':snippet(tour)
 }
 function snippet(tour){
@@ -118,3 +118,58 @@ $('#dim').addEventListener('change',refresh)
 $('#strength').addEventListener('input',refresh)
 
 if(new URLSearchParams(location.search).get('format')==='ts') $('#ts-format').click()
+
+// Keep the configuration in the URL fragment, out of the HTTP request.
+const share=$('#share-tour')
+const swatches=[...document.querySelectorAll('#colors .swatch')]
+share.onclick=async()=>{
+  const config={
+    steps:[...builder.children].map(field=>Object.fromEntries(stepFields(field))),
+    format:document.querySelector('#tour-builder [aria-pressed=true]').id,
+    color:swatches.findIndex(b=>b.getAttribute('aria-pressed')==='true'),
+    radius:$('#radius').value, dim:$('#dim').checked, strength:Number($('#strength').value),
+    theme:document.documentElement.dataset.theme
+  }
+  const url=new URL(location.protocol==='file:'?'https://mnightingale.dev/pipstep/playground':location.pathname,location.href)
+  url.hash='tour='+encodeURIComponent(JSON.stringify(config))
+  if(config.steps.length>30 || url.href.length>12000){
+    $('#notice').textContent='This tour is too long for a link. Copy the code instead.'
+    return
+  }
+  try{
+    await navigator.clipboard.writeText(url.href)
+    $('#notice').textContent='Link copied. Anyone with it can read your tips.'
+  }catch{ prompt('Copy your playground link',url.href) }
+}
+function stepFields(field){
+  return ['id','title','text'].map(key=>[key,field.elements.namedItem(key).value])
+}
+function loadShared(){
+  if(!location.hash.startsWith('#tour=')) return
+  try{
+    if(location.hash.length>12000) throw Error()
+    const c=JSON.parse(decodeURIComponent(location.hash.slice(6)))
+    const format=[...formats].find(b=>b.id===c.format)
+    if(!format || !Array.isArray(c.steps) || !c.steps.length || c.steps.length>30 ||
+       !c.steps.every(s=>s && ['id','title','text'].every(k=>typeof s[k]==='string' && s[k].trim())) ||
+       !Number.isInteger(c.color) || !swatches[c.color] ||
+       ![...$('#radius').options].some(option=>option.value===c.radius) ||
+       typeof c.dim!=='boolean' || !Number.isInteger(c.strength) || c.strength<5 || c.strength>95 ||
+       !['light','dark'].includes(c.theme)) throw Error()
+    builder.replaceChildren()
+    c.steps.forEach(addStep)
+    swatches[c.color].click()
+    $('#radius').value=c.radius
+    $('#radius').dispatchEvent(new Event('change'))
+    $('#dim').checked=c.dim
+    $('#strength').value=c.strength
+    syncOverlay()
+    format.click()
+    window.dispatchEvent(new CustomEvent('pipstep-preview-theme',{detail:c.theme}))
+  }catch{
+    $('#notice').textContent='This link is incomplete. Ask for a new playground link.'
+  }
+  $('#tour-builder').scrollIntoView()
+}
+addEventListener('DOMContentLoaded',loadShared)
+addEventListener('hashchange',loadShared)

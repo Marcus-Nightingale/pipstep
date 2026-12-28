@@ -202,10 +202,11 @@ test('TypeScript docs and playground exports compile in strict mode', async t=>{
   const dir=mkdtempSync('tests/ts-')
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
   writeFileSync(dir+'/generated.ts',await page.locator('#generated').textContent())
-  writeFileSync(dir+'/global.d.ts',"declare module 'pipstep/pipstep.css'")
+  const guide=readFileSync('llms.txt','utf8').split('```ts\n')[1].split('```')[0]
+  writeFileSync(dir+'/guide.ts',guide)
   execFileSync(process.execPath,['node_modules/typescript/bin/tsc','--strict','--noEmit',
     '--module','esnext','--moduleResolution','bundler','--target','es2022',
-    'examples/tour.ts',dir+'/generated.ts',dir+'/global.d.ts'],{stdio:'inherit'})
+    'examples/tour.ts',dir+'/generated.ts',dir+'/guide.ts'],{stdio:'inherit'})
 })
 
 test('copy guidance follows the selected format and HTML follows the theme',async t=>{
@@ -232,4 +233,98 @@ test('axe checks each page and the open tour',async t=>{
     if(name==='index'){await page.click('#run');await scan()}
   }
   assert.deepEqual(failures,[])
+})
+
+test('progress resumes, skips completed tours and supports explicit replay',async t=>{
+  const page=await open(t)
+  const events=await page.evaluate(()=>{
+    const out=[]
+    const steps=['#run','#book'].map(target=>({target,title:target,text:'Tip'}))
+    const run=()=>Pipstep.start(steps,{progressKey:'books',onStart:i=>out.push('start '+i),
+      onStep:(i,step)=>out.push(step.target),onEnd:r=>out.push(r)})
+    const tour=run()
+    tour.next()
+    tour.close()
+    run().next()
+    run().close()
+    Pipstep.resetProgress('books')
+    run().close()
+    return out
+  })
+  assert.deepEqual(events,['start 0','#run','#book','dismissed','start 1','#book','completed','skipped','start 0','#run','dismissed'])
+})
+
+test('late targets can arrive, time out or be cancelled',async t=>{
+  const page=await open(t)
+  await page.evaluate(()=>{
+    window.reasons=[]
+    window.wait=ms=>Pipstep.start([{target:'#late',title:'Late',text:'Test'}],{waitFor:ms,onEnd:r=>reasons.push(r)})
+    wait(2000)
+  })
+  await page.keyboard.press('Escape')
+  await page.evaluate(()=>wait(30))
+  await page.waitForFunction(()=>reasons.includes('missing'))
+  await page.evaluate(()=>{
+    wait(2000)
+    const el=document.createElement('button')
+    el.id='late'
+    el.textContent='Late'
+    document.body.append(el)
+  })
+  await page.click('.pip-layer .pip-next')
+  assert.deepEqual(await page.evaluate(()=>reasons),['dismissed','missing','completed'])
+})
+
+test('position preferences and automatic horizontal fallback',async t=>{
+  const page=await open(t)
+  await page.evaluate(()=>{
+    const el=document.createElement('button')
+    el.style.cssText='position:fixed;left:510px;top:360px;width:60px;height:40px'
+    document.body.append(el)
+    window.anchor=el
+    window.showSide=placement=>{
+      Pipstep.start([{target:el,title:'A',text:'B'}],{placement})
+      return document.querySelector('.pip-layer .pip-card').dataset.side
+    }
+  })
+  for(const side of ['above','below','left','right'])assert.equal(await page.evaluate(s=>showSide(s),side),side)
+  await page.setViewportSize({width:1100,height:250})
+  assert.equal(await page.evaluate(()=>{
+    window.anchor.style.top='100px'
+    return showSide('auto')
+  }),'right')
+})
+
+test('playground round trips a shared link and treats tips as text',async t=>{
+  const page=await open(t,'playground',360)
+  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>window.copied=s}}))
+  await page.click('#ts-format')
+  await page.click('.theme-switch')
+  await page.click('.swatch[aria-label=Rose]')
+  await page.locator('#builder textarea').first().fill('Crème & <test> #1')
+  await page.selectOption('#radius','24px')
+  await page.click('#share-tour')
+  const [url,code,css]=await page.evaluate(()=>[copied,$('#generated').textContent,theme()])
+  await page.goto(new URL('playground.html',page.url()).href+'?shared=1'+new URL(url).hash)
+  assert.equal(await page.locator('#generated').textContent(),code)
+  assert.equal(await page.evaluate(()=>theme()),css)
+  assert.equal(await page.locator('#ts-format').getAttribute('aria-pressed'),'true')
+  await page.evaluate(()=>location.hash='tour=bad')
+  await page.getByText(/link is incomplete/).waitFor()
+})
+
+test('gallery and interactive API examples launch real tours',async t=>{
+  const page=await open(t,'index',320)
+  for(const [i,count] of [3,2,1].entries()){
+    await page.locator('#examples .method button').nth(i).click()
+    await page.click('#try-example')
+    for(let step=0;step<count;step++) await page.click('.pip-layer .pip-next')
+    assert.equal(await page.locator('.pip-layer').count(),0)
+  }
+  const docs=await open(t,'docs',360)
+  await docs.selectOption('#language','es')
+  await docs.click('#api-run')
+  await docs.getByRole('button',{name:'Siguiente'}).click()
+  await docs.getByRole('button',{name:'Listo'}).click()
+  assert.match(await docs.locator('#api-log').innerText(),/start 0 .*step 0 .*step 1 .*completed/)
 })

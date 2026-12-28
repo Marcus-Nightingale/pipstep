@@ -71,7 +71,7 @@ class ReleaseTests(unittest.TestCase):
             data=json.load(tar.extractfile('package/package.json'))
             self.assertEqual(data['version'],version)
             self.assertFalse(data.get('dependencies'))
-            for key in [data['main'],data['types'],data['style'],*data['exports']['.'].values()]:
+            for key in [data['main'],data['types'],data['style'],*data['exports']['.'].values(), *data['exports']['./pipstep.css'].values()]:
                 self.assertIn('package/'+key[2:],tar.getnames())
             self.assertFalse(any('node_modules/' in f or '.npmrc' in f for f in tar.getnames()))
 

@@ -202,3 +202,44 @@ for (const button of document.querySelectorAll('.copy-example')){
     }
   }
 }
+
+const weeks=[[18,25,19,33,29,38,22],[11,21,24,28,17,31,19],[20,14,18,19,24,16,23]]
+function drawWeek(){
+  const index=$('#period').selectedIndex
+  const total=weeks[index].reduce((sum,n)=>sum+n)
+  $('#orders strong').textContent=total
+  const chart=$('#week')
+  chart.replaceChildren()
+  const description=weeks[index].map((n,i)=>{
+    const day=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]
+    const bar=document.createElement('span')
+    bar.style.setProperty('--height',n*2.5+'%')
+    const vs=$('#compare').checked?weeks[index+1][i]:0
+    bar.style.setProperty('--previous',vs*2.5+'%')
+    bar.textContent=day
+    bar.title=day+' '+n+(vs?' compared with '+vs:'')
+    chart.append(bar)
+    return bar.title
+  })
+  chart.setAttribute('aria-label','Daily orders. '+description.join(', '))
+}
+$('#compare').onchange=$('#period').onchange=drawWeek
+drawWeek()
+const periodTip={target:'#period',title:'Choose a week',text:'Switch weeks to see earlier orders without leaving the dashboard.'}
+const comparison={target:'#compare',title:'Compare two weeks',text:'Turn on Compare to see the previous week in grey beside each orange bar.'}
+const orderTip={target:'#orders',title:'What counts as an order?',text:'This total counts paid orders for the selected week, including orders with multiple items.'}
+const examples=[[periodTip,orderTip,comparison],[comparison,{target:'#week',title:'Look for changes',text:'Each pair of bars compares the same weekday across two weeks.'}],[orderTip]]
+const choices=document.querySelectorAll('#examples .method button')
+let chosen=0
+choices.forEach((button,i)=>button.onclick=()=>{
+  chosen=i
+  choices.forEach(b=>b.setAttribute('aria-pressed',b===button))
+  $('#try-example').textContent=['Start dashboard tour','Show new feature','Show hint'][i]
+  $('#compare').checked=i===1
+  drawWeek()
+})
+$('#try-example').onclick=e=>{
+  hide()
+  e.currentTarget.focus()
+  Pipstep.start(examples[chosen])
+}

@@ -26,7 +26,7 @@ Choose one screen and usually 2–4 short steps. A single step makes a hint. Mat
 
 ## Integrate
 
-- Reuse the project's Pipstep distribution if present. Otherwise copy the required files from this skill's assets/ into a project-owned location alongside the license. For plain HTML load pipstep.css and pipstep.js once and call Pipstep.validate and Pipstep.start. For bundlers import {validate, start} from the copied pipstep.mjs and load pipstep.css once. For TypeScript copy pipstep.d.ts beside the module as pipstep.d.mts. No registry or hosted assets are necessary.
+- Reuse the project's Pipstep distribution if present. For apps with package management and CSS imports, prefer npm install pipstep or the project’s equivalent. For offline use copy the required files from this skill's assets/ into a project-owned location alongside the license. For plain HTML load pipstep.css and pipstep.js once and call Pipstep.validate and Pipstep.start. For offline bundlers import {validate, start} from the copied pipstep.mjs and load pipstep.css once. For offline TypeScript copy pipstep.d.ts beside the module as pipstep.d.mts. No registry or hosted assets are necessary.
 - Prefer a stable ID or add a unique data-tour attribute to the actual control. Avoid generated classes, translated text, row indexes and personal data. Confirm the control is rendered and usable for this user and breakpoint. Exclude gated or optional elements that are unavailable. Split flows that need a route change or a closed menu into separate tours launched from each mounted screen.
 - Keep step data editable. Each item has exactly target, title and text. See assets/tour.schema.json for JSON and assets/llms.txt for API behavior. If Node is available, for JSON files run `node <skill-directory>/scripts/check.mjs path/to/steps.json` for a structure check. Include a DOM check at launch even when build-time validation passes.
 - Use an existing help affordance or add a visible, keyboard-accessible start/replay button near the workflow. Preserve current behavior. Default to opt-in. Generate the tour automatically during development. Auto-launch on page load only when requested.
@@ -43,6 +43,23 @@ controller = Pipstep.start(steps)
 ```
 
 Bind the names to actual controls and a live status region. Clean up listeners and call controller?.close() when leaving the route. Use existing design tokens via --pip-accent, --pip-on-accent and --pip-radius on :root. Keep adequate contrast and visible focus. Do not add external analytics, an AI runtime or persistence by default.
+
+## TypeScript
+
+In TypeScript, use the package's declarations and type-only imports. Keep UI strings in the app's translation files when available.
+
+```ts
+import { start, validate, type Step, type Options, type Controller } from 'pipstep'
+import 'pipstep/pipstep.css'
+
+export function launch(steps: readonly Step[], options: Options = {}): Controller {
+  const issues = validate(steps, { checkTargets: !options.waitFor })
+  if (issues.length) throw new Error(issues.join('\n'))
+  return start(steps, options)
+}
+```
+
+Call launch from a user action after mounting. Keep the controller and call close() during teardown. Use waitFor only for a known render delay and handle 'missing' in onEnd. Check real selectors in the browser. For the offline skill, change the imports to the copied local files.
 
 ## Verify the result
 

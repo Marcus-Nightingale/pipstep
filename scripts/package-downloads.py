@@ -22,6 +22,7 @@ notice = ((root/'LICENSE').read_text().rstrip() +
 assets = runtime + ['pipstep.d.ts', 'tour.schema.json']
 for name in assets:
     shutil.copyfile(src/name, skill/'assets'/name)
+shutil.copyfile(root/'llms.txt', skill/'assets/llms.txt')
 shutil.copyfile(root/'site/mark.svg', skill/'assets/mark.svg')
 for path in [skill, skill/'assets']:
     (path/'LICENSE').write_text(notice)
@@ -42,7 +43,7 @@ files = ['SKILL.md', 'PROMPT.txt', 'LICENSE', 'scripts/check.mjs']
 files += ['assets/'+name for name in assets+['LICENSE','mark.svg','llms.txt']]
 archive('onboarding', {'pipstep-onboarding/'+f: (skill/f).read_bytes() for f in files})
 library = ['src/'+name for name in assets] + [
-    'scripts/build.mjs', 'tests/runtime.test.mjs', 'package.json', 'examples/example.json',
+    'src/style.d.ts', 'scripts/build.mjs', 'tests/runtime.test.mjs', 'package.json', 'examples/example.json',
     'LICENSE', 'THIRD_PARTY_NOTICES', 'llms.txt']
 readme = (root/'README.md').read_text()
 archive('library', {'pipstep/README.md': '# Pipstep\n\n## Add a tour' +

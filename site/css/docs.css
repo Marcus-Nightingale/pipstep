@@ -77,3 +77,10 @@ pre.command{white-space:pre-wrap;overflow-wrap:anywhere}
 #verify-file::file-selector-button{font:inherit;cursor:pointer;padding:9px 14px;margin-right:12px;border:1px solid var(--rule);border-radius:6px;background:white;color:var(--ink)}
 #verify-result,.layout #files code{overflow-wrap:anywhere}
 #verify-result:empty{display:none}
+#frameworks details{border-bottom:1px solid var(--rule);padding:14px 0}
+#frameworks summary{cursor:pointer;font-weight:550;padding-block:6px}
+#frameworks figure{margin:8px 0}
+.api-controls{display:flex;flex-wrap:wrap;align-items:end;gap:18px;margin-top:24px}
+.api-controls label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.api-controls select{height:44px;border:1px solid var(--rule);background:var(--paper);border-radius:7px;padding:0 12px}
+#api-log{font:14px/1.6 ui-monospace,monospace}

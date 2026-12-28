@@ -37,3 +37,9 @@ test('overlay accepts booleans and opacity values in the closed interval 0 to 1'
   for (const overlay of [false, true, 0, 0.65, 1]) assert.throws(()=>start(sample,{overlay}), /browser/)
   for (const overlay of ['false', null, NaN, Infinity, -1, 1.01]) assert.throws(()=>start(sample,{overlay}), /overlay must/)
 })
+
+test('invalid options fail before launch',()=>{
+  for(const options of [{placement:'up'},{progressKey:''},{labels:{next:42}},{waitFor:-1},{onStep:'no'}]){
+    assert.throws(()=>start(sample,options),TypeError)
+  }
+})

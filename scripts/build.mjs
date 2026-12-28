@@ -4,7 +4,7 @@ const output = `// Generated from pipstep.mjs by node scripts/build.mjs
 ;(() => {
 'use strict'
 ${source.replace(/^export function /gm, 'function ')}
-window.Pipstep = {start, validate, card}
+window.Pipstep = {start, validate, card, resetProgress}
 })()
 `
 const file = new URL('../src/pipstep.js', import.meta.url)

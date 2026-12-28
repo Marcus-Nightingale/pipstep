@@ -17,8 +17,8 @@ The library has no runtime dependencies.
 The three HTML entry points stay at the root for GitHub Pages.
 
 Edit `src/pipstep.mjs` and run `npm run build` to regenerate the classic script.
-Run `npm test` for Node tests. Run `npx playwright install chromium --only-shell`
-once, then `npm run test:browser` for browser checks.
+Run `npm test` for Node tests. Run `npx playwright install chromium firefox webkit --only-shell`
+once, then `npm run test:browser` for browser, accessibility and bundle size checks. GitHub Actions runs a separate Safari smoke test on macOS.
 
 ## Releases
 

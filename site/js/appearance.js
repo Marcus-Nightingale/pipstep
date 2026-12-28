@@ -16,6 +16,10 @@
     }
   }
   apply()
+  addEventListener('pipstep-preview-theme',event=>{
+    choice=event.detail
+    apply()
+  })
   addEventListener('storage', event => {
     if (event.key === key || event.key === null) {
       choice = event.newValue

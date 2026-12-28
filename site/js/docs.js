@@ -104,3 +104,25 @@ picker.onchange=async()=>{
     if(file===picker.files[0])result.textContent='Unable to check this file here. Use the terminal instructions below.'
   }
 }
+
+function apiExample(){
+  const spanish=find('#language').value==='es'
+  const options={placement:find('#placement').value}
+  if(spanish) options.labels={next:'Siguiente',back:'Atrás',done:'Listo',close:'Cerrar',
+    hint:'Consejo',tour:'Visita guiada',progress:'Paso {current} de {total}'}
+  const steps=[
+    {target:'#placement',title:spanish?'Posición':'Placement',text:spanish?'Elige el lado que prefieras.':'Choose a preferred side for the card.'},
+    {target:'#language',title:spanish?'Idioma':'Language',text:spanish?'Cambia el idioma de los botones.':'Switch the language of the controls.'}
+  ]
+  find('#api-code').textContent="import { start } from 'pipstep'\nimport 'pipstep/pipstep.css'\n\nconst steps = "+JSON.stringify(steps,null,2)+
+    '\nconst options = '+JSON.stringify(options,null,2)+'\nstart(steps, {\n  ...options,\n  onStart: i => console.log("start", i),\n  onStep: i => console.log("step", i),\n  onEnd: reason => console.log(reason)\n})'
+  find('#api-run').onclick=e=>{
+    e.currentTarget.focus()
+    const events=[]
+    const log=value=>{events.push(value);find('#api-log').textContent=events.join(' · ')}
+    Pipstep.start(steps,{...options,onStart:i=>log('start '+i),onStep:i=>log('step '+i),onEnd:log})
+    document.querySelector('.pip-layer')?.setAttribute('lang',spanish?'es':'en')
+  }
+}
+find('#language').onchange=find('#placement').onchange=apiExample
+apiExample()

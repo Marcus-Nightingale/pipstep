@@ -60,3 +60,7 @@ dialog.pip-layer {
 }
 
 .pip-card .pip-close svg { display:block; width:18px; height:18px; fill:currentColor; stroke:none }
+.pip-card:is([data-side=left],[data-side=right])::before {
+  top:clamp(20px,var(--pip-pointer,50%),100% - 20px); left:0;
+}
+.pip-card[data-side=left]::before { left:100% }

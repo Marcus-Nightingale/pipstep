@@ -1,6 +1,6 @@
 {
   "name": "pipstep",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Marcus-Nightingale/pipstep.git"
@@ -22,7 +22,10 @@
       "types": "./src/pipstep.d.ts",
       "import": "./src/pipstep.mjs"
     },
-    "./pipstep.css": "./src/pipstep.css",
+    "./pipstep.css": {
+      "types": "./src/style.d.ts",
+      "default": "./src/pipstep.css"
+    },
     "./tour.schema.json": "./src/tour.schema.json",
     "./pipstep.js": "./src/pipstep.js"
   },
