@@ -24,7 +24,7 @@
 <div class="category">Get started</div>
 <a href="#start" aria-current="location">First tour</a>
 <a href="#html">Plain HTML</a>
-<a href="#modules">ES modules</a>
+<a href="#modules">Package managers</a>
 <a href="#agents">Coding agents</a>
 <div class="category">Build a tour</div>
 <a href="#steps">Steps &amp; targets</a>
@@ -82,9 +82,9 @@
 <p>Replace the sample selectors with unique IDs in your app. Keep just one item in the array to show a single hint without a counter.</p>
 </section>
 <section id="modules">
-<h2>ES modules</h2>
-<p>For a bundler that imports CSS, install the extracted <a href="pipstep-library.zip" download>local package</a>. Replace the path with the folder containing <code>package.json</code>.</p>
-<figure><figcaption>Terminal</figcaption><pre><code>npm install ./path/to/pipstep</code></pre></figure>
+<h2>Package managers</h2>
+<p>Choose your package manager, then run the command in your project. This installs Pipstep 0.1.0 directly from the project site. Use a bundler that supports CSS imports.</p>
+<figure><figcaption><select aria-label="Package manager" id="manager"><option>npm</option><option>Bun</option><option>pnpm</option><option>Yarn</option></select></figcaption><pre class="command"><code id="install-command">npm install https://mnightingale.dev/pipstep/pipstep-0.1.0.tgz</code></pre></figure>
 <figure><figcaption>tour.js</figcaption><pre><code>import { start, validate } from 'pipstep'
 import 'pipstep/pipstep.css'
 
@@ -175,6 +175,16 @@ Pipstep.start(steps, { overlay: 0.65 })</code></pre></figure>
 <section id="files">
 <h2>Downloads</h2>
 <div class="paths"><a href="pipstep-starter.zip" download>Starter</a><a href="pipstep-library.zip" download>Library</a><a href="pipstep-onboarding.zip" download>Agent skill</a></div>
+<h3>Verify a download</h3>
+<p>Choose a Pipstep ZIP, <a href="pipstep-0.1.0.tgz" download>package tarball</a> or <a href="llms.txt">llms.txt</a>. Your browser checks the file locally against this release’s SHA-256 hashes. The file stays on your device.</p>
+<label for="verify-file">Downloaded file</label>
+<input type="file" id="verify-file" aria-describedby="verify-result">
+<p id="verify-result" role="status"></p>
+<p>For a manual check, compare the digest with <a href="SHA256SUMS" download>SHA256SUMS</a>. Save a trusted copy of the list to check for later changes.</p>
+<details><summary>Check from a terminal</summary>
+<p>On macOS, run <code>shasum -a 256 pipstep-starter.zip</code>. On Linux use <code>sha256sum pipstep-starter.zip</code>. In PowerShell use <code>Get-FileHash .\pipstep-starter.zip -Algorithm SHA256</code>. Substitute your filename.</p>
+</details>
+<script type="application/json" id="digests">{"pipstep-starter.zip": "4678511c97829999ff508670a3610eb428bce3aaffa438457043ee1971faec74", "pipstep-library.zip": "5c1f67bd4713f2ef1de86eff7d4fca608c6089f817e6e093b4e515891cf66973", "pipstep-onboarding.zip": "df53d6e4b1ed167d1695827d1ae9d4a5001af16856f4246cb603e2c07415953e", "pipstep-0.1.0.tgz": "c2b5406539f2ba4bef46f6f634ece49442ac26e143c0054c78e6e931d205e546", "llms.txt": "2cc400c8210cdc985c20796a9f61085ce1faa888534d989f6eb76caf0057b690", "pipstep.js": "775f0d558fff7629fdff11bc3a3059d572a0321f5aa7e7a05dbf0ae97d4934e8", "pipstep.mjs": "2154cd48646c5d849ecdcdff772a9a789e5f873720c093d7d29ec25da344ab61", "pipstep.css": "2a9ed58a3152ced095d8114adb2a564d948f92592768630165a4bee3d3acd5f2"}</script>
 <p>Developer files include the <a href="pipstep.d.ts">TypeScript declarations</a>, <a href="tour.schema.json">JSON Schema</a> and <a href="example.json">playground example</a>. Agents can read <a href="llms.txt">llms.txt</a> or use the <a href="prompt.txt">plain prompt</a>.</p>
 <a href="#start">Back to the first tour <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg></a>
 </section>

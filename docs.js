@@ -73,3 +73,35 @@ function markSection(){
 addEventListener('scroll',markSection,{passive:true})
 addEventListener('resize',markSection)
 markSection()
+
+const command=find('#install-command')
+const packageSpec=command.textContent.slice('npm install '.length)
+find('#manager').onchange=event=>{
+  const tool=event.target.value.toLowerCase()
+  const spec=tool==='yarn' && packageSpec.startsWith('https:') ? 'pipstep@'+packageSpec : packageSpec
+  command.textContent=(tool==='npm'?'npm install ':tool+' add ')+spec
+}
+
+const digests=JSON.parse(find('#digests').textContent)
+const result=find('#verify-result')
+const picker=find('#verify-file')
+picker.onchange=async()=>{
+  const file=picker.files[0]
+  result.textContent=''
+  if(!file)return
+  if(file.size>1024*1024){
+    result.textContent='This file is larger than any current Pipstep download.'
+    return
+  }
+  result.textContent='Checking…'
+  try{
+    const hash=await crypto.subtle.digest('SHA-256',await file.arrayBuffer())
+    if(file!==picker.files[0])return
+    const hex=Array.from(new Uint8Array(hash),byte=>byte.toString(16).padStart(2,'0')).join('')
+    const match=Object.keys(digests).find(name=>digests[name]===hex)
+    result.textContent=match ? 'SHA-256 matches '+match+'.' :
+      'No match for this release. Check the version or download a fresh copy. SHA-256: '+hex
+  }catch{
+    if(file===picker.files[0])result.textContent='Unable to check this file here. Use the terminal instructions below.'
+  }
+}

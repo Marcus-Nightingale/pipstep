@@ -210,3 +210,7 @@ html:has(.license[open]){overflow:hidden}
 .license-text{overflow:auto;overscroll-behavior:contain;padding:20px 24px 24px;font-size:15px;line-height:1.6;outline-offset:-4px}
 .license-text p:first-child{color:var(--muted)}
 .license-text p+p{margin-top:1em}
+
+.install-links{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:18px;color:var(--accent);font-size:14px}
+.install-links a{padding-block:5px}
+.install-links+.more{margin-top:4px}

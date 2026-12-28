@@ -68,3 +68,12 @@ h1{margin-top:0}
 main a:not(.btn){color:var(--accent)}
 
 #theme h3{margin-top:26px}
+
+#manager{font:inherit;background:#202731;color:white;border:1px solid #768191;border-radius:5px;padding:6px 10px;min-height:38px}
+#manager:focus-visible{outline-color:white}
+pre.command{white-space:pre-wrap;overflow-wrap:anywhere}
+#files label{display:block;margin:18px 0 6px;font-weight:500}
+#verify-file{display:block;width:100%;min-height:44px}
+#verify-file::file-selector-button{font:inherit;cursor:pointer;padding:9px 14px;margin-right:12px;border:1px solid var(--rule);border-radius:6px;background:white;color:var(--ink)}
+#verify-result,.layout #files code{overflow-wrap:anywhere}
+#verify-result:empty{display:none}

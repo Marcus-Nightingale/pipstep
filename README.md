@@ -8,6 +8,24 @@ Try the reading list tour in the demo, or select a step in the code to see what 
 
 [Download the starter](https://mnightingale.dev/pipstep/pipstep-starter.zip) and open `start.html` to run it locally. You can also use the [onboarding skill](./skills/pipstep-onboarding/SKILL.md) with a coding agent.
 
+## Package managers
+
+For a bundler with CSS support, choose one command.
+
+```sh
+npm install https://mnightingale.dev/pipstep/pipstep-0.1.0.tgz
+bun add https://mnightingale.dev/pipstep/pipstep-0.1.0.tgz
+pnpm add https://mnightingale.dev/pipstep/pipstep-0.1.0.tgz
+yarn add pipstep@https://mnightingale.dev/pipstep/pipstep-0.1.0.tgz
+```
+
+```js
+import { start, validate } from 'pipstep'
+import 'pipstep/pipstep.css'
+```
+
+[Verify a download](https://mnightingale.dev/pipstep/docs#files) or compare its SHA-256 digest against [SHA256SUMS](https://mnightingale.dev/pipstep/SHA256SUMS). For example, run `shasum -a 256 pipstep-starter.zip` on macOS.
+
 ## Add a tour
 
 Copy pipstep.css and pipstep.js into your project. Load the stylesheet in the head and the script after your controls.
@@ -87,7 +105,7 @@ The optional Node checker validates JSON structure. The browser library handles 
 
 Use **Copy AI prompt** in the playground after picking a theme. Give your coding assistant the source folder and the prompt. No model, network request or API key is needed at runtime.
 
-For a project with a CSS-aware bundler, install from the extracted directory with `npm install ./path/to/pipstep` (replace the path). This is a local package. The module can be imported during server rendering. Invoke start only after the browser mounts the controls.
+For offline use, install the extracted library with `npm install ./path/to/pipstep`. The module can be imported during server rendering. Invoke start only after the browser mounts the controls.
 
 ```js
 import { start, validate } from 'pipstep'
@@ -108,7 +126,7 @@ Call `Pipstep.validate(steps)` in the browser for a list of errors. It checks ea
 
 Use Node 22.12 or later. Edit pipstep.mjs and run `node build.mjs` to regenerate the classic script. Run `node --test test.mjs` to check the distribution. No dependencies are needed. The classic script includes an internal card helper for the playground.
 
-Run `python3 package-downloads.py` to refresh the browser script, bundled skill assets and all three ZIP downloads. Edit the starter in `examples/start.html` and the [portable skill](./skills/pipstep-onboarding/SKILL.md) in `skills/pipstep-onboarding/`.
+Run `python3 package-downloads.py` to refresh the browser script, bundled skill assets and all three ZIP downloads. This also runs `npm pack` and writes the package tarball, SHA256SUMS and the verification data in docs.html. Use Node 24 and npm 11. Bump the version before changing a published package. Edit the starter in `examples/start.html` and the [portable skill](./skills/pipstep-onboarding/SKILL.md) in `skills/pipstep-onboarding/`.
 
 ## License
 
