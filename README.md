@@ -1,10 +1,12 @@
 # Pipstep
 
-[Download the starter](https://github.com/Marcus-Nightingale/pipstep/raw/refs/heads/main/pipstep-starter.zip) · [Agent skill](./skills/pipstep-onboarding/SKILL.md) · [API guide](#add-a-tour)
+Pipstep adds keyboard-friendly product tours and single-step hints to websites with two files and no runtime dependencies.
 
-Pipstep adds keyboard-friendly product tours and single-step hints to a website with two files and no runtime dependencies.
+**[Live demo](https://mnightingale.dev/pipstep/) · [Playground](https://mnightingale.dev/pipstep/playground.html) · [Documentation](https://mnightingale.dev/pipstep/docs.html)**
 
-Clone or download this repository and open **docs.html** for interactive documentation. Open **index.html** for the reading list demo and two-step setup guide. For a working example, unzip [the starter](./pipstep-starter.zip) and open **start.html**. Use **playground.html** to customize the theme and build a tour visually. Everything runs locally.
+Try the reading list tour in the demo, or select a step in the code to see what it highlights. In the playground you can write tips, preview a theme and copy the code for your own site.
+
+[Download the starter](https://mnightingale.dev/pipstep/pipstep-starter.zip) and open `start.html` to run it locally. You can also use the [onboarding skill](./skills/pipstep-onboarding/SKILL.md) with a coding agent.
 
 ## Add a tour
 
