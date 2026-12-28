@@ -1,4 +1,4 @@
 [
-  { "target": "#colors", "title": "Accent color", "text": "The selected color appears on the main button." },
-  { "target": "#copy-code", "title": "Copy your tour", "text": "Copy the code to take your steps and theme into your project." }
+  { "target": "[data-pipstep='colors']", "title": "Accent color", "text": "The selected color appears on the main button." },
+  { "target": "[data-pipstep='copy-code']", "title": "Copy your tour", "text": "Copy the code to take your steps and theme into your project." }
 ]

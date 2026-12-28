@@ -18,7 +18,7 @@
 <a class="skip" href="#main">Skip to documentation</a>
 <header class="wrap">
 <a class="brand" href="/pipstep"><img src="site/mark.svg" width="31" height="31" alt="">Pipstep</a>
-<nav aria-label="Main"><a href="playground">Playground</a><a href="docs" aria-current="page">Docs</a><a class="github-link" href="https://github.com/Marcus-Nightingale/pipstep" aria-label="Pipstep on GitHub" title="Pipstep on GitHub"><svg aria-hidden="true" width="21" height="21" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg><span>GitHub</span></a><button type="button" class="theme-switch" aria-label="Dark mode" aria-pressed="false" hidden></button><a class="btn small" aria-label="Download starter" title="Download starter" href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-starter.zip" download>Download</a></nav>
+<nav aria-label="Main"><a href="playground">Playground</a><a href="docs" aria-current="page">Docs</a><a class="github-link" href="https://github.com/Marcus-Nightingale/pipstep" aria-label="Pipstep on GitHub" title="Pipstep on GitHub"><svg aria-hidden="true" width="21" height="21" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg><span>GitHub</span></a><button type="button" class="theme-switch" aria-label="Dark mode" aria-pressed="false" hidden></button><a class="btn small" aria-label="Download starter" title="Download starter" href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/pipstep-starter.zip" download>Download</a></nav>
 </header>
 <div class="layout wrap">
 <aside>
@@ -44,11 +44,11 @@
 </div>
 <div id="package-setup">
 <figure><figcaption><select aria-label="Package manager" id="manager"><option>npm</option><option>Bun</option><option>pnpm</option><option>Yarn</option></select></figcaption><pre class="command"><code id="install-command">npm install pipstep</code></pre></figure>
-<p>Use a bundler that loads CSS. Replace <code>#help</code> with your launch button and <code>#title</code> and <code>#notes</code> with your fields.</p>
+<p>Use a bundler that loads CSS. Give your launch button the ID <code>help</code>. Add <code>data-pipstep="title"</code> and <code>data-pipstep="notes"</code> to the two fields.</p>
 <details><summary>Sample form</summary>
 <figure><figcaption>index.html</figcaption><pre><code>&lt;button id="help" type="button"&gt;Start tour&lt;/button&gt;
-&lt;label&gt;Title &lt;input id="title"&gt;&lt;/label&gt;
-&lt;label&gt;Notes &lt;textarea id="notes"&gt;&lt;/textarea&gt;&lt;/label&gt;</code></pre></figure></details>
+&lt;label&gt;Title &lt;input data-pipstep="title"&gt;&lt;/label&gt;
+&lt;label&gt;Notes &lt;textarea data-pipstep="notes"&gt;&lt;/textarea&gt;&lt;/label&gt;</code></pre></figure></details>
 </div>
 <div id="modules" role="tabpanel" aria-labelledby="tab-modules">
 <p>Import this file after the form renders, then click your launch button.</p>
@@ -56,9 +56,9 @@
 import 'pipstep/pipstep.css'
 
 const steps = [
-  { target: '#title', title: 'Name the idea',
+  { target: '[data-pipstep="title"]', title: 'Name the idea',
     text: 'Give your idea a short name.' },
-  { target: '#notes', title: 'Add details',
+  { target: '[data-pipstep="notes"]', title: 'Add details',
     text: 'Keep your next steps here.' }
 ]
 
@@ -76,9 +76,9 @@ document.querySelector('#help')?.addEventListener('click', showTour)</code></pre
 import 'pipstep/pipstep.css'
 
 const steps: Step[] = [
-  { target: '#title', title: 'Name the idea',
+  { target: '[data-pipstep="title"]', title: 'Name the idea',
     text: 'Give your idea a short name.' },
-  { target: '#notes', title: 'Add details',
+  { target: '[data-pipstep="notes"]', title: 'Add details',
     text: 'Keep your next steps here.' }
 ]
 
@@ -92,7 +92,7 @@ document.querySelector('#help')?.addEventListener('click', showTour)</code></pre
 <p><a href="examples/tour.ts" download>Download tour.ts</a> or <a href="playground?format=ts#tour-builder">build a TypeScript tour</a>.</p>
 </div>
 <div id="html" role="tabpanel" aria-labelledby="tab-html" hidden>
-<p><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-starter.zip" download>Download the starter</a>, unzip it and open <code>start.html</code>. Click <strong>Start tour</strong> to see how two tips connect to a title field and a notes box.</p>
+<p><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/pipstep-starter.zip" download>Download the starter</a>, unzip it and open <code>start.html</code>. Click <strong>Start tour</strong> to see how two tips connect to a title field and a notes box.</p>
 <p>To start from scratch, save this page beside <code>pipstep.js</code> and <code>pipstep.css</code> from the starter.</p>
 <figure><figcaption>index.html</figcaption><pre><code>&lt;!doctype html&gt;
 &lt;html lang="en"&gt;
@@ -101,14 +101,14 @@ document.querySelector('#help')?.addEventListener('click', showTour)</code></pre
 &lt;title&gt;My first tour&lt;/title&gt;
 &lt;link rel="stylesheet" href="pipstep.css"&gt;
 &lt;button id="help"&gt;Start tour&lt;/button&gt;
-&lt;label&gt;Title &lt;input id="title"&gt;&lt;/label&gt;
-&lt;label&gt;Notes &lt;textarea id="notes"&gt;&lt;/textarea&gt;&lt;/label&gt;
+&lt;label&gt;Title &lt;input data-pipstep="title"&gt;&lt;/label&gt;
+&lt;label&gt;Notes &lt;textarea data-pipstep="notes"&gt;&lt;/textarea&gt;&lt;/label&gt;
 &lt;script src="pipstep.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   const steps = [
-    { target: '#title', title: 'Name the idea',
+    { target: '[data-pipstep="title"]', title: 'Name the idea',
       text: 'Use a short title you can recognize later.' },
-    { target: '#notes', title: 'Add details',
+    { target: '[data-pipstep="notes"]', title: 'Add details',
       text: 'Keep questions and next steps in Notes.' }
   ]
   const help = document.querySelector('#help')
@@ -126,15 +126,15 @@ document.querySelector('#help')?.addEventListener('click', showTour)</code></pre
 <h2>Creating a tour</h2>
 <p>Each step needs a <code>target</code> that matches one visible control, a short <code>title</code> and plain <code>text</code>. Use one step for a hint.</p>
 <div id="validation">
-<p>Target by ID, a unique class or a custom attribute. For example, add <code>data-pipstep="title"</code> to the title field and use <code>[data-pipstep="title"]</code> as the selector.</p>
-<p>Try the attribute and class below, or change the first target to <code>#title</code>. Using <code>.idea-field</code> matches both fields and fails validation.</p>
+<p>By default, add a unique <code>data-pipstep</code> value to each control. For example, <code>data-pipstep="title"</code> pairs with <code>[data-pipstep="title"]</code>.</p>
+<p>Run the tour below. To try an ID or class instead, change the first target to <code>#title</code> or <code>.idea-title</code>. Using <code>.idea-field</code> matches both fields and fails validation.</p>
 <div class="sample-form"><label>Title<input id="title" data-pipstep="title" class="idea-field idea-title" placeholder="My idea"></label><label>Notes<input id="notes" data-pipstep="notes" class="idea-field idea-notes" placeholder="Next steps"></label></div>
 <label for="editor">Tour JSON</label>
 <textarea id="editor" spellcheck="false" rows="8"></textarea>
 <div class="buttons"><button class="btn small" id="preview">Run tour</button><button id="check">Validate</button><button id="reset">Reset</button></div>
 <div id="result" role="status" aria-live="polite"></div>
 </div>
-<details><summary>Choosing a reliable target</summary><p>Use <code>#title</code> for <code>id="title"</code> or <code>.idea-notes</code> for <code>class="idea-notes"</code>. A dedicated <code>data-pipstep</code> value stays stable when styling classes change. A selector must match exactly one element. Hidden duplicates count too. JavaScript also accepts a mounted element. The demo only targets the two fields above. In your app, use <code>validate(steps)</code> and check that nothing covers each control. For generated JSON, use the <a href="src/tour.schema.json">step schema</a>.</p></details>
+<details><summary>Choosing a reliable target</summary><p>You can also use <code>#title</code> for <code>id="title"</code> or <code>.idea-notes</code> for <code>class="idea-notes"</code>. A dedicated <code>data-pipstep</code> value stays stable when styling classes change. A selector must match exactly one element. Hidden duplicates count too. JavaScript also accepts a mounted element. The demo only targets the two fields above. In your app, use <code>validate(steps)</code> and check that nothing covers each control. For generated JSON, use the <a href="src/tour.schema.json">step schema</a>.</p></details>
 </section>
 <section id="theme">
 <h2>Styling</h2>
@@ -169,11 +169,11 @@ export default function Editor() {
   const tour = useRef&lt;Controller | null&gt;(null)
   useEffect(() =&gt; () =&gt; tour.current?.close(), [])
   function help() {
-    tour.current = start([{ target: '#idea',
+    tour.current = start([{ target: '[data-pipstep="idea"]',
       title: 'Name the idea', text: 'Use a short title.' }])
   }
   return &lt;&gt;
-    &lt;input id="idea" aria-label="Idea title" /&gt;
+    &lt;input data-pipstep="idea" aria-label="Idea title" /&gt;
     &lt;button type="button" onClick={help}&gt;Show tip&lt;/button&gt;
   &lt;/&gt;
 }</code></pre></figure></details>
@@ -184,13 +184,13 @@ import 'pipstep/pipstep.css'
 
 let tour: Controller | undefined
 function help() {
-  tour = start([{ target: '#idea',
+  tour = start([{ target: '[data-pipstep="idea"]',
     title: 'Name the idea', text: 'Use a short title.' }])
 }
 onUnmounted(() =&gt; tour?.close())
 &lt;/script&gt;
 &lt;template&gt;
-  &lt;input id="idea" aria-label="Idea title" /&gt;
+  &lt;input data-pipstep="idea" aria-label="Idea title" /&gt;
   &lt;button type="button" @click="help"&gt;Show tip&lt;/button&gt;
 &lt;/template&gt;</code></pre></figure></details>
 <details><summary>Svelte 5</summary><figure><figcaption>Editor.svelte</figcaption><pre><code>&lt;script lang="ts"&gt;
@@ -200,12 +200,12 @@ onUnmounted(() =&gt; tour?.close())
 
   let tour: Controller | undefined
   function help() {
-    tour = start([{ target: '#idea',
+    tour = start([{ target: '[data-pipstep="idea"]',
       title: 'Name the idea', text: 'Use a short title.' }])
   }
   onDestroy(() =&gt; tour?.close())
 &lt;/script&gt;
-&lt;input id="idea" aria-label="Idea title" /&gt;
+&lt;input data-pipstep="idea" aria-label="Idea title" /&gt;
 &lt;button type="button" onclick={help}&gt;Show tip&lt;/button&gt;</code></pre></figure></details>
 <details><summary>Next.js</summary><figure><figcaption>app/editor/page.tsx</figcaption><pre><code>'use client'
 
@@ -217,31 +217,31 @@ export default function Editor() {
   const tour = useRef&lt;Controller | null&gt;(null)
   useEffect(() =&gt; () =&gt; tour.current?.close(), [])
   function help() {
-    tour.current = start([{ target: '#idea',
+    tour.current = start([{ target: '[data-pipstep="idea"]',
       title: 'Name the idea', text: 'Use a short title.' }])
   }
   return &lt;&gt;
-    &lt;input id="idea" aria-label="Idea title" /&gt;
+    &lt;input data-pipstep="idea" aria-label="Idea title" /&gt;
     &lt;button type="button" onClick={help}&gt;Show tip&lt;/button&gt;
   &lt;/&gt;
 }</code></pre></figure></details>
 <details id="agents"><summary>Coding agents</summary>
 
-<p>Download the <a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-onboarding.zip" download>onboarding skill</a> and unzip it. Keep <code>SKILL.md</code>, <code>assets/</code> and <code>scripts/</code> together.</p>
+<p>Download the <a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/pipstep-onboarding.zip" download>onboarding skill</a> and unzip it. Keep <code>SKILL.md</code>, <code>assets/</code> and <code>scripts/</code> together.</p>
 <dl>
 <dt>Native skill support</dt><dd>Install the folder in your agent’s skills directory. Open your app project and ask for a tour.</dd>
 <dt>Project access</dt><dd>Place the folder in your workspace and paste the prompt below. No skill loader is required.</dd>
 <dt>Chat or read-only access</dt><dd>Share the component source and the skill files. Request a patch. Screenshots can support a draft, but you’ll need the rendered page to verify selectors.</dd>
 </dl>
-<figure><figcaption>Agent prompt</figcaption><pre class="prose"><code>Use pipstep-onboarding/SKILL.md to inspect this app. Choose one useful first task and build a short, accessible tour using the bundled Pipstep files. Add a replay button. Validate every selector, test keyboard navigation and check the mobile layout. Report anything you couldn’t verify.</code></pre></figure>
+<figure><figcaption>Agent prompt</figcaption><pre class="prose"><code>Use pipstep-onboarding/SKILL.md to inspect this app. Choose one useful first task and build a short, accessible tour using the bundled Pipstep files. Give each target a unique data-pipstep attribute. Add a replay button. Validate every selector, test keyboard navigation and check the mobile layout. Report anything you couldn’t verify.</code></pre></figure>
 <p>For an existing tour, open <a href="playground?format=ai#tour-builder">AI prompt in the playground</a>. It includes your steps and theme.</p></details></div>
 </section>
 <section id="api">
 <h2>API reference</h2>
 <p>Pick a side and a language, then run a two-step tour of these controls. The card moves to another side if space runs out.</p>
 <div class="api-controls">
-<label>Placement <select id="placement"><option>auto</option><option>above</option><option>below</option><option>left</option><option>right</option></select></label>
-<label>Language <select id="language"><option value="en">English</option><option value="es">Español</option></select></label>
+<label>Placement <select id="placement" data-pipstep="placement"><option>auto</option><option>above</option><option>below</option><option>left</option><option>right</option></select></label>
+<label>Language <select id="language" data-pipstep="language"><option value="en">English</option><option value="es">Español</option></select></label>
 <button class="btn small" id="api-run">Run example</button>
 </div>
 <p id="api-log" role="status">Events will appear here.</p>
@@ -276,19 +276,19 @@ export default function Editor() {
 <details><summary>The card overlaps a control</summary><p>When no side has enough room the card can cover its target. Shorten the tip, choose a smaller target and test at narrow widths.</p></details>
 <details><summary>The theme has no effect</summary><p>Confirm that pipstep.css loads and the theme variables reach the document root. A framework’s scoped component styles may exclude the dialog.</p></details>
 <div id="files"><h3>Downloads</h3>
-<p><a href="https://github.com/Marcus-Nightingale/pipstep/releases/tag/v0.2.0">Pipstep v0.2.0 · Release notes</a></p>
-<div class="paths"><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-starter.zip" download>Starter</a><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-library.zip" download>Library</a><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-onboarding.zip" download>Agent skill</a></div>
+<p><a href="https://github.com/Marcus-Nightingale/pipstep/releases/tag/v0.2.1">Pipstep v0.2.1 · Release notes</a></p>
+<div class="paths"><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/pipstep-starter.zip" download>Starter</a><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/pipstep-library.zip" download>Library</a><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/pipstep-onboarding.zip" download>Agent skill</a></div>
 <details id="verify"><summary>Verify a download</summary>
-<p>Choose a Pipstep ZIP, <a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-0.2.0.tgz" download>package tarball</a> or <a href="llms.txt">llms.txt</a>. Your browser checks the file locally against this release’s SHA-256 hashes. The file stays on your device.</p>
+<p>Choose a Pipstep ZIP, <a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/pipstep-0.2.1.tgz" download>package tarball</a> or <a href="llms.txt">llms.txt</a>. Your browser checks the file locally against this release’s SHA-256 hashes. The file stays on your device.</p>
 <label for="verify-file">Downloaded file</label>
 <input type="file" id="verify-file" aria-describedby="verify-result">
 <p id="verify-result" role="status"></p>
-<p>For a manual check, compare the digest with <a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/SHA256SUMS" download>SHA256SUMS</a>. Save a trusted copy of the list to check for later changes.</p>
+<p>For a manual check, compare the digest with <a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/SHA256SUMS" download>SHA256SUMS</a>. Save a trusted copy of the list to check for later changes.</p>
 <details><summary>Check from a terminal</summary>
 <p>On macOS, run <code>shasum -a 256 pipstep-starter.zip</code>. On Linux use <code>sha256sum pipstep-starter.zip</code>. In PowerShell use <code>Get-FileHash .\pipstep-starter.zip -Algorithm SHA256</code>. Substitute your filename.</p>
 </details>
 </details>
-<script type="application/json" id="digests">{"pipstep-starter.zip": "d3235bc5908ca8717308fb1c4683905b39d8d77cc3264c8d779c3d057f1e214f", "pipstep-library.zip": "5764c6ceb1481b4dfb83fe0ab932701efdf1efe841df37d951aba0ead1b0b36e", "pipstep-onboarding.zip": "a0587d2543b986fb0b1c499fffef7856d4c321f718ac0e33eb1cfb94de455c85", "pipstep-0.2.0.tgz": "8ff592c44475177727652d1c1196ba97ccfedf77690e811f5e436fd357347f96", "llms.txt": "518d1b4dc1e84da8646b655774a28eb2c52f01824aee16dcaacfd9bf32d855af", "pipstep.js": "dd8f779d4fa01c8cb10688e53229a4835ae866e4e00f9edf0dc2a448058def22", "pipstep.css": "f74cbced36defd15011105f705416ce18e22df7563835d1fd5f5ffe7b22ee1c5", "pipstep.mjs": "feb0d96b144c2f705e7e04447bdd103a3a4a42ef91d16116eeafbaaaa150e8cc"}</script>
+<script type="application/json" id="digests">{"pipstep-starter.zip": "811c758303dffd8a60e1ef8ea542be149624135d734a8acb709aa7dc5e9ccc56", "pipstep-library.zip": "779f9665afc11342c59d25b3f728fc130bae11071cc069f6d38041a0bdf13636", "pipstep-onboarding.zip": "a538f3f8e77887780d932ff5d7d01e4d95e501007376cf7304996a262bcb15e4", "pipstep-0.2.1.tgz": "4b13292c84dbe3bd7891548d99260ce639f0599425f80775619065346d95dd0c", "llms.txt": "1ad093a5c8954b306ff9fec76b9e9257178c5c56f01a127ed0db758a2f1e035b", "pipstep.js": "dd8f779d4fa01c8cb10688e53229a4835ae866e4e00f9edf0dc2a448058def22", "pipstep.css": "f74cbced36defd15011105f705416ce18e22df7563835d1fd5f5ffe7b22ee1c5", "pipstep.mjs": "feb0d96b144c2f705e7e04447bdd103a3a4a42ef91d16116eeafbaaaa150e8cc"}</script>
 <p>Developer files include the <a href="src/pipstep.d.ts">TypeScript declarations</a>, <a href="src/tour.schema.json">JSON Schema</a> and <a href="examples/example.json">playground example</a>. Agents can read <a href="llms.txt">llms.txt</a> or use the <a href="site/prompt.txt">plain prompt</a>.</p>
 <a href="#start">Back to quick start <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg></a></div>
 </section>

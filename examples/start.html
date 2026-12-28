@@ -17,8 +17,8 @@ input,textarea{display:block;width:100%;padding:12px;margin:6px 0;border:1px sol
 <body>
 <h1>My idea</h1>
 <p>Select Start tour to see how Pipstep highlights each field. This practice page doesn’t save your notes.</p>
-<label>Title<input id="title" placeholder="Weekend project"></label>
-<label>Notes<textarea id="notes" rows="4" placeholder="What would you like to try?"></textarea></label>
+<label>Title<input data-pipstep="title" placeholder="Weekend project"></label>
+<label>Notes<textarea data-pipstep="notes" rows="4" placeholder="What would you like to try?"></textarea></label>
 <!-- Pipstep begins -->
 <link rel="stylesheet" href="../src/pipstep.css">
 <script src="../src/pipstep.js"></script>
@@ -28,12 +28,12 @@ input,textarea{display:block;width:100%;padding:12px;margin:6px 0;border:1px sol
 document.getElementById('pipstep-launch').onclick = function () {
   const steps = [
   {
-    "target": "#title",
+    "target": "[data-pipstep='title']",
     "title": "Name the idea",
     "text": "Use a short title you can recognize later."
   },
   {
-    "target": "#notes",
+    "target": "[data-pipstep='notes']",
     "title": "Add details",
     "text": "Keep questions and next steps in Notes."
   }

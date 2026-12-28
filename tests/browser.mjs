@@ -344,6 +344,8 @@ test('docs tabs, deep links and live form use the same targets',async t=>{
   assert.ok(await page.locator('#html').isVisible())
   await page.evaluate(()=>location.hash='modules')
   await page.locator('#modules').waitFor()
+  const targets=JSON.parse(await page.locator('#editor').inputValue()).map(step=>step.target)
+  assert.deepEqual(targets,["[data-pipstep='title']","[data-pipstep='notes']"])
   await page.click('#preview')
   assert.equal(await page.locator('dialog .pip-title').innerText(),'Name the idea')
   await page.click('dialog .pip-next')
@@ -372,7 +374,7 @@ test('editor, real tour and agent prompt follow the same edits',async t=>{
   await page.click('#ts-format')
   await page.click('#ai-format')
   const prompt=await page.locator('#generated').textContent()
-  for(const part of ['TypeScript','#new-note','A new note','Add a <note> here.','#007969']){
+  for(const part of ['TypeScript','data-pipstep','new-note','A new note','Add a <note> here.','#007969']){
     assert.ok(prompt.includes(part))
   }
   await page.click('#add')
@@ -404,7 +406,7 @@ test('copied JavaScript and HTML launch themed tours in a clean page',async t=>{
     await app.route('https://example.test/**',route=>{
       const file=new URL(route.request().url()).pathname.slice(1)
       if(['pipstep.css','pipstep.js','pipstep.mjs'].includes(file))return route.fulfill({path:'src/'+file})
-      return route.fulfill({contentType:'text/html',body:'<input id="title"><input id="notes">'+(format==='html'?code:module)})
+      return route.fulfill({contentType:'text/html',body:'<input data-pipstep="title"><input data-pipstep="notes">'+(format==='html'?code:module)})
     })
     await app.goto('https://example.test/')
     if(format==='html')await app.click('#pipstep-launch')
@@ -418,7 +420,12 @@ test('copied JavaScript and HTML launch themed tours in a clean page',async t=>{
 test('target choices follow edits through all exports and shared links',async t=>{
   const page=await open(t,'playground',320)
   const fields=page.locator('#builder fieldset')
-  await fields.first().locator('select').selectOption('attribute')
+  assert.deepEqual(await page.locator('.tools button').allTextContents(),['[data-pipstep="title"]','[data-pipstep="notes"]'])
+  await page.click('#add')
+  assert.equal(await fields.last().locator('select').inputValue(),'attribute')
+  await fields.first().locator('select').selectOption('id')
+  await page.click('#reset-builder')
+  assert.equal(await fields.first().locator('select').inputValue(),'attribute')
   await fields.last().locator('select').selectOption('class')
   await fields.last().locator('input[name=value]').fill('.save-action')
   const expected=['[data-pipstep="title"]','.save-action']

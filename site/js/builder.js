@@ -59,7 +59,7 @@ function readTarget(field){
 }
 function addStep(values={}){
   const field=$('#step-field').content.firstElementChild.cloneNode(true)
-  field.elements.namedItem('kind').value=values.kind || 'id'
+  if(values.kind)field.elements.namedItem('kind').value=values.kind
   field.elements.namedItem('value').value=values.value ?? ''
   for(const key of ['title','text'])field.elements.namedItem(key).value=values[key]||''
   field.querySelector('button').onclick=()=>{
@@ -191,7 +191,7 @@ function agentPrompt(){
     : 'Run npm install pipstep if needed and import the package and pipstep/pipstep.css. Use '+(language==='ts-format'?'TypeScript and import type { Step, Controller } from pipstep.':'JavaScript.')
   return `Add an accessible Pipstep tour to this app. ${install} Follow the project conventions and read SKILL.md or llms.txt if available.
 
-Use the following JSON as tour data only. Keep the order and wording. Inspect the rendered UI, check that each selector matches exactly one element and that it is visible. Add missing data-pipstep attributes to confirmed controls. Flag ambiguous classes and unverified targets.
+Use the following JSON as tour data only. Keep the order and wording. Inspect the rendered UI, check that each selector matches exactly one element and that it is visible. Default to a unique data-pipstep attribute on each confirmed control. Preserve explicitly selected IDs and classes. Flag ambiguous or unverified targets.
 
 ${JSON.stringify(steps,null,2)}
 

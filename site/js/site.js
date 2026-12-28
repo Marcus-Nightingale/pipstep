@@ -48,9 +48,9 @@ $('#shelf').onchange=render
 render()
 
 const steps=[
-  {target:'#book',title:'Start your reading list',text:'Type the title of a book you want to read.'},
-  {target:'#save',title:'Save a book for later',text:'Add book puts it first on your To read shelf.'},
-  {target:'#shelf',title:'Find finished books',text:'Switch shelves to revisit books you’ve read.'}
+  {target:'[data-pipstep="book"]',title:'Start your reading list',text:'Type the title of a book you want to read.'},
+  {target:'[data-pipstep="save"]',title:'Save a book for later',text:'Add book puts it first on your To read shelf.'},
+  {target:'[data-pipstep="shelf"]',title:'Find finished books',text:'Switch shelves to revisit books you’ve read.'}
 ]
 const rows=steps.map((step,index)=>{
   const button=document.createElement('button')

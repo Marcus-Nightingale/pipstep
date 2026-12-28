@@ -6,14 +6,14 @@
 
 For projects with CSS imports, run `npm install pipstep`. Import the module and stylesheet as shown below. For plain HTML, load pipstep.css and pipstep.js from the starter and use the global Pipstep.start and Pipstep.validate instead of imports. Only start a tour in the browser.
 
-Inspect the page. Prefer a stable ID or data attribute that matches one control. For example, given buttons with IDs help and create:
+Inspect the page. For new steps, add a unique `data-pipstep` attribute to the real control by default. Reuse existing values and preserve working tours. If markup cannot be edited, use an existing stable ID or unique class. Check for exactly one match, including hidden duplicates. This example uses a launch button with `id="help"` and a target with `data-pipstep="create"`.
 
 ```js
 import { start, validate } from 'pipstep'
 import 'pipstep/pipstep.css'
 
 const steps = [
-  { target: '#create', title: 'New project', text: 'This button opens a blank project.' }
+  { target: '[data-pipstep="create"]', title: 'New project', text: 'This button opens a blank project.' }
 ]
 document.querySelector('#help').addEventListener('click', () => {
   const issues = validate(steps)
@@ -46,7 +46,7 @@ export function launch(steps: readonly Step[], options: Options = {}): Controlle
 
 Call launch from a user action after mounting. Keep the controller and call close() during teardown. Use waitFor only for a known render delay and handle 'missing' in onEnd. Check real selectors in the browser. For the offline skill, change the imports to the copied local files.
 
-## Optional start settings in 0.2.0
+## Optional start settings in 0.2.1
 
 - placement accepts auto, below, above, left or right. Space constraints take priority.
 - labels accepts next, back, done, close, tour, hint and progress. Use {current} and {total} in progress.
@@ -64,4 +64,4 @@ Call launch from a user action after mounting. Keep the controller and call clos
 - [Example targeting the theme playground](https://mnightingale.dev/pipstep/examples/example.json)
 - [TypeScript API](https://mnightingale.dev/pipstep/src/pipstep.d.ts)
 - [Theme playground](https://mnightingale.dev/pipstep/playground)
-- [Pipstep onboarding skill](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-onboarding.zip)
+- [Pipstep onboarding skill](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/pipstep-onboarding.zip)

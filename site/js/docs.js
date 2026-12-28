@@ -21,7 +21,7 @@ addEventListener('hashchange',revealAnchor)
 addEventListener('load',revealAnchor)
 const original = [
   {target:"[data-pipstep='title']", title:'Name the idea', text:'Give your idea a short name.'},
-  {target:'.idea-notes', title:'Add details', text:'Keep your next steps here.'}
+  {target:"[data-pipstep='notes']", title:'Add details', text:'Keep your next steps here.'}
 ]
 const editor=find('#editor'), statusBox=find('#result')
 function validateEditor(launch=false) {
@@ -130,8 +130,8 @@ function apiExample(){
   if(spanish) options.labels={next:'Siguiente',back:'Atrás',done:'Listo',close:'Cerrar',
     hint:'Consejo',tour:'Visita guiada',progress:'Paso {current} de {total}'}
   const steps=[
-    {target:'#placement',title:spanish?'Posición':'Placement',text:spanish?'Elige el lado que prefieras.':'Choose a preferred side for the card.'},
-    {target:'#language',title:spanish?'Idioma':'Language',text:spanish?'Cambia el idioma de los botones.':'Switch the language of the controls.'}
+    {target:'[data-pipstep="placement"]',title:spanish?'Posición':'Placement',text:spanish?'Elige el lado que prefieras.':'Choose a preferred side for the card.'},
+    {target:'[data-pipstep="language"]',title:spanish?'Idioma':'Language',text:spanish?'Cambia el idioma de los botones.':'Switch the language of the controls.'}
   ]
   find('#api-code').textContent="import { start } from 'pipstep'\nimport 'pipstep/pipstep.css'\n\nconst steps = "+JSON.stringify(steps,null,2)+
     '\nconst options = '+JSON.stringify(options,null,2)+'\nstart(steps, {\n  ...options,\n  onStart: i => console.log("start", i),\n  onStep: i => console.log("step", i),\n  onEnd: reason => console.log(reason)\n})'

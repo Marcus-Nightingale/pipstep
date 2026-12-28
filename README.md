@@ -14,12 +14,12 @@ Other package managers work too. Use `bun add pipstep`, `pnpm add pipstep` or `y
 
 ## Add a tour
 
-This example uses a bundler that supports CSS imports. Add a launch button and two controls, or use IDs from your own page.
+This example uses a bundler that supports CSS imports. Add a launch button and give each tour target a unique `data-pipstep` attribute.
 
 ```html
 <button type="button" id="help">Show me around</button>
-<button type="button" id="create">New project</button>
-<button type="button" id="files">Files</button>
+<button type="button" data-pipstep="create">New project</button>
+<button type="button" data-pipstep="files">Files</button>
 ```
 
 Run this in your app once the controls are mounted.
@@ -29,8 +29,8 @@ import { start, validate } from 'pipstep'
 import 'pipstep/pipstep.css'
 
 const steps = [
-  { target: '#create', title: 'New project', text: 'Start a project from a template or a blank page.' },
-  { target: '#files', title: 'Files', text: 'Find your saved projects here.' }
+  { target: '[data-pipstep="create"]', title: 'New project', text: 'Start a project from a template or a blank page.' },
+  { target: '[data-pipstep="files"]', title: 'Files', text: 'Find your saved projects here.' }
 ]
 
 document.querySelector('#help').addEventListener('click', () => {
@@ -42,7 +42,7 @@ document.querySelector('#help').addEventListener('click', () => {
 
 Use one step for a hint without a counter. Each step takes a CSS selector or mounted element as its target, plus a plain-text title and tip.
 
-You can target an ID (`#save`), a unique class (`.save-action`) or a custom attribute (`[data-pipstep="save"]`). For the last option, add `data-pipstep="save"` to the control. Each selector must match exactly one element in the document, and that element must be visible. [Try the live validator](https://mnightingale.dev/pipstep/docs#steps).
+The playground and onboarding skill default to `data-pipstep`. A control with `data-pipstep="save"` uses the selector `[data-pipstep="save"]`. IDs (`#save`) and unique classes (`.save-action`) work too. Each selector must match exactly one element in the document, and that element must be visible. [Try the live validator](https://mnightingale.dev/pipstep/docs#steps).
 
 ### TypeScript
 
@@ -50,7 +50,7 @@ The npm package includes declarations for `Step`, `Options`, `Controller` and `E
 
 ### Plain HTML
 
-[Download the starter](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-starter.zip) and open `start.html` for a working example. To use it on your own page, copy `pipstep.css` and `pipstep.js` beside your HTML file.
+[Download the starter](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/pipstep-starter.zip) and open `start.html` for a working example. To use it on your own page, copy `pipstep.css` and `pipstep.js` beside your HTML file.
 
 ```html
 <link rel="stylesheet" href="pipstep.css">
@@ -102,13 +102,13 @@ The dialog keeps the rest of the page inert, even with dimming off. Name each hi
 
 ## Use with a coding agent
 
-[Download the onboarding skill](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-onboarding.zip) or share the [plain prompt](https://mnightingale.dev/pipstep/site/prompt.txt) with your agent. The [tour builder](https://mnightingale.dev/pipstep/playground#tour-builder) also generates code and prompts. Review the copy and test the selectors in your app before shipping.
+[Download the onboarding skill](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/pipstep-onboarding.zip) or share the [plain prompt](https://mnightingale.dev/pipstep/site/prompt.txt) with your agent. The [tour builder](https://mnightingale.dev/pipstep/playground#tour-builder) also generates code and prompts. Review the copy and test the selectors in your app before shipping.
 
 [Integration guide](https://mnightingale.dev/pipstep/llms.txt) · [JSON Schema](https://mnightingale.dev/pipstep/src/tour.schema.json) · [Example tour](https://mnightingale.dev/pipstep/examples/example.json) · [Types](https://mnightingale.dev/pipstep/src/pipstep.d.ts)
 
 ## Downloads and development
 
-[Verify a download](https://mnightingale.dev/pipstep/docs#files) in your browser or compare its SHA-256 digest with [SHA256SUMS](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/SHA256SUMS). See the [contributor guide](https://github.com/Marcus-Nightingale/pipstep/blob/main/CONTRIBUTING.md) for build, test and release instructions.
+[Verify a download](https://mnightingale.dev/pipstep/docs#files) in your browser or compare its SHA-256 digest with [SHA256SUMS](https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/SHA256SUMS). See the [contributor guide](https://github.com/Marcus-Nightingale/pipstep/blob/main/CONTRIBUTING.md) for build, test and release instructions.
 
 ## License
 

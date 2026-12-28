@@ -45,6 +45,7 @@ class ReleaseTests(unittest.TestCase):
         with zipfile.ZipFile(out/'pipstep-starter.zip') as z:
             self.assertEqual(set(z.namelist()),{'pipstep.js','pipstep.css','LICENSE','start.html'})
             self.assertNotIn(b'../src/',z.read('start.html'))
+            self.assertIn(b'data-pipstep="title"',z.read('start.html'))
             for name in ['pipstep.js','pipstep.css']:
                 self.assertEqual(z.read(name),(root/'src'/name).read_bytes())
 
@@ -53,6 +54,12 @@ class ReleaseTests(unittest.TestCase):
             for name in ['library','onboarding']:
                 with zipfile.ZipFile(out/f'pipstep-{name}.zip') as z:
                     z.extractall(folder)
+            skill = Path(folder)/'pipstep-onboarding'
+            for path in ['SKILL.md','PROMPT.txt','assets/llms.txt']:
+                text = (skill/path).read_text()
+                self.assertIn('data-pipstep',text)
+                self.assertEqual(text,(root/'skills/pipstep-onboarding'/path).read_text())
+            self.assertEqual((skill/'assets/llms.txt').read_bytes(),(root/'llms.txt').read_bytes())
             subprocess.run(['node','--test','tests/runtime.test.mjs'],cwd=Path(folder)/'pipstep',check=True)
             subprocess.run(['node','scripts/check.mjs',root/'examples/example.json'],
                            cwd=Path(folder)/'pipstep-onboarding',check=True)

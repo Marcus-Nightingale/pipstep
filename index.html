@@ -20,7 +20,7 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header class="wrap">
 <a href="/pipstep" class="brand"><img alt="" width="31" height="31" src="site/mark.svg">Pipstep</a>
-<nav aria-label="Main"><a href="playground">Playground</a><a class="docs" href="docs">Docs</a><a class="github-link" href="https://github.com/Marcus-Nightingale/pipstep" aria-label="Pipstep on GitHub" title="Pipstep on GitHub"><svg aria-hidden="true" width="21" height="21" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg><span>GitHub</span></a><button type="button" class="theme-switch" aria-label="Dark mode" aria-pressed="false" hidden></button><a class="btn small" aria-label="Download starter" title="Download starter" href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-starter.zip" download>Download</a></nav>
+<nav aria-label="Main"><a href="playground">Playground</a><a class="docs" href="docs">Docs</a><a class="github-link" href="https://github.com/Marcus-Nightingale/pipstep" aria-label="Pipstep on GitHub" title="Pipstep on GitHub"><svg aria-hidden="true" width="21" height="21" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg><span>GitHub</span></a><button type="button" class="theme-switch" aria-label="Dark mode" aria-pressed="false" hidden></button><a class="btn small" aria-label="Download starter" title="Download starter" href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/pipstep-starter.zip" download>Download</a></nav>
 </header>
 <main id="main">
 <section class="hero wrap">
@@ -33,8 +33,8 @@
 <div class="demo-label"><button class="btn" id="run">Take the tour</button><label class="dim-control"><input id="dim" type="checkbox" checked> Dim page</label><button id="restart">Replay</button></div>
 <div class="stage" aria-label="Interactive reading list demo" role="region">
 <div class="library">
-<div class="top"><h2>Reading list</h2><select id="shelf" aria-label="Shelf"><option>To read</option><option>Finished</option></select></div>
-<form id="entry"><input required maxlength="70" id="book" aria-label="Book title" placeholder="Book title" autocomplete="off"><button id="save">Add book</button></form>
+<div class="top"><h2>Reading list</h2><select id="shelf" data-pipstep="shelf" aria-label="Shelf"><option>To read</option><option>Finished</option></select></div>
+<form id="entry"><input required maxlength="70" id="book" data-pipstep="book" aria-label="Book title" placeholder="Book title" autocomplete="off"><button id="save" data-pipstep="save">Add book</button></form>
 <ul id="list" aria-live="polite"></ul>
 </div>
 <div id="tip"></div>
@@ -58,7 +58,7 @@
 <button aria-pressed="false" aria-controls="manual" id="by-hand">HTML</button>
 <button aria-pressed="false" aria-controls="assisted" id="with-agent">Coding agent</button>
 </div>
-<a hidden class="btn" id="download" href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-starter.zip" download>Download starter</a>
+<a hidden class="btn" id="download" href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/pipstep-starter.zip" download>Download starter</a>
 <div class="install-links"><a href="docs#modules">Other package managers</a><a hidden href="docs#files">Verify a download</a></div>
 <a class="more" href="docs">Read the documentation <svg class="ph" width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
 </div>
@@ -67,7 +67,7 @@
 <p>Run this in your project folder. Types are included for <a href="docs#typescript">TypeScript</a>.</p>
 <div class="snippet install-command"><pre tabindex="0"><code>npm install pipstep</code></pre><button class="copy-example" aria-live="polite">Copy code</button></div></li>
 <li><h3>Start a tour</h3>
-<p>Replace <code>#help</code> with your launch button and <code>#title</code> and <code>#notes</code> with <a href="docs#steps">unique selectors</a> for your controls. Run this code once those elements are on the page.</p>
+<p>Give the launch button the ID <code>help</code>. Add <code>data-pipstep="title"</code> and <code>data-pipstep="notes"</code> to your fields. <a href="docs#steps">See how targets work</a>.</p>
 <div class="snippet"><pre tabindex="0"><code>import { start } from 'pipstep'
 import 'pipstep/pipstep.css'
 
@@ -75,9 +75,9 @@ const help =
   document.querySelector('#help')
 help.onclick = () =&gt; {
   start([
-    { target: '#title', title: 'Name the idea',
+    { target: '[data-pipstep="title"]', title: 'Name the idea',
       text: 'Give your idea a short name.' },
-    { target: '#notes', title: 'Add details',
+    { target: '[data-pipstep="notes"]', title: 'Add details',
       text: 'Keep your next steps here.' }
   ])
 }</code></pre><button class="copy-example" aria-live="polite">Copy code</button></div>
@@ -89,14 +89,14 @@ help.onclick = () =&gt; {
 <div class="snippet"><pre tabindex="0"><code>&lt;link rel="stylesheet" href="pipstep.css"&gt;
 &lt;script src="pipstep.js"&gt;&lt;/script&gt;</code></pre><button class="copy-example" aria-live="polite">Copy code</button></div></li>
 <li><h3>Set up your tour</h3>
-<p>Paste this before <code>&lt;/body&gt;</code>. Replace <code>#title</code> and <code>#notes</code> with selectors for your own fields or buttons. Edit the tips, then click <strong>Start tour</strong>.</p>
+<p>Paste this before <code>&lt;/body&gt;</code>. Add <code>data-pipstep="title"</code> and <code>data-pipstep="notes"</code> to your fields. Edit the tips, then click <strong>Start tour</strong>.</p>
 <div class="snippet"><pre tabindex="0"><code>&lt;button type="button" id="tour"&gt;Start tour&lt;/button&gt;
 &lt;script&gt;
   document.querySelector('#tour').onclick = () =&gt; {
     Pipstep.start([
-      { target: '#title', title: 'Name the idea',
+      { target: '[data-pipstep="title"]', title: 'Name the idea',
         text: 'Give your idea a short name.' },
-      { target: '#notes', title: 'Add details',
+      { target: '[data-pipstep="notes"]', title: 'Add details',
         text: 'Keep your next steps here.' }
     ])
   }
@@ -106,12 +106,12 @@ help.onclick = () =&gt; {
 <ol id="assisted" hidden><li><h3>Give your agent the files</h3>
 <p>Unzip the download. If your agent supports skills, install the <code>pipstep-onboarding</code> folder in its skills directory. Otherwise, add that folder to your project or attach its files to your chat.</p></li>
 <li><h3>Ask for a tour</h3><p>Paste this prompt with your project open. For a chat-only assistant, include the relevant source or screenshots and ask for a patch.</p>
-<div class="snippet"><code id="prompt">Use Pipstep to build a short, accessible onboarding tour for this web app. Read pipstep-onboarding/SKILL.md if available. Inspect the real UI and choose one useful first task. Write 2–4 steps, each with target, title and text. Use unique IDs, data-pipstep attributes or classes that match exactly one element. Use the bundled Pipstep files in assets/ or the existing library. Add a replay button, validate targets and test keyboard navigation and mobile layout. Report any checks you could not run.</code><button id="copy" aria-live="polite">Copy prompt</button><a href="site/prompt.txt">Extended prompt</a></div></li>
+<div class="snippet"><code id="prompt">Use Pipstep to build a short, accessible onboarding tour for this web app. Read pipstep-onboarding/SKILL.md if available. Inspect the real UI and choose one useful first task. Write 2–4 steps, each with target, title and text. Default to a unique data-pipstep attribute on each control. Preserve existing tour selectors. Use the bundled Pipstep files in assets/ or the existing library. Add a replay button, validate targets and test keyboard navigation and mobile layout. Report any checks you could not run.</code><button id="copy" aria-live="polite">Copy prompt</button><a href="site/prompt.txt">Extended prompt</a></div></li>
 <li><h3>Review the tour</h3><p>Try the new tour in your app. Check the wording, keyboard navigation and highlights before shipping.</p></li>
 </ol></div>
 </section>
 </main>
-<footer class="wrap"><span>Pipstep · <a href="LICENSE">MIT license</a></span><nav aria-label="Resources"><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.0/pipstep-library.zip" download>Library</a><a href="docs">Docs</a><a href="playground">Playground</a><a href="llms.txt">llms.txt</a></nav></footer>
+<footer class="wrap"><span>Pipstep · <a href="LICENSE">MIT license</a></span><nav aria-label="Resources"><a href="https://github.com/Marcus-Nightingale/pipstep/releases/download/v0.2.1/pipstep-library.zip" download>Library</a><a href="docs">Docs</a><a href="playground">Playground</a><a href="llms.txt">llms.txt</a></nav></footer>
 <script src="site/js/license.js"></script>
 <script src="src/pipstep.js"></script><script src="site/js/site.js"></script>
 <button class="back-top" type="button" aria-label="Back to top" title="Back to top" hidden></button>
