@@ -2,7 +2,7 @@
 
 Pipstep adds keyboard-friendly product tours and single-step hints to websites with two files and no runtime dependencies.
 
-**[Live demo](https://mnightingale.dev/pipstep/) · [Playground](https://mnightingale.dev/pipstep/playground.html) · [Documentation](https://mnightingale.dev/pipstep/docs.html)**
+**[Live demo](https://mnightingale.dev/pipstep/) · [Playground](https://mnightingale.dev/pipstep/playground) · [Documentation](https://mnightingale.dev/pipstep/docs)**
 
 Try the reading list tour in the demo, or select a step in the code to see what it highlights. In the playground you can write tips, preview a theme and copy the code for your own site.
 
@@ -34,7 +34,7 @@ The native modal dialog blocks interaction with the underlying page. Use Left an
 
 ## Dim the page
 
-The tour darkens the page around the current target by default. Try **Dim page** in the [playground](https://mnightingale.dev/pipstep/playground.html).
+The tour darkens the page around the current target by default. Try **Dim page** in the [playground](https://mnightingale.dev/pipstep/playground).
 
 ```js
 Pipstep.start(steps, { overlay: 0.65 })

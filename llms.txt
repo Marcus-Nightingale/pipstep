@@ -30,10 +30,10 @@ document.querySelector('#help').addEventListener('click', () => {
 
 - [Plain-text agent prompt](./prompt.txt)
 
-- [Interactive documentation](./docs.html)
+- [Interactive documentation](./docs)
 - [Markdown reference](./README.md)
 - [Step array JSON Schema](./tour.schema.json)
 - [Example targeting the theme playground](./example.json)
 - [TypeScript API](./pipstep.d.ts)
-- [Theme playground](./playground.html)
+- [Theme playground](./playground)
 - [Pipstep onboarding skill](./pipstep-onboarding.zip)
